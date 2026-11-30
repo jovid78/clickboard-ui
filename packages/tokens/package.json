@@ -1,0 +1,16 @@
+{
+  "name": "@clickboard-ui/tokens",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "DTCG design tokens and the generator for tokens.css and token types (build time only)",
+  "exports": {
+    "./package.json": "./package.json",
+    ".": "./src/index.ts",
+    "./*": "./src/*.ts"
+  },
+  "scripts": {
+    "check": "tsc -b tsconfig.json"
+  }
+}

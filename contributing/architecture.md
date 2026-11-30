@@ -1,0 +1,19 @@
+# Architecture
+
+## Packages
+
+- `clickboard-ui`: the only published package. Components, their CSS, `tokens.css`, shipped themes, token types and icons.
+- `@clickboard-ui/tokens`: DTCG source and the generator for `tokens.css`, TypeScript types and the JSON manifest. Build time only.
+- `@clickboard-ui/test-utils`: shared fixtures, checkers and contrast tools.
+
+## Dependencies
+
+`effect`, `@effect/ui` and `@effect/ui-kit` are peer dependencies. `clickboard-ui` has no runtime dependencies of its own.
+
+## Layers
+
+_Phase 0.2–0.4._ Tokens → components (one `.css` file each) → composites. See [planning/STYLING.md](../planning/STYLING.md).
+
+## How styles reach apps
+
+Each component module imports its own stylesheet. `scripts/build-css.mjs` compiles every `src/**/*.css` file to `dist/` with Lightning CSS, file by file, for the browsers in the package's `browserslist` (Baseline Widely available).

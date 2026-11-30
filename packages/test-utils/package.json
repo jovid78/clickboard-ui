@@ -1,0 +1,16 @@
+{
+  "name": "@clickboard-ui/test-utils",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "Shared test fixtures, checkers and contrast tools",
+  "exports": {
+    "./package.json": "./package.json",
+    ".": "./src/index.ts",
+    "./*": "./src/*.ts"
+  },
+  "scripts": {
+    "check": "tsc -b tsconfig.json"
+  }
+}

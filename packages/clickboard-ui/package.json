@@ -1,0 +1,58 @@
+{
+  "name": "clickboard-ui",
+  "version": "0.0.0",
+  "type": "module",
+  "license": "MIT",
+  "description": "A styled, accessible component library for Effect UI",
+  "keywords": [
+    "effect",
+    "effect-ui",
+    "ui",
+    "components",
+    "accessibility",
+    "css"
+  ],
+  "sideEffects": ["**/*.css"],
+  "browserslist": ["baseline widely available"],
+  "exports": {
+    "./package.json": "./package.json",
+    ".": "./src/index.ts",
+    "./*": "./src/*.ts",
+    "./internal/*": null,
+    "./index": null
+  },
+  "files": [
+    "src/**/*.ts",
+    "src/**/*.css",
+    "dist/**/*.js",
+    "dist/**/*.js.map",
+    "dist/**/*.d.ts",
+    "dist/**/*.d.ts.map",
+    "dist/**/*.css"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "provenance": true,
+    "exports": {
+      "./package.json": "./package.json",
+      ".": "./dist/index.js",
+      "./*": "./dist/*.js",
+      "./internal/*": null,
+      "./index": null
+    }
+  },
+  "scripts": {
+    "build": "tsc -b tsconfig.json && node ../../scripts/build-css.mjs",
+    "check": "tsc -b tsconfig.json"
+  },
+  "peerDependencies": {
+    "@effect/ui": "^0.0.0",
+    "@effect/ui-kit": "^0.0.0",
+    "effect": "^4.1.6"
+  },
+  "devDependencies": {
+    "@effect/ui": "^0.0.0",
+    "@effect/ui-kit": "^0.0.0",
+    "effect": "^4.1.6"
+  }
+}

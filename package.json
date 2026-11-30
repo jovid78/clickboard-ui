@@ -1,0 +1,30 @@
+{
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.20.0",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "tsc -b tsconfig.packages.json && pnpm --recursive --filter \"./packages/*\" run build",
+    "check": "tsc -b tsconfig.json",
+    "lint": "oxlint -f unix && dprint check && node scripts/check-packages.mjs",
+    "lint-fix": "oxlint --fix && dprint fmt",
+    "test": "vitest run",
+    "test-watch": "vitest",
+    "bump-ui-kit": "node scripts/bump-ui-kit.mjs",
+    "changeset-version": "changeset version",
+    "changeset-publish": "pnpm build && changeset publish"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^3.1.0",
+    "@types/node": "^26.6.11",
+    "browserslist": "^4.29.6",
+    "dprint": "^0.65.0",
+    "effect": "^4.1.6",
+    "lightningcss": "^1.33.0",
+    "oxlint": "^1.95.0",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
