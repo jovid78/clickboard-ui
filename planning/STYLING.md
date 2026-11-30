@@ -31,23 +31,56 @@ What we give up: typed app-wide restyling in a config file (Panda's `theme.exten
 ## Tokens
 
 - **Source:** W3C DTCG JSON in three tiers: primitive, semantic, component.
-- **Generated** by Style Dictionary or a custom script:
-  - `tokens.css`: every token as a CSS variable (`--cb-color-surface`, `--cb-button-radius`), with condition values (below)
-  - TypeScript: token-name types, and a `vars` object whose values are `var(…)` strings (`vars.color.surface`), so apps get typed references in inline styles or their own CSS-in-JS
-  - a JSON manifest for docs, agents and the theme builder
+- **Primitive colors are Radix-style 12-step scales** (`gray.1–12`, `accent.1–12`, and one per status color), in OKLCH. Each step has a fixed job: 1–2 backgrounds, 3–5 component backgrounds, 6–8 borders, 9–10 solid fills, 11–12 text.
+- **Semantic tokens only point at scale steps** (`fg.muted = {gray.11}`), the same in every mode. The names are drafted in 0.2.
+- **Component tokens** are added only when a component needs them, starting with the 0.6 pilots.
+- **Units:** `rem` for spacing, sizes and type, `px` for borders.
+- **Fonts:** a token for each role (body, heading, mono, …). The default theme uses the system font stack.
+- **Motion, focus and radii** tokens are part of 0.2. Motion durations drop to zero under reduced motion.
+- **Generated** by our own script in `packages/tokens` (not Style Dictionary):
+  - `tokens.css`: every token as a CSS variable (`--cb-color-fg-muted`, `--cb-button-radius`), with condition values (below)
+  - one CSS file per extra theme (`themes/etherfield.css`)
+  - TypeScript: token-name types, and a `vars` object whose values are `var(…)` strings (`vars.color.fg.muted`), so apps get typed references in inline styles
+  - a JSON manifest for docs, agents and the contrast checker
+
+  It resolves references, checks types, fails when a theme or mode leaves out a token, and enforces the modifier layers below. In 0.2 it runs only in our build; apps get it as a CLI later, with the theme builder.
 - The `--cb-` prefix keeps variables and classes clear of app CSS.
+
+## Modes and themes in DTCG
+
+DTCG's format has no modes, so we follow the shape of its draft Resolver module: a base set, plus **modifiers** whose choices (contexts) point at override sets.
+
+```
+base/          primitives, semantic, component
+modifiers:
+  theme:      default → (base) | etherfield → themes/etherfield/
+  color-mode: light → (base)   | dark → modes/dark.json
+  contrast:   normal → (base)  | more → modes/contrast-more.json
+  density:    comfortable → (base) | compact → modes/compact.json
+```
+
+**Each modifier changes one layer only**, so CSS combines them and no file is needed per combination. The generator rejects a set that crosses its layer.
+
+| Modifier | Changes | CSS |
+|---|---|---|
+| color-mode | the primitive color scales only | one `light-dark()` per scale step: `--cb-gray-11: light-dark(…, …)` |
+| contrast | which step semantic tokens point at (`fg.muted → {gray.12}`, stronger borders) | `@media (prefers-contrast: more)` and `[data-cb-contrast="more"]` |
+| density | size, spacing and font-size tokens (control heights and font sizes too) | `[data-cb-density="compact"]` |
+| theme | its own scales (light and dark), fonts, and semantic mappings where it differs | `[data-cb-theme="etherfield"]` |
+
+If a theme ever needs something this can't express (for example its own contrast mapping), we add a set for that one combination then.
 
 ## Conditions
 
 | Condition | How |
 |---|---|
-| Light / dark | `light-dark()` with `color-scheme`, set by `[data-cb-color-mode="light|dark"]` or the system default |
+| Light / dark | `light-dark()` on the scale steps, with `color-scheme` set by `[data-cb-color-mode="light|dark"]` or the system default |
 | Theme | `[data-cb-theme="<name>"]` on `<html>` or any element, to theme just that part of the page |
-| High contrast | `@media (prefers-contrast: more)` and a `high-contrast` theme |
+| High contrast | `@media (prefers-contrast: more)` and `[data-cb-contrast="more"]` |
 | Forced colors | `@media (forced-colors: active)`, using system colors |
 | Reduced motion | `@media (prefers-reduced-motion: reduce)` sets the motion tokens to zero or short fades |
 | Right to left | Logical properties; `[dir="rtl"]` only where they aren't enough |
-| Density | `[data-cb-density="compact|comfortable"]` changes the spacing and size tokens |
+| Density | Two levels, `comfortable` (default) and `compact`, set by `[data-cb-density]`. Compact changes spacing, control heights and font sizes. |
 
 ## Cascade layers
 
@@ -69,7 +102,15 @@ What we give up: typed app-wide restyling in a config file (Panda's `theme.exten
 
 ## Themes
 
-**Default theme:** the base values in `tokens.css`. Every app gets it with no setup.
+**Starting themes:**
+- **default:** the base values in `tokens.css`, with the system font stack. Defined by the clickboard-ui maintainers; every app gets it with no setup.
+- **etherfield:** the project owner's theme. clickboard-ui replaces etherfield-ui, so this theme must match etherfield-ui's "Field Manual" styling (`etherfield-ui/packages/ui/src/panda/`) exactly in light mode. The check is a visual comparison with etherfield-ui's playground.
+  - **Colors:** 12-step scales built from Field Manual's base colors: gray from paper to ink, accent from its red. Red stays the accent; errors get a different red, distinct from the accent (chosen in 0.2).
+  - **Dark mode:** Field Manual has none. We draft one for the project owner to adjust.
+  - **Fonts:** Michroma (logo), Chakra Petch (headings), Atkinson Hyperlegible (body), Bitter (captions), Space Mono (code). The theme only names them, with fallbacks. Apps load the fonts themselves; the docs list the `@fontsource` packages. clickboard-ui bundles no fonts.
+  - **Look beyond values:** the hard offset popup shadow and the cyan/magenta misregistration on headings go in the theme's own CSS. Focus style is a token choice (below).
+
+**Focus style is a token choice.** Every theme picks how focus shows, a ring or an underline, through tokens, not separate CSS. The default theme uses a ring; etherfield uses Field Manual's underline with its glow. The exact tokens are designed in 0.2 (for example ring and underline widths, where the unused one is zero).
 
 **Themes we ship** (high contrast, other brands): a CSS file each, in `@layer cb.themes`, setting variables under `[data-cb-theme="<name>"]`. Apps import the ones they offer. The theme helper (Phase 0.5) sets the attribute and color mode before first paint during server rendering; the ThemeProvider (Phase 4) builds on it.
 
@@ -94,5 +135,5 @@ What we give up: typed app-wide restyling in a config file (Panda's `theme.exten
 - CSS imports from our package work in Vite, webpack, esbuild and a server-rendered app, and the per-route split holds.
 - Layer order holds when component files load in any order, including lazy-loaded routes.
 - The size of `styles.css` with every component.
-- `light-dark()` and `color-mix()` behave in every supported browser (the target is Baseline Widely available).
+- `light-dark()`, `color-mix()` and relative color syntax behave in every supported browser.
 - The generator's TypeScript output is useful in an app.
