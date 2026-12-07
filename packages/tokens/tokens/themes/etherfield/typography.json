@@ -1,0 +1,36 @@
+{
+  "$description": "Field Manual fonts. Apps load them (see the docs); the theme only names them.",
+  "font": {
+    "family": {
+      "$type": "fontFamily",
+      "body": {
+        "$value": [
+          "Atkinson Hyperlegible",
+          "system-ui",
+          "sans-serif"
+        ]
+      },
+      "heading": {
+        "$value": [
+          "Chakra Petch",
+          "system-ui",
+          "sans-serif"
+        ]
+      },
+      "caption": {
+        "$value": [
+          "Bitter",
+          "Georgia",
+          "serif"
+        ]
+      },
+      "mono": {
+        "$value": [
+          "Space Mono",
+          "ui-monospace",
+          "monospace"
+        ]
+      }
+    }
+  }
+}

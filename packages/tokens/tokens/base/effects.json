@@ -1,0 +1,84 @@
+{
+  "$description": "Shadows, opacity and stacking.",
+  "shadow": {
+    "$type": "shadow",
+    "popup": {
+      "$value": {
+        "color": "{color.shadow}",
+        "offsetX": {
+          "value": 0,
+          "unit": "px"
+        },
+        "offsetY": {
+          "value": 8,
+          "unit": "px"
+        },
+        "blur": {
+          "value": 24,
+          "unit": "px"
+        },
+        "spread": {
+          "value": -6,
+          "unit": "px"
+        }
+      },
+      "$description": "Popups, menus, dialogs"
+    },
+    "focus-glow": {
+      "$value": {
+        "color": "{color.focus.shadow}",
+        "offsetX": {
+          "value": 0,
+          "unit": "px"
+        },
+        "offsetY": {
+          "value": 0,
+          "unit": "px"
+        },
+        "blur": {
+          "value": 0,
+          "unit": "px"
+        },
+        "spread": {
+          "value": 0,
+          "unit": "px"
+        }
+      },
+      "$description": "A glow under the focus indicator. None by default"
+    }
+  },
+  "opacity": {
+    "$type": "number",
+    "disabled": {
+      "$value": 0.5
+    }
+  },
+  "z": {
+    "$type": "number",
+    "popup-backdrop": {
+      "$value": 49,
+      "$description": "Catches outside clicks, just below its popup"
+    },
+    "popup": {
+      "$value": 50
+    },
+    "toast": {
+      "$value": 60
+    }
+  },
+  "danger": {
+    "style": {
+      "$type": "keyword",
+      "$value": "solid",
+      "$description": "How danger marks are drawn: \"solid\" (the danger color) or \"hazard\" (industrial stripes of the danger color and its contrast color, and a dotted edge on the \"!\" mark). Derives --cb-danger-stripe and --cb-danger-mark-border."
+    },
+    "stripe-width": {
+      "$type": "dimension",
+      "$value": {
+        "value": 5,
+        "unit": "px"
+      },
+      "$description": "The width of one hazard stripe, measured across the stripe. Any dimension, or an alias such as {space.1} (which then also changes with density)."
+    }
+  }
+}

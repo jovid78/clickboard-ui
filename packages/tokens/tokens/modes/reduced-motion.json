@@ -1,0 +1,26 @@
+{
+  "$description": "Reduced motion. Only motion tokens may change here.",
+  "motion": {
+    "duration": {
+      "$type": "duration",
+      "fast": {
+        "$value": {
+          "value": 0,
+          "unit": "ms"
+        }
+      },
+      "normal": {
+        "$value": {
+          "value": 0,
+          "unit": "ms"
+        }
+      },
+      "slow": {
+        "$value": {
+          "value": 0,
+          "unit": "ms"
+        }
+      }
+    }
+  }
+}

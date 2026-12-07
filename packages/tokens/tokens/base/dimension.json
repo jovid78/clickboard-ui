@@ -1,0 +1,241 @@
+{
+  "$description": "Spacing, sizes, radii, borders and focus. Space and size change with density.",
+  "space": {
+    "$type": "dimension",
+    "0": {
+      "$value": {
+        "value": 0,
+        "unit": "px"
+      }
+    },
+    "0-5": {
+      "$value": {
+        "value": 0.125,
+        "unit": "rem"
+      }
+    },
+    "1": {
+      "$value": {
+        "value": 0.25,
+        "unit": "rem"
+      }
+    },
+    "2": {
+      "$value": {
+        "value": 0.5,
+        "unit": "rem"
+      }
+    },
+    "3": {
+      "$value": {
+        "value": 0.75,
+        "unit": "rem"
+      }
+    },
+    "4": {
+      "$value": {
+        "value": 1,
+        "unit": "rem"
+      }
+    },
+    "6": {
+      "$value": {
+        "value": 1.5,
+        "unit": "rem"
+      }
+    },
+    "8": {
+      "$value": {
+        "value": 2,
+        "unit": "rem"
+      }
+    },
+    "12": {
+      "$value": {
+        "value": 3,
+        "unit": "rem"
+      }
+    },
+    "16": {
+      "$value": {
+        "value": 4,
+        "unit": "rem"
+      }
+    },
+    "control": {
+      "x": {
+        "$value": {
+          "value": 0.75,
+          "unit": "rem"
+        },
+        "$description": "Inline padding inside a control"
+      },
+      "gap": {
+        "$value": {
+          "value": 0.5,
+          "unit": "rem"
+        },
+        "$description": "Gap between a control's icon and label"
+      }
+    }
+  },
+  "size": {
+    "$type": "dimension",
+    "control": {
+      "sm": {
+        "$value": {
+          "value": 1.75,
+          "unit": "rem"
+        }
+      },
+      "md": {
+        "$value": {
+          "value": 2.25,
+          "unit": "rem"
+        },
+        "$description": "The default height of buttons, inputs and selects"
+      },
+      "lg": {
+        "$value": {
+          "value": 2.75,
+          "unit": "rem"
+        }
+      }
+    },
+    "icon": {
+      "sm": {
+        "$value": {
+          "value": 0.875,
+          "unit": "rem"
+        }
+      },
+      "md": {
+        "$value": {
+          "value": 1,
+          "unit": "rem"
+        },
+        "$description": "Matches body text"
+      },
+      "lg": {
+        "$value": {
+          "value": 1.25,
+          "unit": "rem"
+        }
+      },
+      "xl": {
+        "$value": {
+          "value": 1.5,
+          "unit": "rem"
+        }
+      }
+    },
+    "choice": {
+      "$value": {
+        "value": 1,
+        "unit": "rem"
+      },
+      "$description": "A checkbox's or radio's box"
+    },
+    "prose": {
+      "$value": {
+        "value": 48,
+        "unit": "rem"
+      },
+      "$description": "The widest a block of text should run"
+    }
+  },
+  "radius": {
+    "$type": "dimension",
+    "none": {
+      "$value": {
+        "value": 0,
+        "unit": "px"
+      }
+    },
+    "sm": {
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      }
+    },
+    "md": {
+      "$value": {
+        "value": 6,
+        "unit": "px"
+      },
+      "$description": "Controls"
+    },
+    "lg": {
+      "$value": {
+        "value": 10,
+        "unit": "px"
+      },
+      "$description": "Cards, popups, dialogs"
+    },
+    "pill": {
+      "$value": {
+        "value": 9999,
+        "unit": "px"
+      }
+    }
+  },
+  "border": {
+    "$type": "dimension",
+    "width": {
+      "thin": {
+        "$value": {
+          "value": 1,
+          "unit": "px"
+        }
+      },
+      "thick": {
+        "$value": {
+          "value": 2,
+          "unit": "px"
+        }
+      }
+    }
+  },
+  "focus": {
+    "$type": "dimension",
+    "ring": {
+      "width": {
+        "$value": {
+          "value": 2,
+          "unit": "px"
+        },
+        "$description": "Width of the focus ring. 0 turns the ring off"
+      },
+      "offset": {
+        "$value": {
+          "value": 2,
+          "unit": "px"
+        },
+        "$description": "Gap between the element and its ring"
+      }
+    },
+    "underline": {
+      "width": {
+        "$value": {
+          "value": 0,
+          "unit": "px"
+        },
+        "$description": "Height of the focus underline. 0 turns the underline off"
+      },
+      "offset": {
+        "$value": {
+          "value": -5,
+          "unit": "px"
+        },
+        "$description": "Where the underline's bottom edge sits, from the element's padding box"
+      },
+      "offset-outer": {
+        "$value": {
+          "value": -4,
+          "unit": "px"
+        },
+        "$description": "The same, for a control inside a wrapper without a border"
+      }
+    }
+  }
+}

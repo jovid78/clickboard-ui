@@ -10,4 +10,4 @@
 
 ## CSS
 
-_Phase 0.2–0.3._ Tokens only, one file per component, cascade layers. See [planning/STYLING.md](../planning/STYLING.md#rules).
+Tokens only (`var(--cb-…)`), one file per component, and every file starts with the full `@layer` order. See [planning/STYLING.md](../planning/STYLING.md#rules) and [tokens.md](tokens.md).

@@ -1,0 +1,46 @@
+{
+  "$description": "More contrast. Only semantic tokens may change here, by pointing at stronger steps.",
+  "color": {
+    "$type": "color",
+    "fg": {
+      "muted": {
+        "$value": "{color.gray.12}"
+      },
+      "accent": {
+        "$value": "{color.accent.12}"
+      },
+      "danger": {
+        "$value": "{color.danger.12}"
+      }
+    },
+    "border": {
+      "subtle": {
+        "$value": "{color.gray.11}"
+      },
+      "default": {
+        "$value": "{color.gray.12}"
+      },
+      "control": {
+        "$value": "{color.gray.12}"
+      }
+    },
+    "bg": {
+      "tint": {
+        "$value": "{color.gray.12}",
+        "$extensions": {
+          "ui.clickboard": {
+            "alpha": 0.1
+          }
+        }
+      },
+      "tint-hover": {
+        "$value": "{color.gray.12}",
+        "$extensions": {
+          "ui.clickboard": {
+            "alpha": 0.16
+          }
+        }
+      }
+    }
+  }
+}

@@ -76,21 +76,23 @@ If a theme ever needs something this can't express (for example its own contrast
 |---|---|
 | Light / dark | `light-dark()` on the scale steps, with `color-scheme` set by `[data-cb-color-mode="light|dark"]` or the system default |
 | Theme | `[data-cb-theme="<name>"]` on `<html>` or any element, to theme just that part of the page |
-| High contrast | `@media (prefers-contrast: more)` and `[data-cb-contrast="more"]` |
+| High contrast | `@media (prefers-contrast: more)` and `[data-cb-contrast="more"]`, on `<html>` only |
 | Forced colors | `@media (forced-colors: active)`, using system colors |
-| Reduced motion | `@media (prefers-reduced-motion: reduce)` sets the motion tokens to zero or short fades |
+| Reduced motion | `@media (prefers-reduced-motion: reduce)` and `[data-cb-motion="reduced"]` (on `<html>` only) set the durations to 0 |
 | Right to left | Logical properties; `[dir="rtl"]` only where they aren't enough |
 | Density | Two levels, `comfortable` (default) and `compact`, set by `[data-cb-density]`. Compact changes spacing, control heights and font sizes. |
 
 ## Cascade layers
 
-`tokens.css` loads first and declares the order:
+Every stylesheet we ship declares the whole order first:
 
 ```css
-@layer cb.reset, cb.tokens, cb.base, cb.components, cb.themes;
+@layer cb.reset, cb.tokens, cb.themes, cb.modes, cb.base, cb.components, cb.theme-styles;
 ```
 
-- Every file writes into its layer, so the order holds whatever order the files load in.
+- `cb.tokens` holds the base values, `cb.themes` each theme's values, and `cb.modes` contrast, density and motion. Modes come after themes, so "more contrast" beats a theme's own colors.
+- `cb.theme-styles` is for a theme's structural CSS beyond tokens, after the components it changes.
+- Every file declares the order and writes into its layer, so the order holds whatever order the files load in. The CSS build fails if a compiled file's order differs.
 - Any app CSS outside a layer beats all of clickboard-ui, with no specificity fights. Apps that use layers place theirs after `cb`.
 
 ## Loading only what's used
@@ -112,7 +114,7 @@ If a theme ever needs something this can't express (for example its own contrast
 
 **Focus style is a token choice.** Every theme picks how focus shows, a ring or an underline, through tokens, not separate CSS. The default theme uses a ring; etherfield uses Field Manual's underline with its glow. The exact tokens are designed in 0.2 (for example ring and underline widths, where the unused one is zero).
 
-**Themes we ship** (high contrast, other brands): a CSS file each, in `@layer cb.themes`, setting variables under `[data-cb-theme="<name>"]`. Apps import the ones they offer. The theme helper (Phase 0.5) sets the attribute and color mode before first paint during server rendering; the ThemeProvider (Phase 4) builds on it.
+**Themes we ship:** a CSS file each (`clickboard-ui/themes/<name>.css`), in `@layer cb.themes`, setting variables under `[data-cb-theme="<name>"]`. High contrast is a mode (`data-cb-contrast`), not a theme. Apps import the ones they offer. The theme helper (Phase 0.5) sets the attribute and color mode before first paint during server rendering; the ThemeProvider (Phase 4) builds on it.
 
 **Apps' own changes:**
 
@@ -137,3 +139,9 @@ If a theme ever needs something this can't express (for example its own contrast
 - The size of `styles.css` with every component.
 - `light-dark()`, `color-mix()` and relative color syntax behave in every supported browser.
 - The generator's TypeScript output is useful in an app.
+
+## Built in Phase 0.2
+
+The token system is built: [phase-0.2.md](phase-0.2.md) lists what was delivered, and [contributing/tokens.md](../contributing/tokens.md) explains how it works. Two things it settled beyond the sections above:
+- Theme, color mode and density can be set on any element. Themes nest one level (a themed panel inside a page with another theme). Contrast and motion work on `<html>` only.
+- Every alias token is declared again on each scope element, so nested themes and modes resolve correctly.

@@ -3,6 +3,7 @@
 !/.changeset/
 !/.github/
 !/.gitignore
+!/apps/*/.gitignore
 !/.oxlintrc.json
 !/.vscode/
 

@@ -11,6 +11,11 @@
     "./*": "./src/*.ts"
   },
   "scripts": {
-    "check": "tsc -b tsconfig.json"
+    "check": "tsc -b tsconfig.json",
+    "tokens": "node src/cli.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "vitest": "^5.1.2"
   }
 }

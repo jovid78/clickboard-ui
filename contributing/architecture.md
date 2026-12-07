@@ -12,7 +12,7 @@
 
 ## Layers
 
-_Phase 0.2–0.4._ Tokens → components (one `.css` file each) → composites. See [planning/STYLING.md](../planning/STYLING.md).
+Tokens ([tokens.md](tokens.md)) → base styles (`src/base.css`) → components (one `.css` file each, from 0.6) → composites. See [planning/STYLING.md](../planning/STYLING.md).
 
 ## How styles reach apps
 

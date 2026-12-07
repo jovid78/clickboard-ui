@@ -1,0 +1,62 @@
+{
+  "$description": "Tokens only etherfield has.",
+  "etherfield": {
+    "color": {
+      "$type": "color",
+      "ghost-cyan": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.72,
+            0.11,
+            210
+          ]
+        },
+        "$description": "Misregistration: the cyan copy of a heading"
+      },
+      "ghost-magenta": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.72,
+            0.11,
+            340
+          ]
+        },
+        "$description": "Misregistration: the magenta copy of a heading"
+      }
+    },
+    "font": {
+      "logo": {
+        "$value": [
+          "Michroma",
+          "system-ui",
+          "sans-serif"
+        ],
+        "$description": "The wordmark"
+      },
+      "$type": "fontFamily"
+    },
+    "misregister": {
+      "$type": "dimension",
+      "x": {
+        "$value": {
+          "value": 0.5,
+          "unit": "px"
+        }
+      },
+      "y": {
+        "$value": {
+          "value": 1.2,
+          "unit": "px"
+        }
+      }
+    },
+    "opacity": {
+      "misregister": {
+        "$value": 0.5
+      },
+      "$type": "number"
+    }
+  }
+}

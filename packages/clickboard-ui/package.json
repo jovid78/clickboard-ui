@@ -12,11 +12,19 @@
     "accessibility",
     "css"
   ],
-  "sideEffects": ["**/*.css"],
-  "browserslist": ["baseline widely available"],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "browserslist": [
+    "baseline widely available"
+  ],
   "exports": {
     "./package.json": "./package.json",
     ".": "./src/index.ts",
+    "./tokens.css": "./src/generated/tokens.css",
+    "./base.css": "./src/base.css",
+    "./themes/*.css": "./src/generated/themes/*.css",
+    "./tokens.json": "./src/generated/tokens.json",
     "./*": "./src/*.ts",
     "./internal/*": null,
     "./index": null
@@ -24,11 +32,13 @@
   "files": [
     "src/**/*.ts",
     "src/**/*.css",
+    "src/**/*.json",
     "dist/**/*.js",
     "dist/**/*.js.map",
     "dist/**/*.d.ts",
     "dist/**/*.d.ts.map",
-    "dist/**/*.css"
+    "dist/**/*.css",
+    "dist/**/*.json"
   ],
   "publishConfig": {
     "access": "public",
@@ -36,6 +46,10 @@
     "exports": {
       "./package.json": "./package.json",
       ".": "./dist/index.js",
+      "./tokens.css": "./dist/generated/tokens.css",
+      "./base.css": "./dist/base.css",
+      "./themes/*.css": "./dist/generated/themes/*.css",
+      "./tokens.json": "./dist/generated/tokens.json",
       "./*": "./dist/*.js",
       "./internal/*": null,
       "./index": null

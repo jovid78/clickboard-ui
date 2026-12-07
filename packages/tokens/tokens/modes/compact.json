@@ -1,0 +1,80 @@
+{
+  "$description": "Compact density. Only space, size and font-size tokens may change here.",
+  "space": {
+    "$type": "dimension",
+    "control": {
+      "x": {
+        "$value": {
+          "value": 0.5,
+          "unit": "rem"
+        }
+      },
+      "gap": {
+        "$value": {
+          "value": 0.375,
+          "unit": "rem"
+        }
+      }
+    }
+  },
+  "size": {
+    "$type": "dimension",
+    "control": {
+      "sm": {
+        "$value": {
+          "value": 1.5,
+          "unit": "rem"
+        }
+      },
+      "md": {
+        "$value": {
+          "value": 1.75,
+          "unit": "rem"
+        }
+      },
+      "lg": {
+        "$value": {
+          "value": 2.25,
+          "unit": "rem"
+        }
+      }
+    },
+    "icon": {
+      "md": {
+        "$value": {
+          "value": 0.875,
+          "unit": "rem"
+        }
+      }
+    },
+    "choice": {
+      "$value": {
+        "value": 0.875,
+        "unit": "rem"
+      }
+    }
+  },
+  "font": {
+    "size": {
+      "$type": "dimension",
+      "xs": {
+        "$value": {
+          "value": 0.6875,
+          "unit": "rem"
+        }
+      },
+      "sm": {
+        "$value": {
+          "value": 0.8125,
+          "unit": "rem"
+        }
+      },
+      "md": {
+        "$value": {
+          "value": 0.875,
+          "unit": "rem"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,876 @@
+{
+  "$description": "Etherfield, light. Built from Field Manual's paper, ink and red.",
+  "color": {
+    "$type": "color",
+    "gray": {
+      "1": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.9793,
+            0.0049,
+            87.45
+          ]
+        },
+        "$description": "App background"
+      },
+      "2": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.9585,
+            0.0098,
+            87.47
+          ]
+        },
+        "$description": "Subtle background"
+      },
+      "3": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.9393,
+            0.0098,
+            87.05
+          ]
+        },
+        "$description": "Component background"
+      },
+      "4": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.9201,
+            0.0098,
+            86.63
+          ]
+        },
+        "$description": "Component background, hover"
+      },
+      "5": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.897,
+            0.0099,
+            86.14
+          ]
+        },
+        "$description": "Component background, pressed or selected"
+      },
+      "6": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.8739,
+            0.0099,
+            85.65
+          ]
+        },
+        "$description": "Subtle border and separator"
+      },
+      "7": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.8394,
+            0.01,
+            84.92
+          ]
+        },
+        "$description": "Border"
+      },
+      "8": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.7817,
+            0.0101,
+            83.73
+          ]
+        },
+        "$description": "Strong border, focus"
+      },
+      "9": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.6433,
+            0.0104,
+            81
+          ]
+        },
+        "$description": "Solid background"
+      },
+      "10": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.6126,
+            0.0105,
+            80.42
+          ]
+        },
+        "$description": "Solid background, hover"
+      },
+      "11": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.4973,
+            0.0108,
+            78.3
+          ]
+        },
+        "$description": "Low-contrast text"
+      },
+      "12": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.1898,
+            0.0116,
+            73.2
+          ]
+        },
+        "$description": "High-contrast text"
+      },
+      "contrast": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.9585,
+            0.0098,
+            87.47
+          ]
+        },
+        "$description": "Text on the solid background (steps 9 and 10)"
+      }
+    },
+    "accent": {
+      "1": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.9727,
+            0.0067,
+            67.69
+          ]
+        },
+        "$description": "App background"
+      },
+      "2": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.9501,
+            0.012,
+            72.8
+          ]
+        },
+        "$description": "Subtle background"
+      },
+      "3": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.9417,
+            0.0148,
+            63.17
+          ]
+        },
+        "$description": "Component background"
+      },
+      "4": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.9249,
+            0.0211,
+            52.16
+          ]
+        },
+        "$description": "Component background, hover"
+      },
+      "5": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.9048,
+            0.0291,
+            45.48
+          ]
+        },
+        "$description": "Component background, pressed or selected"
+      },
+      "6": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.8846,
+            0.0374,
+            41.72
+          ]
+        },
+        "$description": "Subtle border and separator"
+      },
+      "7": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.8544,
+            0.05,
+            38.43
+          ]
+        },
+        "$description": "Border"
+      },
+      "8": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.804,
+            0.0713,
+            35.55
+          ]
+        },
+        "$description": "Strong border, focus"
+      },
+      "9": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.5386,
+            0.1839,
+            31.42
+          ]
+        },
+        "$description": "Solid background"
+      },
+      "10": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.4543,
+            0.1549,
+            31.7
+          ]
+        },
+        "$description": "Solid background, hover"
+      },
+      "11": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.4409,
+            0.1348,
+            32.35
+          ]
+        },
+        "$description": "Low-contrast text"
+      },
+      "12": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.3119,
+            0.0702,
+            35.56
+          ]
+        },
+        "$description": "High-contrast text"
+      },
+      "contrast": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.9585,
+            0.0098,
+            87.47
+          ]
+        },
+        "$description": "Text on the solid background (steps 9 and 10)"
+      }
+    },
+    "danger": {
+      "1": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.975,
+            0.03,
+            95
+          ]
+        },
+        "$description": "App background"
+      },
+      "2": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.965,
+            0.05,
+            95
+          ]
+        },
+        "$description": "Subtle background"
+      },
+      "3": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.94,
+            0.09,
+            95
+          ]
+        },
+        "$description": "Component background"
+      },
+      "4": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.92,
+            0.11,
+            95
+          ]
+        },
+        "$description": "Component background, hover"
+      },
+      "5": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.9,
+            0.13,
+            95
+          ]
+        },
+        "$description": "Component background, pressed or selected"
+      },
+      "6": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.82,
+            0.12,
+            95
+          ]
+        },
+        "$description": "Subtle border and separator"
+      },
+      "7": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.74,
+            0.12,
+            95
+          ]
+        },
+        "$description": "Border"
+      },
+      "8": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.66,
+            0.12,
+            95
+          ]
+        },
+        "$description": "Strong border, focus"
+      },
+      "9": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.88,
+            0.17,
+            95
+          ]
+        },
+        "$description": "Solid background"
+      },
+      "10": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.84,
+            0.17,
+            95
+          ]
+        },
+        "$description": "Solid background, hover"
+      },
+      "11": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.45,
+            0.09,
+            95
+          ]
+        },
+        "$description": "Low-contrast text"
+      },
+      "12": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.3,
+            0.06,
+            95
+          ]
+        },
+        "$description": "High-contrast text"
+      },
+      "contrast": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.1898,
+            0.0116,
+            73.2
+          ]
+        },
+        "$description": "Text on the solid background (steps 9 and 10)"
+      }
+    },
+    "success": {
+      "1": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.9721,
+            0.0057,
+            100.12
+          ]
+        },
+        "$description": "App background"
+      },
+      "2": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.9493,
+            0.0108,
+            96.45
+          ]
+        },
+        "$description": "Subtle background"
+      },
+      "3": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.9402,
+            0.012,
+            103.75
+          ]
+        },
+        "$description": "Component background"
+      },
+      "4": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.9218,
+            0.0149,
+            114.36
+          ]
+        },
+        "$description": "Component background, hover"
+      },
+      "5": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.8998,
+            0.0188,
+            122.48
+          ]
+        },
+        "$description": "Component background, pressed or selected"
+      },
+      "6": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.8778,
+            0.0229,
+            127.75
+          ]
+        },
+        "$description": "Subtle border and separator"
+      },
+      "7": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.8448,
+            0.0294,
+            132.8
+          ]
+        },
+        "$description": "Border"
+      },
+      "8": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.7898,
+            0.0404,
+            137.58
+          ]
+        },
+        "$description": "Strong border, focus"
+      },
+      "9": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.5,
+            0.0999,
+            145
+          ]
+        },
+        "$description": "Solid background"
+      },
+      "10": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.44,
+            0.09,
+            145
+          ]
+        },
+        "$description": "Solid background, hover"
+      },
+      "11": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.4131,
+            0.073,
+            142.56
+          ]
+        },
+        "$description": "Low-contrast text"
+      },
+      "12": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.2984,
+            0.038,
+            134.06
+          ]
+        },
+        "$description": "High-contrast text"
+      },
+      "contrast": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.9585,
+            0.0098,
+            87.47
+          ]
+        },
+        "$description": "Text on the solid background (steps 9 and 10)"
+      }
+    },
+    "warning": {
+      "1": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.9757,
+            0.0067,
+            83.88
+          ]
+        },
+        "$description": "App background"
+      },
+      "2": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.9541,
+            0.0121,
+            84.82
+          ]
+        },
+        "$description": "Subtle background"
+      },
+      "3": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.9498,
+            0.0145,
+            83.04
+          ]
+        },
+        "$description": "Component background"
+      },
+      "4": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.941,
+            0.0193,
+            80.79
+          ]
+        },
+        "$description": "Component background, hover"
+      },
+      "5": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.9305,
+            0.025,
+            79.22
+          ]
+        },
+        "$description": "Component background, pressed or selected"
+      },
+      "6": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.92,
+            0.0308,
+            78.24
+          ]
+        },
+        "$description": "Subtle border and separator"
+      },
+      "7": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.9043,
+            0.0394,
+            77.31
+          ]
+        },
+        "$description": "Border"
+      },
+      "8": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.8781,
+            0.0539,
+            76.42
+          ]
+        },
+        "$description": "Strong border, focus"
+      },
+      "9": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.74,
+            0.13,
+            75
+          ]
+        },
+        "$description": "Solid background"
+      },
+      "10": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.69,
+            0.13,
+            72
+          ]
+        },
+        "$description": "Solid background, hover"
+      },
+      "11": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.47,
+            0.09,
+            65
+          ]
+        },
+        "$description": "Low-contrast text"
+      },
+      "12": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.3824,
+            0.0531,
+            74.74
+          ]
+        },
+        "$description": "High-contrast text"
+      },
+      "contrast": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.1898,
+            0.0116,
+            73.2
+          ]
+        },
+        "$description": "Text on the solid background (steps 9 and 10)"
+      }
+    },
+    "info": {
+      "1": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.9724,
+            0.0041,
+            102.42
+          ]
+        },
+        "$description": "App background"
+      },
+      "2": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.9497,
+            0.0086,
+            96.99
+          ]
+        },
+        "$description": "Subtle background"
+      },
+      "3": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.941,
+            0.0077,
+            109.06
+          ]
+        },
+        "$description": "Component background"
+      },
+      "4": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.9234,
+            0.0073,
+            138.43
+          ]
+        },
+        "$description": "Component background, hover"
+      },
+      "5": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.9024,
+            0.0092,
+            167.98
+          ]
+        },
+        "$description": "Component background, pressed or selected"
+      },
+      "6": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.8813,
+            0.0126,
+            184.61
+          ]
+        },
+        "$description": "Subtle border and separator"
+      },
+      "7": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.8498,
+            0.0187,
+            196.85
+          ]
+        },
+        "$description": "Border"
+      },
+      "8": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.7971,
+            0.0297,
+            205.5
+          ]
+        },
+        "$description": "Strong border, focus"
+      },
+      "9": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.52,
+            0.09,
+            215
+          ]
+        },
+        "$description": "Solid background"
+      },
+      "10": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.46,
+            0.08,
+            215
+          ]
+        },
+        "$description": "Solid background, hover"
+      },
+      "11": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.4275,
+            0.0622,
+            213.14
+          ]
+        },
+        "$description": "Low-contrast text"
+      },
+      "12": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.3054,
+            0.0259,
+            204.56
+          ]
+        },
+        "$description": "High-contrast text"
+      },
+      "contrast": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.9585,
+            0.0098,
+            87.47
+          ]
+        },
+        "$description": "Text on the solid background (steps 9 and 10)"
+      }
+    }
+  }
+}

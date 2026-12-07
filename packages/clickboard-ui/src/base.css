@@ -1,0 +1,57 @@
+/*
+ * Base styles every component builds on. Load after tokens.css.
+ * The class names here are provisional until the API contract (Phase 0.4).
+ */
+@layer cb.reset, cb.tokens, cb.themes, cb.modes, cb.base, cb.components, cb.theme-styles;
+
+@layer cb.base {
+  /*
+   * The focus indicator. Tokens choose a ring (outline), an underline
+   * (::after), or both; a width of 0 turns one off. The default theme uses a
+   * ring, etherfield an underline with a glow.
+   */
+  :where(.cb-focusable, .cb-focusable-within) {
+    position: relative;
+  }
+
+  :where(.cb-focusable):focus-visible,
+  :where(.cb-focusable-within):has(:focus-visible) {
+    outline: var(--cb-focus-ring-width) solid var(--cb-color-focus-color);
+    outline-offset: var(--cb-focus-ring-offset);
+  }
+
+  :where(.cb-focusable, .cb-focusable-within)::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: var(--cb-focus-underline-offset);
+    block-size: var(--cb-focus-underline-width);
+    background: var(--cb-color-focus-color);
+    box-shadow: var(--cb-shadow-focus-glow);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--cb-motion-duration-fast) var(--cb-motion-easing-out);
+  }
+
+  /* A wrapper's control has no border of its own, so the underline sits 1px closer. */
+  :where(.cb-focusable-within)::after {
+    inset-block-end: var(--cb-focus-underline-offset-outer);
+  }
+
+  :where(.cb-focusable):focus-visible::after,
+  :where(.cb-focusable-within):has(:focus-visible)::after {
+    opacity: 1;
+  }
+
+  @media (forced-colors: active) {
+    :where(.cb-focusable):focus-visible,
+    :where(.cb-focusable-within):has(:focus-visible) {
+      outline: 2px solid Highlight;
+      outline-offset: 2px;
+    }
+
+    :where(.cb-focusable, .cb-focusable-within)::after {
+      display: none;
+    }
+  }
+}

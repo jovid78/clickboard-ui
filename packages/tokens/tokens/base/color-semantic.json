@@ -1,0 +1,210 @@
+{
+  "$description": "Semantic colors: what components use. Each one points at a scale step, so it's the same in every color mode.",
+  "color": {
+    "$type": "color",
+    "bg": {
+      "canvas": {
+        "$value": "{color.gray.1}",
+        "$description": "The page"
+      },
+      "subtle": {
+        "$value": "{color.gray.2}",
+        "$description": "A slightly set-off area: sidebars, table headers"
+      },
+      "surface": {
+        "$value": "{color.gray.1}",
+        "$description": "Raised surfaces: cards, popups, dialogs"
+      },
+      "field": {
+        "$value": "{color.gray.1}",
+        "$description": "Inside form controls"
+      },
+      "tint": {
+        "$value": "{color.gray.12}",
+        "$description": "A translucent wash for hover and selected rows, over any background",
+        "$extensions": {
+          "ui.clickboard": {
+            "alpha": 0.06
+          }
+        }
+      },
+      "tint-hover": {
+        "$value": "{color.gray.12}",
+        "$description": "bg.tint, hovered",
+        "$extensions": {
+          "ui.clickboard": {
+            "alpha": 0.1
+          }
+        }
+      },
+      "inverse": {
+        "$value": "{color.gray.12}",
+        "$description": "Inverted surfaces: tooltips, the dark button"
+      },
+      "inverse-hover": {
+        "$value": "{color.gray.12}",
+        "$description": "bg.inverse, hovered",
+        "$extensions": {
+          "ui.clickboard": {
+            "mix": {
+              "with": "{color.gray.1}",
+              "amount": 0.85
+            }
+          }
+        }
+      },
+      "accent": {
+        "$value": "{color.accent.9}",
+        "$description": "Solid accent: primary buttons, checked controls"
+      },
+      "accent-hover": {
+        "$value": "{color.accent.10}",
+        "$description": "bg.accent, hovered or pressed"
+      },
+      "accent-subtle": {
+        "$value": "{color.accent.3}",
+        "$description": "A light accent background: selected items, badges"
+      },
+      "accent-subtle-hover": {
+        "$value": "{color.accent.4}",
+        "$description": "bg.accent-subtle, hovered"
+      },
+      "danger": {
+        "$value": "{color.danger.9}",
+        "$description": "Solid danger: destructive buttons"
+      },
+      "danger-hover": {
+        "$value": "{color.danger.10}",
+        "$description": "bg.danger, hovered"
+      },
+      "danger-subtle": {
+        "$value": "{color.danger.3}",
+        "$description": "A light danger background: error alerts"
+      },
+      "success": {
+        "$value": "{color.success.9}"
+      },
+      "success-subtle": {
+        "$value": "{color.success.3}"
+      },
+      "warning": {
+        "$value": "{color.warning.9}"
+      },
+      "warning-subtle": {
+        "$value": "{color.warning.3}"
+      },
+      "info": {
+        "$value": "{color.info.9}"
+      },
+      "info-subtle": {
+        "$value": "{color.info.3}"
+      }
+    },
+    "fg": {
+      "default": {
+        "$value": "{color.gray.12}",
+        "$description": "Body text"
+      },
+      "muted": {
+        "$value": "{color.gray.11}",
+        "$description": "Secondary text: descriptions, placeholders, captions"
+      },
+      "inverse": {
+        "$value": "{color.gray.1}",
+        "$description": "Text on bg.inverse"
+      },
+      "accent": {
+        "$value": "{color.accent.11}",
+        "$description": "Accent text and links"
+      },
+      "on-accent": {
+        "$value": "{color.accent.contrast}",
+        "$description": "Text on bg.accent"
+      },
+      "danger": {
+        "$value": "{color.danger.11}",
+        "$description": "Error text"
+      },
+      "on-danger": {
+        "$value": "{color.danger.contrast}",
+        "$description": "Text on bg.danger"
+      },
+      "on-danger-subtle": {
+        "$value": "{color.danger.11}",
+        "$description": "Text on bg.danger-subtle: error alerts and field messages"
+      },
+      "success": {
+        "$value": "{color.success.11}"
+      },
+      "on-success": {
+        "$value": "{color.success.contrast}"
+      },
+      "warning": {
+        "$value": "{color.warning.11}"
+      },
+      "on-warning": {
+        "$value": "{color.warning.contrast}"
+      },
+      "info": {
+        "$value": "{color.info.11}"
+      },
+      "on-info": {
+        "$value": "{color.info.contrast}"
+      }
+    },
+    "border": {
+      "subtle": {
+        "$value": "{color.gray.6}",
+        "$description": "Decorative separators"
+      },
+      "default": {
+        "$value": "{color.gray.7}",
+        "$description": "Card and popup edges"
+      },
+      "control": {
+        "$value": "{color.gray.9}",
+        "$description": "The edge of a form control. At least 3:1 against its background (WCAG 1.4.11)"
+      },
+      "accent": {
+        "$value": "{color.accent.8}"
+      },
+      "danger": {
+        "$value": "{color.danger.9}",
+        "$description": "The edge of an invalid control"
+      }
+    },
+    "focus": {
+      "color": {
+        "$value": "{color.accent.9}",
+        "$description": "The focus ring or underline"
+      },
+      "glow": {
+        "$value": "{color.accent.9}",
+        "$description": "A soft wash around a focused control",
+        "$extensions": {
+          "ui.clickboard": {
+            "alpha": 0.35
+          }
+        }
+      },
+      "shadow": {
+        "$value": "{color.accent.9}",
+        "$description": "The color of shadow.focus-glow",
+        "$extensions": {
+          "ui.clickboard": {
+            "alpha": 0.55
+          }
+        }
+      }
+    },
+    "shadow": {
+      "$value": "{color.gray.12}",
+      "$description": "The color of shadow.popup",
+      "$extensions": {
+        "ui.clickboard": {
+          "alpha": 0.16
+        }
+      }
+    }
+  }
+}

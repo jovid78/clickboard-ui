@@ -1,0 +1,80 @@
+{
+  "$description": "Etherfield's semantic colors, where they differ from the default. Matches Field Manual (etherfield-ui/packages/ui/src/panda/semanticTokens.ts).",
+  "color": {
+    "$type": "color",
+    "bg": {
+      "canvas": {
+        "$value": "{color.gray.2}",
+        "$description": "Field Manual bg.canvas (paper)"
+      },
+      "subtle": {
+        "$value": "{color.gray.3}"
+      },
+      "surface": {
+        "$value": "{color.gray.2}",
+        "$description": "Popups are paper too"
+      },
+      "inverse-hover": {
+        "$value": "{color.gray.12}",
+        "$description": "Field Manual bg.inverseHover",
+        "$extensions": {
+          "ui.clickboard": {
+            "mix": {
+              "with": "{color.gray.2}",
+              "amount": 0.85
+            }
+          }
+        }
+      }
+    },
+    "fg": {
+      "inverse": {
+        "$value": "{color.gray.2}",
+        "$description": "Field Manual fg.inverse (paper)"
+      },
+      "accent": {
+        "$value": "{color.accent.9}",
+        "$description": "Field Manual fg.accent (red)"
+      },
+      "danger": {
+        "$value": "{color.gray.12}",
+        "$description": "Error text is ink (paper in dark mode): the yellow marks carry the color"
+      },
+      "on-danger-subtle": {
+        "$value": "{color.danger.contrast}",
+        "$description": "Ink on the yellow danger area, in both modes"
+      }
+    },
+    "border": {
+      "default": {
+        "$value": "{color.gray.12}",
+        "$description": "Field Manual border.default (ink)"
+      },
+      "subtle": {
+        "$value": "{color.gray.12}",
+        "$description": "Field Manual border.subtle",
+        "$extensions": {
+          "ui.clickboard": {
+            "alpha": 0.2
+          }
+        }
+      },
+      "control": {
+        "$value": "{color.gray.12}"
+      },
+      "danger": {
+        "$value": "{color.gray.12}",
+        "$description": "An invalid field keeps its normal edge; the message marks the error"
+      }
+    },
+    "shadow": {
+      "$value": "{color.gray.12}",
+      "$description": "Field Manual's popup shadow color",
+      "$extensions": {
+        "ui.clickboard": {
+          "alpha": 0.18
+        }
+      }
+    }
+  }
+}

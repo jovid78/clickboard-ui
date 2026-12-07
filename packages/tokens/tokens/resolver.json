@@ -1,0 +1,69 @@
+{
+  "$description": "How token sets combine, in the shape of the DTCG Resolver draft: a base set plus modifiers. Each modifier may only change its own layer (contributing/tokens.md).",
+  "sets": {
+    "base": [
+      "base/color-scales.json",
+      "base/color-semantic.json",
+      "base/dimension.json",
+      "base/typography.json",
+      "base/motion.json",
+      "base/effects.json"
+    ]
+  },
+  "modifiers": {
+    "theme": {
+      "default": "default",
+      "contexts": {
+        "default": [],
+        "etherfield": {
+          "light": [
+            "themes/etherfield/color-scales.json",
+            "themes/etherfield/color-semantic.json",
+            "themes/etherfield/typography.json",
+            "themes/etherfield/shape.json",
+            "themes/etherfield/own.json"
+          ],
+          "dark": [
+            "themes/etherfield/dark.json"
+          ]
+        }
+      }
+    },
+    "color-mode": {
+      "default": "light",
+      "contexts": {
+        "light": [],
+        "dark": [
+          "modes/dark.json"
+        ]
+      }
+    },
+    "contrast": {
+      "default": "normal",
+      "contexts": {
+        "normal": [],
+        "more": [
+          "modes/contrast-more.json"
+        ]
+      }
+    },
+    "density": {
+      "default": "comfortable",
+      "contexts": {
+        "comfortable": [],
+        "compact": [
+          "modes/compact.json"
+        ]
+      }
+    },
+    "motion": {
+      "default": "full",
+      "contexts": {
+        "full": [],
+        "reduced": [
+          "modes/reduced-motion.json"
+        ]
+      }
+    }
+  }
+}

@@ -7,14 +7,17 @@
   },
   "scripts": {
     "build": "tsc -b tsconfig.packages.json && pnpm --recursive --filter \"./packages/*\" run build",
-    "check": "tsc -b tsconfig.json",
-    "lint": "oxlint -f unix && dprint check && node scripts/check-packages.mjs",
+    "check": "tsc -b tsconfig.json && tsc -p apps/specimen/tsconfig.json",
+    "lint": "oxlint -f unix && dprint check && node scripts/check-packages.mjs && node packages/tokens/src/cli.ts --check",
     "lint-fix": "oxlint --fix && dprint fmt",
     "test": "vitest run",
     "test-watch": "vitest",
     "bump-ui-kit": "node scripts/bump-ui-kit.mjs",
     "changeset-version": "changeset version",
-    "changeset-publish": "pnpm build && changeset publish"
+    "changeset-publish": "pnpm build && changeset publish",
+    "tokens": "node packages/tokens/src/cli.ts",
+    "specimen": "pnpm --filter @clickboard-ui/specimen dev",
+    "specimen:screenshots": "pnpm --filter @clickboard-ui/specimen screenshots"
   },
   "devDependencies": {
     "@changesets/cli": "^3.1.0",

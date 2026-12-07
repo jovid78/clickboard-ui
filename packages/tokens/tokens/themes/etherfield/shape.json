@@ -1,0 +1,98 @@
+{
+  "$description": "Field Manual radii, focus and shadows, and the hazard style for danger.",
+  "radius": {
+    "$type": "dimension",
+    "sm": {
+      "$value": {
+        "value": 2,
+        "unit": "px"
+      }
+    },
+    "md": {
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      },
+      "$description": "Field Manual: a control's corners"
+    },
+    "lg": {
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      }
+    }
+  },
+  "focus": {
+    "$type": "dimension",
+    "ring": {
+      "width": {
+        "$value": {
+          "value": 0,
+          "unit": "px"
+        }
+      }
+    },
+    "underline": {
+      "width": {
+        "$value": {
+          "value": 2,
+          "unit": "px"
+        }
+      }
+    }
+  },
+  "shadow": {
+    "$type": "shadow",
+    "popup": {
+      "$value": {
+        "color": "{color.shadow}",
+        "offsetX": {
+          "value": 3,
+          "unit": "px"
+        },
+        "offsetY": {
+          "value": 3,
+          "unit": "px"
+        },
+        "blur": {
+          "value": 0,
+          "unit": "px"
+        },
+        "spread": {
+          "value": 0,
+          "unit": "px"
+        }
+      },
+      "$description": "A hard offset, like a sheet of paper on the page"
+    },
+    "focus-glow": {
+      "$value": {
+        "color": "{color.focus.shadow}",
+        "offsetX": {
+          "value": 0,
+          "unit": "px"
+        },
+        "offsetY": {
+          "value": 2,
+          "unit": "px"
+        },
+        "blur": {
+          "value": 10,
+          "unit": "px"
+        },
+        "spread": {
+          "value": 0,
+          "unit": "px"
+        }
+      },
+      "$description": "The soft glow under the focus underline"
+    }
+  },
+  "danger": {
+    "style": {
+      "$type": "keyword",
+      "$value": "hazard",
+      "$description": "Industrial hazard stripes, yellow and ink"
+    }
+  }
+}

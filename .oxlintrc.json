@@ -23,6 +23,8 @@
     "import/no-duplicates": "error",
     "import/no-self-import": "error",
     "import/no-empty-named-blocks": "error",
+    // Components load their own stylesheet with `import "./x.css"`.
+    "import/no-unassigned-import": ["error", { "allow": ["**/*.css"] }],
     "typescript/no-unnecessary-type-assertion": "error",
     "typescript/no-unnecessary-type-constraint": "error",
     "typescript/no-useless-empty-export": "error",
@@ -66,12 +68,17 @@
   },
   "overrides": [{
     // Phase 0.1 placeholders. Remove this override once each package has code.
-    "files": ["packages/*/src/index.ts"],
+    "files": ["packages/test-utils/src/index.ts"],
     "rules": {
       "unicorn/no-empty-file": "off"
     }
   }, {
-    "files": ["scripts/**", "**/test/**"],
+    "files": [
+      "scripts/**",
+      "**/scripts/**",
+      "**/test/**",
+      "packages/tokens/src/cli.ts"
+    ],
     "rules": {
       "eslint/no-console": "off"
     }
