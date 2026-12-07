@@ -2,16 +2,16 @@
 
 A styled component library for [Effect UI](https://github.com/Effect-TS/ui) built on `@effect/ui-kit`, styled with plain CSS and CSS variables.
 
-Status: Phase 0.1 (repo and tooling) is set up. See the [repo README](../README.md).
+Status: Phase 0.2 (tokens) is built and partly reviewed: see [phase-0.2.md](phase-0.2.md) and [review-steps.md](review-steps.md). The rest of its theme review moves to 0.9, once there's a minimal kitchen sink. Phase 0.1 (repo and tooling) is done. Next: 0.3.
 
 ## Goals, in priority order
 
 1. **Accessible:** as accessible as React Spectrum.
 2. **Manageable:** one API shape everywhere, rules that machines enforce, small layers.
-3. **Super themable:** as themable as shadcn/ui or more. Every themable value is a token, and every token is also exposed as a CSS variable that apps can read.
+3. **Super themable and flexible:** as themable as shadcn/ui or more, so very different looks share one library. Every themable value is a token, and every token is also exposed as a CSS variable that apps can read. A style choice that isn't one value, like how danger is drawn, is a token switch, never a branch in a component.
 4. **Correct:** idiomatic Effect UI and ui-kit, and modern standard CSS.
 5. **Agent-assisted development:** tooling like vercel-labs/ui (UI SDK) has, so agents can build clickboard-ui, and build apps and primitives with it. This covers development time only. See [Non-goals](#non-goals).
-6. **Complete:** at least shadcn's catalog.
+6. **Complete:** at least Fluid Functionalism's and Ariakit's catalogs combined. The list is in [catalog.md](catalog.md).
 
 ## Decisions so far
 
@@ -51,20 +51,7 @@ None right now.
 
 ## References
 
-All cloned into a local references folder, outside this repo.
-
-| Reference | Use it for |
-|---|---|
-| `effect-ui` (`packages/ui-kit`, `ai-docs`, `packages/ui-devtools`, `packages/tools/ai-docgen`) | The base layer. The source of truth for idioms, testing (`TestHost`, `HtmlPlay`) and state ownership (`ai-docs/src/10_ui/27_state-ownership.ts`). |
-| `react-spectrum` | Accessibility ground truth: written specs (`specs/accessibility`), `@react-aria` hooks, hard widgets (date, color, table, tree, drag and drop), i18n, forced-colors visual tests, per-component testers |
-| `vercel-labs-ui` (UI SDK) | Agent tooling, the test matrix and CI tiers, the primitive-authoring model, the contributing docs layout |
-| `ariakit` | Composable primitives (store, composite, collection), focus edge cases (regression sandboxes), `@ariakit/test`, relative color tokens (`@ariakit/tailwind`) |
-| `shadn-ui` | Catalog and composition of styled parts, token vocabulary, styles and themes |
-| `park-ui` | A styled catalog on a headless layer: how each component splits into parts and which tokens it needs. Inactive since 2026-02. |
-| `ark-ui` | The headless layer under Park UI: its component APIs and Zag.js state machines |
-| `base-ui` | ui-kit models many behaviors on it, so its docs explain many ui-kit choices |
-| `etherfield-ui` (`etherfield-space/etherfield-ui`) | The project clickboard-ui replaces. Its Field Manual tokens (`packages/ui/src/panda/`) are the source of the etherfield theme, and its components and playground are the visual reference. |
-| `foldkit` | `devtools-mcp`, as a model for an agent MCP server |
+The outside repos we read, where their clones are, and what each is for: [contributing/references.md](../contributing/references.md).
 
 ## Architecture
 
@@ -136,12 +123,12 @@ The goal is to show that every system works end to end before adding more compon
 - AGENTS.md and `contributing/` (architecture, API rules, code rules, pitfalls), in UI SDK's shape.
 - Workspace packages: the published package, `tokens` (DTCG source and generator, build time only), and `test-utils`. See [Architecture](#architecture).
 
-**0.2 Token architecture**
+**0.2 Token architecture** (built; Etherfield and danger reviewed, the rest of the theme review is in 0.9: [phase-0.2.md](phase-0.2.md))
 - DTCG JSON in three tiers: primitive (Radix-style 12-step scales), semantic, component.
 - Draft the semantic token names for review.
 - The generator in `packages/tokens`: `tokens.css`, theme files, TypeScript types and a JSON manifest, with the modifier-layer checks.
 - Modifiers: theme, color mode, contrast, density (two levels). Plus forced colors, reduced motion and the cascade layer order.
-- The default theme, and the etherfield theme built from the Field Manual tokens (with a drafted dark mode and a separate error red).
+- The default theme, and the etherfield theme built from the Field Manual tokens (with a drafted dark mode, and danger drawn as yellow hazard marks).
 - Focus style as a token choice: ring (default) or underline (etherfield).
 - Prototype relative colors (relative color syntax and `color-mix()`).
 
@@ -174,6 +161,22 @@ Every kind of test required from Phase 0, plus the coverage lint.
 - Internal `write-component` and `review` skills.
 - Expert personas: Effect UI, CSS, accessibility.
 
+**0.9 Minimal kitchen sink and theme review**
+Colors and token names are judged on real UI, not swatches. One page shows the smallest set of components that uses every token role, in both themes, both color modes and both densities:
+
+| Component | What it shows |
+|---|---|
+| Button (solid, outline, ghost, destructive) | Accent, neutral and danger fills; focus |
+| Input and Field, with an error | Borders, the field message, the hazard "!" mark |
+| Checkbox, Switch | Selected states, the accent on small controls |
+| Select and Dialog (the pilots) | Popups, shadows, layering, the backdrop |
+| Tabs | Selected and unselected, underline and focus styles |
+| Alert (danger, warning, success, info) | Every status color side by side |
+| Badge | Small status colors |
+| Card with a heading, text and a link | Surfaces, text levels, links |
+
+The ones that aren't pilots come forward from Phases 1 and 2, built to the 0.4 contract. Then finish the Phase 0.2 review on this page: steps 7–9 of [review-steps.md](review-steps.md) (default theme, semantic names, modes and focus), plus the open questions: how Etherfield's amber warning differs from its yellow danger, and whether dark-mode text should be cooler on the slate page.
+
 **Exit criteria:** the three pilots pass every Phase 0 test in CI and the manual VoiceOver pass. A user can install the package and change the theme without touching its source. A new agent session can build a fourth component from the docs alone.
 
 ### Phase 1: Style every ui-kit component (~50)
@@ -197,7 +200,7 @@ New primitives written in ui-kit's style, proposed upstream first.
 - **3.2 Large:** DataTable and Grid (sorting, selection, column resize, virtualization), Tree, ColorPicker, TagGroup and TokenField. The references are React Spectrum and UI SDK.
 - **3.3 Charts:** pick a library and theme it with clickboard-ui's tokens.
 
-**Exit criteria:** clickboard-ui matches shadcn's catalog.
+**Exit criteria:** clickboard-ui has every component in [catalog.md](catalog.md), except the higher-level ones Phase 4 builds.
 
 ### Phase 4: Higher-level components
 These compose and style what ui-kit and Effect UI already have.
