@@ -15,7 +15,7 @@ The design tokens are written in W3C DTCG JSON and checked and compiled by our o
 | 3 | Shipped CSS: `tokens.css`, `themes/etherfield.css` | `packages/clickboard-ui/src/generated/` | Done |
 | 4 | Typed references (`vars`, `TokenName`) | `packages/clickboard-ui/src/generated/vars.ts`, exported from `clickboard-ui` | Done |
 | 5 | Token manifest (`tokens.json`) | `packages/clickboard-ui/src/generated/` | Done |
-| 6 | Focus indicator (ring or underline, by token) | `packages/clickboard-ui/src/base.css` | Done. Class names are provisional until 0.4. |
+| 6 | Focus indicator (ring or underline, by token) | `packages/clickboard-ui/src/base.css` | Done. The class names are public since 0.4. |
 | 7 | Contrast report | `packages/tokens/reports/contrast.md` | All 248 checks pass |
 | 8 | Field Manual parity report | `packages/tokens/reports/field-manual.md` | All 20 colors match |
 | 9 | Tests | `packages/tokens/test/` | 32 tests pass |
@@ -65,7 +65,7 @@ Apps import the CSS and set attributes on `<html>`, or on any element for theme,
 - `focus.ring.width` and `focus.underline.width` choose the style; 0 turns one off.
 - **Default** is a 2px ring with a 2px offset. **Etherfield** is Field Manual's 2px red underline, 5px below the box, with its glow.
 - In forced-colors mode both become a system Highlight outline.
-- Elements opt in with `cb-focusable`, or with `cb-focusable-within` for a wrapper around an input. These names are provisional until the API contract in 0.4.
+- Elements opt in with `cb-focusable`, or with `cb-focusable-within` for a wrapper around an input. These names are public API since 0.4 ([api-guide.md](../contributing/api-guide.md)).
 
 ## The two themes
 

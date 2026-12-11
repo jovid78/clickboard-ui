@@ -1,6 +1,7 @@
 /*
  * Base styles every component builds on. Load after tokens.css.
- * The class names here are provisional until the API contract (Phase 0.4).
+ * cb-focusable and cb-focusable-within are public API (contributing/api-guide.md):
+ * any element, ours or an app's, uses them for the theme's focus style.
  */
 @layer cb.reset, cb.tokens, cb.themes, cb.modes, cb.theme-modes, cb.base, cb.components, cb.theme-styles;
 
