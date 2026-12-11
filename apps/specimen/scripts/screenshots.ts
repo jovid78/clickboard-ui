@@ -144,6 +144,32 @@ expect(
   dangerStyles.join(" | ")
 )
 
+// More contrast: the default theme's error text goes to danger 12, and
+// etherfield's own contrast file keeps it on its strongest text (gray 12).
+await open({ view: "compare", contrast: "more" })
+const dangerText = async (i: number) => {
+  const pane = `.sp-pane:nth-child(${i})`
+  const danger = await srgb(
+    page,
+    await computed(page, pane, "--cb-color-fg-danger", "color")
+  )
+  const text = await srgb(
+    page,
+    await computed(page, pane, "--cb-color-fg-default", "color")
+  )
+  const step12 = await srgb(
+    page,
+    await computed(page, pane, "--cb-color-danger-12", "color")
+  )
+  return danger === text ? "text" : danger === step12 ? "danger-12" : danger
+}
+const dangerTexts = await Promise.all([1, 2, 3, 4].map(dangerText))
+expect(
+  "more contrast: error text is danger 12 in the default panes, and ink or paper in the etherfield panes",
+  dangerTexts.join() === "danger-12,danger-12,text,text",
+  dangerTexts.join(" | ")
+)
+
 await open({ theme: "default", mode: "light" })
 const muted = await srgb(
   page,

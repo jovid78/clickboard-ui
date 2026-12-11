@@ -1,0 +1,12 @@
+{
+  "$description": "Etherfield's own \"more contrast\" changes, applied after modes/contrast-more.json. Only semantic tokens may change here.",
+  "color": {
+    "$type": "color",
+    "fg": {
+      "danger": {
+        "$value": "{color.gray.12}",
+        "$description": "Error text stays ink (light) or paper (dark), Etherfield's strongest text. The base mode's danger.12 would be dark olive or pale yellow."
+      }
+    }
+  }
+}

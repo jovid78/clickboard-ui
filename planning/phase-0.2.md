@@ -18,9 +18,9 @@ The design tokens are written in W3C DTCG JSON and checked and compiled by our o
 | 6 | Focus indicator (ring or underline, by token) | `packages/clickboard-ui/src/base.css` | Done. Class names are provisional until 0.4. |
 | 7 | Contrast report | `packages/tokens/reports/contrast.md` | All 248 checks pass |
 | 8 | Field Manual parity report | `packages/tokens/reports/field-manual.md` | All 20 colors match |
-| 9 | Tests | `packages/tokens/test/` | 30 tests pass |
+| 9 | Tests | `packages/tokens/test/` | 32 tests pass |
 | 10 | Specimen page | `apps/specimen/` (`pnpm specimen`) | Done |
-| 11 | Browser checks and screenshots | `apps/specimen/scripts/screenshots.ts` (`pnpm specimen:screenshots`) | 15 checks pass, 24 screenshots |
+| 11 | Browser checks and screenshots | `apps/specimen/scripts/screenshots.ts` (`pnpm specimen:screenshots`) | 16 checks pass, 24 screenshots |
 | 12 | Docs | [contributing/tokens.md](../contributing/tokens.md), this file, [review-steps.md](review-steps.md) | Done |
 
 ### 1. Token source
@@ -156,7 +156,7 @@ The names to review. "Default" and "Etherfield" show what each one points at; "s
 ## Decisions made during 0.2
 
 These weren't settled before. They're recorded here and in STYLING.md:
-- **Layer order** is now `cb.reset, cb.tokens, cb.themes, cb.modes, cb.base, cb.components, cb.theme-styles`. Modes come after themes so "more contrast" beats a theme's colors. `cb.theme-styles` is for a theme's structural CSS.
+- **Layer order** is now `cb.reset, cb.tokens, cb.themes, cb.modes, cb.theme-modes, cb.base, cb.components, cb.theme-styles`. Modes come after themes so "more contrast" beats a theme's colors, and `cb.theme-modes` lets a theme adjust the mode (etherfield keeps its error text ink or paper under more contrast, decided in review). `cb.theme-styles` is for a theme's structural CSS.
 - **Contrast and motion only work on `<html>`.** They're user preferences for the whole page. Theme, color mode and density can be set on any element.
 - **Nesting works one level for themes**, which covers a themed preview inside a page. See [contributing/tokens.md](../contributing/tokens.md#why-alias-tokens-are-declared-on-every-scope).
 - **`border.control`** is a separate token for form control edges. It must reach 3:1 (WCAG 1.4.11). Radix's border steps (6–8) don't, so `border.default` stays decorative.

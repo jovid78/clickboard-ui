@@ -19,7 +19,7 @@ import { colorValueToOklab } from "./resolve.ts"
 export const PREFIX = "cb"
 
 export const LAYERS =
-  "@layer cb.reset, cb.tokens, cb.themes, cb.modes, cb.base, cb.components, cb.theme-styles;"
+  "@layer cb.reset, cb.tokens, cb.themes, cb.modes, cb.theme-modes, cb.base, cb.components, cb.theme-styles;"
 
 /** Elements that can change tokens for their subtree. */
 export const SCOPES = "[data-cb-theme], [data-cb-color-mode], [data-cb-density]"
@@ -262,6 +262,30 @@ export const themeCss = (system: System, name: string) => {
   const theme = system.themes.find((t) => t.name === name)
   if (!theme) throw new TokenError(`Unknown theme ${name}`)
   const selector = `[data-cb-theme="${name}"]`
+  // The theme's own mode changes: on the themed element, whether it's the
+  // page root or nested, and on the scopes inside it that don't set a theme.
+  const themed = (root: string, indent: string) =>
+    [
+      `${root}${selector}`,
+      `${root} ${selector}`,
+      `${root}${selector} :is(${SCOPES}):not([data-cb-theme])`,
+      `${root} ${selector} :is(${SCOPES}):not([data-cb-theme])`
+    ].join(`,\n${indent}`)
+  const contrastMore = theme.contrastMore.size === 0 ? [] : [
+    "\n@layer cb.theme-modes {\n",
+    `  @media (prefers-contrast: more) {\n`,
+    block(
+      themed(`:root:not([data-cb-contrast="normal"])`, "    "),
+      declarations(theme.contrastMore),
+      "    "
+    ),
+    "  }\n",
+    block(
+      themed(`:root[data-cb-contrast="more"]`, "  "),
+      declarations(theme.contrastMore)
+    ),
+    "}\n"
+  ]
   return [
     header,
     `${LAYERS}\n\n`,
@@ -271,6 +295,7 @@ export const themeCss = (system: System, name: string) => {
       `${selector} :is([data-cb-color-mode], [data-cb-density]):not([data-cb-theme])`,
       declarations(theme.light, theme.dark, isAlias)
     ),
-    "}\n"
+    "}\n",
+    ...contrastMore
   ].join("")
 }

@@ -71,13 +71,27 @@ describe("validation", () => {
     )
   })
 
+  it("rejects a theme's contrast set that changes a scale step", () => {
+    const theme = {
+      name: "t",
+      light: new Map(),
+      dark: new Map(),
+      contrastMore: set(token("color.gray.11", "color", red))
+    }
+    fails(
+      { themes: [theme] },
+      /theme t contrast more: color\.gray\.11 is in the scale layer/
+    )
+  })
+
   it("rejects a theme that changes density or motion tokens", () => {
     const theme = {
       name: "t",
       light: set(
         token("size.control.md", "dimension", { value: 3, unit: "rem" })
       ),
-      dark: new Map()
+      dark: new Map(),
+      contrastMore: new Map()
     }
     fails(
       { themes: [theme] },
@@ -89,7 +103,8 @@ describe("validation", () => {
     const theme = {
       name: "t",
       light: set(token("color.gray.5", "color", red)),
-      dark: new Map()
+      dark: new Map(),
+      contrastMore: new Map()
     }
     fails(
       { themes: [theme] },
@@ -104,7 +119,8 @@ describe("validation", () => {
         token("color.bg.new", "color", "{color.gray.1}"),
         token("t.color.ok", "color", red)
       ),
-      dark: new Map()
+      dark: new Map(),
+      contrastMore: new Map()
     }
     fails({ themes: [theme] }, /theme t: color\.bg\.new isn't a base token/)
   })

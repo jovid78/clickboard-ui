@@ -203,7 +203,7 @@ WCAG 2 contrast for every pair in `packages/tokens/src/contrast.ts`, in every th
 | `fg.accent` | `bg.canvas` | 11.90 | 4.5 | ✓ |
 | `fg.accent` | `bg.surface` | 11.90 | 4.5 | ✓ |
 | `fg.accent` | `bg.accent-subtle` | 11.29 | 4.5 | ✓ |
-| `fg.danger` | `bg.canvas` | 12.08 | 4.5 | ✓ |
+| `fg.danger` | `bg.canvas` | 16.39 | 4.5 | ✓ |
 | `fg.success` | `bg.canvas` | 7.49 | 4.5 | ✓ |
 | `fg.warning` | `bg.canvas` | 6.19 | 4.5 | ✓ |
 | `fg.info` | `bg.canvas` | 7.09 | 4.5 | ✓ |
@@ -275,7 +275,7 @@ WCAG 2 contrast for every pair in `packages/tokens/src/contrast.ts`, in every th
 | `fg.accent` | `bg.canvas` | 10.70 | 4.5 | ✓ |
 | `fg.accent` | `bg.surface` | 10.70 | 4.5 | ✓ |
 | `fg.accent` | `bg.accent-subtle` | 9.10 | 4.5 | ✓ |
-| `fg.danger` | `bg.canvas` | 11.86 | 4.5 | ✓ |
+| `fg.danger` | `bg.canvas` | 12.49 | 4.5 | ✓ |
 | `fg.success` | `bg.canvas` | 8.34 | 4.5 | ✓ |
 | `fg.warning` | `bg.canvas` | 9.71 | 4.5 | ✓ |
 | `fg.info` | `bg.canvas` | 8.55 | 4.5 | ✓ |

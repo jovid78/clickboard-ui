@@ -14,7 +14,7 @@ From `/Users/jose/projects/clickboard-ui`:
 pnpm install
 pnpm lint      # oxlint, dprint, package checks, and the token checks
 pnpm check     # types
-pnpm test      # 30 tests, including contrast, Field Manual parity and gamut
+pnpm test      # 32 tests, including contrast, Field Manual parity and gamut
 ```
 
 All three should pass. If one fails, stop there and report it.
@@ -25,7 +25,7 @@ All three should pass. If one fails, stop there and report it.
 pnpm specimen:screenshots
 ```
 
-This builds the specimen, runs 15 checks in Chromium, and writes 24 screenshots. Every check should show ✓. Then open the gallery:
+This builds the specimen, runs 16 checks in Chromium, and writes 24 screenshots. Every check should show ✓. Then open the gallery:
 
 ```sh
 open apps/specimen/screenshots/index.html

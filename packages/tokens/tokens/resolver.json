@@ -25,6 +25,9 @@
           ],
           "dark": [
             "themes/etherfield/dark.json"
+          ],
+          "contrast-more": [
+            "themes/etherfield/contrast-more.json"
           ]
         }
       }

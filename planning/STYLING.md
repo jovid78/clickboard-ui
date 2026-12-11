@@ -89,10 +89,10 @@ If a theme ever needs something this can't express (for example its own contrast
 Every stylesheet we ship declares the whole order first:
 
 ```css
-@layer cb.reset, cb.tokens, cb.themes, cb.modes, cb.base, cb.components, cb.theme-styles;
+@layer cb.reset, cb.tokens, cb.themes, cb.modes, cb.theme-modes, cb.base, cb.components, cb.theme-styles;
 ```
 
-- `cb.tokens` holds the base values, `cb.themes` each theme's values, and `cb.modes` contrast, density and motion. Modes come after themes, so "more contrast" beats a theme's own colors.
+- `cb.tokens` holds the base values, `cb.themes` each theme's values, and `cb.modes` contrast, density and motion. Modes come after themes, so "more contrast" beats a theme's own colors. `cb.theme-modes` then holds a theme's own "more contrast" changes, for when the base mode's choices don't suit it.
 - `cb.theme-styles` is for a theme's structural CSS beyond tokens, after the components it changes.
 - Every file declares the order and writes into its layer, so the order holds whatever order the files load in. The CSS build fails if a compiled file's order differs.
 - Any app CSS outside a layer beats all of clickboard-ui, with no specificity fights. Apps that use layers place theirs after `cb`.

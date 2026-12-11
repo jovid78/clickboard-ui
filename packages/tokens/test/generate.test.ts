@@ -27,7 +27,7 @@ describe("generated files", () => {
 
   it("declare the cascade layer order first", () => {
     expect(file("tokens.css")).toContain(
-      "@layer cb.reset, cb.tokens, cb.themes, cb.modes, cb.base, cb.components, cb.theme-styles;"
+      "@layer cb.reset, cb.tokens, cb.themes, cb.modes, cb.theme-modes, cb.base, cb.components, cb.theme-styles;"
     )
   })
 
@@ -74,6 +74,18 @@ describe("generated files", () => {
       "--cb-danger-mark-border: var(--cb-border-width-thin) dotted var(--cb-color-fg-on-danger);"
     )
     expect(file("vars.ts")).toContain("| \"danger.stripe\"")
+  })
+
+  it("apply a theme's own contrast changes after the base mode's", () => {
+    expect(file("tokens.css")).toContain(
+      "--cb-color-fg-danger: var(--cb-color-danger-12);"
+    )
+    const theme = file("themes/etherfield.css")
+    const layer = theme.slice(theme.indexOf("@layer cb.theme-modes {"))
+    expect(layer).toContain(
+      ":root[data-cb-contrast=\"more\"] [data-cb-theme=\"etherfield\"]"
+    )
+    expect(layer).toContain("--cb-color-fg-danger: var(--cb-color-gray-12);")
   })
 
   it("export typed var() references", () => {

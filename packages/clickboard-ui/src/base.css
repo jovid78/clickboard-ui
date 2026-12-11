@@ -2,7 +2,7 @@
  * Base styles every component builds on. Load after tokens.css.
  * The class names here are provisional until the API contract (Phase 0.4).
  */
-@layer cb.reset, cb.tokens, cb.themes, cb.modes, cb.base, cb.components, cb.theme-styles;
+@layer cb.reset, cb.tokens, cb.themes, cb.modes, cb.theme-modes, cb.base, cb.components, cb.theme-styles;
 
 @layer cb.base {
   /*

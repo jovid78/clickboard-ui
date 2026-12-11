@@ -197,6 +197,8 @@ export const merge = (...sets: ReadonlyArray<TokenSet>): TokenSet => {
 export interface ThemeContext {
   readonly light: ReadonlyArray<string>
   readonly dark: ReadonlyArray<string>
+  /** The theme's own "more contrast" changes, applied after the base mode's. */
+  readonly contrastMore: ReadonlyArray<string>
 }
 
 export interface Resolver {
@@ -249,7 +251,11 @@ export const loadResolver = (path: string): Resolver => {
     const context = value as Record<string, unknown>
     themes.set(name, {
       light: files(context.light, `theme.${name}.light`),
-      dark: files(context.dark ?? [], `theme.${name}.dark`)
+      dark: files(context.dark ?? [], `theme.${name}.dark`),
+      contrastMore: files(
+        context["contrast-more"] ?? [],
+        `theme.${name}.contrast-more`
+      )
     })
   }
   return {
@@ -292,6 +298,7 @@ export interface Theme {
   readonly name: string
   readonly light: TokenSet
   readonly dark: TokenSet
+  readonly contrastMore: TokenSet
 }
 
 export interface System {
@@ -404,7 +411,8 @@ export const loadSystem = (resolverPath: string): System => {
     themes: [...resolver.themes].map(([name, context]) => ({
       name,
       light: load(context.light),
-      dark: load(context.dark)
+      dark: load(context.dark),
+      contrastMore: load(context.contrastMore)
     }))
   }
   validate(system)
@@ -519,6 +527,9 @@ export const validate = (system: System) => {
       "theme"
     ], theme.name)
     checkOverrides(errors, base, theme.dark, `${label} dark`, ["scale"])
+    checkOverrides(errors, base, theme.contrastMore, `${label} contrast more`, [
+      "semantic"
+    ])
     const lightScales = [...theme.light.keys()].filter((n) =>
       layerOf(n) === "scale"
     ).sort()
@@ -537,7 +548,14 @@ export const validate = (system: System) => {
     )
     checkReferences(
       errors,
-      merge(base, system.dark, theme.light, theme.dark, system.contrastMore),
+      merge(
+        base,
+        system.dark,
+        theme.light,
+        theme.dark,
+        system.contrastMore,
+        theme.contrastMore
+      ),
       label
     )
   }

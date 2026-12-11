@@ -58,6 +58,7 @@ export const resolveSet = (system: System, context: Context): TokenSet => {
     theme?.light ?? empty,
     dark ? theme?.dark ?? empty : empty,
     context.contrast === "more" ? system.contrastMore : empty,
+    context.contrast === "more" ? theme?.contrastMore ?? empty : empty,
     context.density === "compact" ? system.compact : empty,
     context.motion === "reduced" ? system.reducedMotion : empty
   )

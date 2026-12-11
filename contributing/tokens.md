@@ -67,7 +67,7 @@ The base set is combined with **modifiers**, in the shape of the DTCG Resolver d
 | motion   | `motion.*`                         | motion (reduced)          |
 | theme    | everything else                    | themes                    |
 
-Themes may change scale, semantic and theme tokens, but not density or motion tokens. A theme's own tokens go under its name (`etherfield.*`).
+Themes may change scale, semantic and theme tokens, but not density or motion tokens. A theme can also bring its own "more contrast" file (the `contrast-more` list of its context in `resolver.json`), which may change only semantic tokens and applies after `modes/contrast-more.json`. A theme's own tokens go under its name (`etherfield.*`).
 
 **What the generator checks**, failing on any problem:
 
@@ -85,12 +85,13 @@ Themes may change scale, semantic and theme tokens, but not density or motion to
 Every stylesheet starts with the same layer order:
 
 ```css
-@layer cb.reset, cb.tokens, cb.themes, cb.modes, cb.base, cb.components, cb.theme-styles;
+@layer cb.reset, cb.tokens, cb.themes, cb.modes, cb.theme-modes, cb.base, cb.components, cb.theme-styles;
 ```
 
 - `cb.tokens`: base values on `:root`. Each scale step is one `light-dark(<light>, <dark>)`, and `color-scheme` picks the side.
 - `cb.themes`: each theme's values under `[data-cb-theme="<name>"]`.
 - `cb.modes`: contrast, density and motion. They come after themes, so "more contrast" wins over a theme's own semantic colors.
+- `cb.theme-modes`: a theme's own "more contrast" changes, which win over the base mode's. Etherfield uses it to keep error text ink or paper.
 - `cb.base` and `cb.components`: styles. `cb.theme-styles`: a theme's structural CSS beyond tokens (none yet).
 
 `scripts/build-css.mjs` fails if a compiled file's layer order differs. Lightning CSS's minifier splits the statement, but keeps the order.

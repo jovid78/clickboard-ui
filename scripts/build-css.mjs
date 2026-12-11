@@ -23,6 +23,7 @@ const LAYERS = [
   "cb.tokens",
   "cb.themes",
   "cb.modes",
+  "cb.theme-modes",
   "cb.base",
   "cb.components",
   "cb.theme-styles"
