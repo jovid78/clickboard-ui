@@ -16,4 +16,4 @@ Tokens ([tokens.md](tokens.md)) → base styles (`src/base.css`) → components 
 
 ## How styles reach apps
 
-Each component module imports its own stylesheet. `scripts/build-css.mjs` compiles every `src/**/*.css` file to `dist/` with Lightning CSS, file by file, for the browsers in the package's `browserslist` (Baseline Widely available).
+Each component module imports its own stylesheet. `scripts/build-css.mjs` compiles every `src/**/*.css` file to `dist/` with Lightning CSS, file by file, for the browsers in the package's `browserslist` ([BROWSERS.md](../packages/clickboard-ui/BROWSERS.md)). Then `scripts/build-delivery.mjs` writes `styles.css` and the `no-css/` modules for apps that load CSS themselves. `pnpm delivery` checks every way of loading it ([planning/phase-0.3.md](../planning/phase-0.3.md)).

@@ -8,7 +8,7 @@
   "scripts": {
     "build": "tsc -b tsconfig.packages.json && pnpm --recursive --filter \"./packages/*\" run build",
     "check": "tsc -b tsconfig.json && tsc -p apps/specimen/tsconfig.json",
-    "lint": "oxlint -f unix && dprint check && node scripts/check-packages.mjs && node packages/tokens/src/cli.ts --check",
+    "lint": "oxlint -f unix && dprint check && node scripts/check-packages.mjs && node scripts/check-css.mjs && node packages/tokens/src/cli.ts --check",
     "lint-fix": "oxlint --fix && dprint fmt",
     "test": "vitest run",
     "test-watch": "vitest",
@@ -17,7 +17,8 @@
     "changeset-publish": "pnpm build && changeset publish",
     "tokens": "node packages/tokens/src/cli.ts",
     "specimen": "pnpm --filter @clickboard-ui/specimen dev",
-    "specimen:screenshots": "pnpm --filter @clickboard-ui/specimen screenshots"
+    "specimen:screenshots": "pnpm --filter @clickboard-ui/specimen screenshots",
+    "delivery": "pnpm --filter @clickboard-ui/delivery check"
   },
   "devDependencies": {
     "@changesets/cli": "^3.1.0",

@@ -1,7 +1,7 @@
 // Compiles every stylesheet in a package's src/ into dist/, file by file, so
 // each component module keeps importing its own CSS. Run from the package.
 import browserslist from "browserslist"
-import { browserslistToTargets, transform } from "lightningcss"
+import { browserslistToTargets, Features, transform } from "lightningcss"
 import {
   copyFileSync,
   globSync,
@@ -45,7 +45,10 @@ for (const file of files) {
     code: readFileSync(join(root, file)),
     minify: true,
     sourceMap: true,
-    targets
+    targets,
+    // Color syntax is never rewritten: colors may use features that are
+    // Baseline Newly available (packages/clickboard-ui/BROWSERS.md).
+    exclude: Features.Colors
   })
   for (const warning of warnings) {
     console.warn(`${file}: ${warning.message}`)

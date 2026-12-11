@@ -1,0 +1,16 @@
+/* Phase 0.3 stand-in (see alpha.ts). */
+@layer cb.reset, cb.tokens, cb.themes, cb.modes, cb.theme-modes, cb.base, cb.components, cb.theme-styles;
+
+@layer cb.components {
+  .cb-stand-in {
+    color: var(--cb-color-fg-accent);
+  }
+
+  .cb-stand-in-alpha {
+    display: inline-block;
+    padding: var(--cb-space-1) var(--cb-space-2);
+    border: var(--cb-border-width-thin) solid var(--cb-color-border-default);
+    border-radius: var(--cb-radius-md);
+    background: var(--cb-color-bg-surface);
+  }
+}

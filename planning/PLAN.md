@@ -2,7 +2,7 @@
 
 A styled component library for [Effect UI](https://github.com/Effect-TS/ui) built on `@effect/ui-kit`, styled with plain CSS and CSS variables.
 
-Status: Phase 0.2 (tokens) is built and partly reviewed: see [phase-0.2.md](phase-0.2.md) and [review-steps.md](review-steps.md). The rest of its theme review moves to 0.9, once there's a minimal kitchen sink. Phase 0.1 (repo and tooling) is done. Next: 0.3.
+Status: Phase 0.2 (tokens) is built and partly reviewed: see [phase-0.2.md](phase-0.2.md) and [review-steps.md](review-steps.md). The rest of its theme review moves to 0.9, once there's a minimal kitchen sink. Phase 0.3 (CSS delivery) is built: see [phase-0.3.md](phase-0.3.md). Phase 0.1 (repo and tooling) is done. Next: 0.4.
 
 ## Goals, in priority order
 
@@ -132,12 +132,12 @@ The goal is to show that every system works end to end before adding more compon
 - Focus style as a token choice: ring (default) or underline (etherfield).
 - Prototype relative colors (relative color syntax and `color-mix()`).
 
-**0.3 CSS delivery**
+**0.3 CSS delivery** (built: [phase-0.3.md](phase-0.3.md))
 - A tree-shaking check: a minimal app that imports one component must bundle neither the others' JavaScript nor their CSS. `sideEffects` in `package.json` lists only the stylesheets. The check runs in CI.
-- Minimal apps (Vite, webpack, a server-rendered one, one with no bundler) that install the package and switch themes.
+- Minimal apps (Vite, Effect UI server rendering, CSS bundled without JS imports) that install the package and switch themes. Apps are assumed to use a bundler.
 - Measure the CSS size and set a budget. Agree the browser baseline.
 - The lints: tokens only in component CSS, no undeclared `--cb-` variables.
-- Prove the open points in [STYLING.md](STYLING.md#still-to-prove-phase-03), and document the app setup.
+- Prove the open points in [STYLING.md](STYLING.md#proved-in-phase-03), and document the app setup.
 
 **0.4 The API contract**
 - How components take ui-kit's props and emit its events (controlled-only), while drawing their own markup.
@@ -149,7 +149,7 @@ The goal is to show that every system works end to end before adding more compon
 - **Theme attribute:** a small helper that sets `data-cb-theme` and the color mode, including during server rendering. The full ThemeProvider (saving the choice, switching) comes in Phase 4 and builds on it.
 
 **0.6 Three pilot components: Button, Dialog, Select**
-Each covers one hard case: a simple element, a popup with focus trapping, and a collection with a listbox. Each ships with:
+Each covers one hard case: a simple element, a popup with focus trapping, and a collection with a listbox. They replace the Phase 0.3 stand-ins (`src/stand-in/`) in the delivery checks. Each ships with:
 - a written accessibility spec (React Spectrum's format)
 - every test the [test matrix](#test-matrix) requires from Phase 0, including the manual VoiceOver pass
 - a docs page and its agent-readable Markdown

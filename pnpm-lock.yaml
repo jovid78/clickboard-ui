@@ -40,6 +40,37 @@ importers:
         specifier: ^5.1.2
         version: 5.1.2(@types/node@26.6.11)(vite@8.4.0(@types/node@26.6.11)(yaml@2.9.1))
 
+  apps/delivery:
+    dependencies:
+      '@effect/ui':
+        specifier: https://pkg.pr.new/Effect-TS/ui/@effect/ui@9a74c82
+        version: https://pkg.pr.new/Effect-TS/ui/@effect/ui@9a74c82(effect@4.1.7)
+      '@effect/ui-kit':
+        specifier: https://pkg.pr.new/Effect-TS/ui/@effect/ui-kit@9a74c82
+        version: https://pkg.pr.new/Effect-TS/ui/@effect/ui-kit@9a74c82(@effect/ui@https://pkg.pr.new/Effect-TS/ui/@effect/ui@9a74c82(effect@4.1.7))(effect@4.1.7)
+      clickboard-ui:
+        specifier: workspace:*
+        version: link:../../packages/clickboard-ui
+      effect:
+        specifier: ^4.1.6
+        version: 4.1.7
+    devDependencies:
+      '@types/node':
+        specifier: ^26.6.11
+        version: 26.6.11
+      lightningcss:
+        specifier: ^1.33.0
+        version: 1.33.0
+      playwright:
+        specifier: ^1.65.0
+        version: 1.65.1
+      typescript:
+        specifier: ^7.0.2
+        version: 7.0.2
+      vite:
+        specifier: ^8.3.8
+        version: 8.4.0(@types/node@26.6.11)(yaml@2.9.1)
+
   apps/specimen:
     dependencies:
       '@clickboard-ui/tokens':

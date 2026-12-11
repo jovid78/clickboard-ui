@@ -1,0 +1,10 @@
+{
+  "$description": "Gzipped size limits for the published CSS, in bytes. Globs are relative to the installed package. See planning/STYLING.md.",
+  "gzipBytes": {
+    "dist/generated/tokens.css": 4096,
+    "dist/generated/themes/*.css": 4096,
+    "dist/base.css": 1024,
+    "dist/stand-in/*.css": 1536,
+    "dist/styles.css": 51200
+  }
+}

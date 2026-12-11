@@ -25,6 +25,9 @@
     "./base.css": "./src/base.css",
     "./themes/*.css": "./src/generated/themes/*.css",
     "./tokens.json": "./src/generated/tokens.json",
+    "./styles.css": "./dist/styles.css",
+    "./css/*.css": "./src/*.css",
+    "./no-css/*": "./dist/no-css/*.js",
     "./*": "./src/*.ts",
     "./internal/*": null,
     "./index": null
@@ -50,13 +53,16 @@
       "./base.css": "./dist/base.css",
       "./themes/*.css": "./dist/generated/themes/*.css",
       "./tokens.json": "./dist/generated/tokens.json",
+      "./styles.css": "./dist/styles.css",
+      "./css/*.css": "./dist/*.css",
+      "./no-css/*": "./dist/no-css/*.js",
       "./*": "./dist/*.js",
       "./internal/*": null,
       "./index": null
     }
   },
   "scripts": {
-    "build": "tsc -b tsconfig.json && node ../../scripts/build-css.mjs",
+    "build": "tsc -b tsconfig.json && node ../../scripts/build-css.mjs && node ../../scripts/build-delivery.mjs",
     "check": "tsc -b tsconfig.json"
   },
   "peerDependencies": {

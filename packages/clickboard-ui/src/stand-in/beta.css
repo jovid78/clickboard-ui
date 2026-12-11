@@ -1,0 +1,21 @@
+/* Phase 0.3 stand-in (see alpha.ts). */
+@layer cb.reset, cb.tokens, cb.themes, cb.modes, cb.theme-modes, cb.base, cb.components, cb.theme-styles;
+
+/*
+ * A layer-order probe: if this file, loaded later, could reorder the layers,
+ * this reset rule would beat alpha's component rule and turn its text red.
+ */
+@layer cb.reset {
+  .cb-stand-in {
+    color: var(--cb-color-fg-danger);
+  }
+}
+
+@layer cb.components {
+  .cb-stand-in-beta {
+    display: inline-block;
+    padding: var(--cb-space-2);
+    border-radius: var(--cb-radius-pill);
+    background: var(--cb-color-bg-accent-subtle);
+  }
+}
