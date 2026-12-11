@@ -64,7 +64,7 @@ dev tooling (skills, agent-readable docs, checkers): development time only, noth
 test-utils (shared fixtures, checkers, contrast tools)
 ```
 
-The published package holds the components, their compiled CSS, `tokens.css`, the shipped themes and the token types. The `tokens` workspace package (DTCG source and generator) feeds its build and isn't published separately. Whether anything else is published separately is an [open decision](#open-decisions).
+The published package holds the components, their compiled CSS, `tokens.css`, the shipped themes and the token types. The `tokens` workspace package (DTCG source and generator) feeds its build and isn't published separately. Nothing else is published separately: apps import only what they use, so the package must tree-shake well (checked from Phase 0.3).
 
 ### Theming layers
 1. **Primitive tokens:** raw palette, spacing, radii, type scale, motion
@@ -133,6 +133,7 @@ The goal is to show that every system works end to end before adding more compon
 - Prototype relative colors (relative color syntax and `color-mix()`).
 
 **0.3 CSS delivery**
+- A tree-shaking check: a minimal app that imports one component must bundle neither the others' JavaScript nor their CSS. `sideEffects` in `package.json` lists only the stylesheets. The check runs in CI.
 - Minimal apps (Vite, webpack, a server-rendered one, one with no bundler) that install the package and switch themes.
 - Measure the CSS size and set a budget. Agree the browser baseline.
 - The lints: tokens only in component CSS, no undeclared `--cb-` variables.
@@ -199,6 +200,7 @@ New primitives written in ui-kit's style, proposed upstream first.
 - **3.1 Medium:** Breadcrumb, Pagination, Resizable, Carousel, Command palette.
 - **3.2 Large:** DataTable and Grid (sorting, selection, column resize, virtualization), Tree, ColorPicker, TagGroup and TokenField. The references are React Spectrum and UI SDK.
 - **3.3 Charts:** pick a library and theme it with clickboard-ui's tokens.
+- **3.4 The rest of [catalog.md](catalog.md):** every component there that no earlier phase lists, such as Textarea, Copy button, Banner, Hovercard, Code block and the chat and agent components.
 
 **Exit criteria:** clickboard-ui has every component in [catalog.md](catalog.md), except the higher-level ones Phase 4 builds.
 

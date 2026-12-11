@@ -33,7 +33,7 @@ themes/etherfield/
              color-scales (light), dark (scales), color-semantic, typography, shape, own
 ```
 
-198 tokens: 6 color scales × 13 steps, 43 semantic colors, and spacing, sizes, radii, borders, focus, fonts, motion, shadows, opacity and z-index.
+201 tokens: 6 color scales × 13 steps, 44 semantic colors, and spacing, sizes, radii, borders, focus, fonts, motion, shadows, opacity, z-index and the danger switch.
 
 ### 2. The generator
 `pnpm tokens` validates the tokens and writes the outputs. It fails on any of the rules in [contributing/tokens.md](../contributing/tokens.md#layers-and-modifiers):
@@ -44,7 +44,7 @@ themes/etherfield/
 - a failing contrast pair
 - a Field Manual mismatch
 
-It isn't Style Dictionary. It's about 1,600 lines of our own code, with no dependencies, because we needed `light-dark()` pairs, layer checks, theme-completeness checks and typed `vars`.
+It isn't Style Dictionary. It's about 1,700 lines of our own code, with no dependencies, because we needed `light-dark()` pairs, layer checks, scale-completeness checks and typed `vars`.
 
 ### 3. Shipped CSS
 - `clickboard-ui/tokens.css`: the default theme and all modes. It declares the cascade layer order.
@@ -83,7 +83,7 @@ Apps import the CSS and set attributes on `<html>`, or on any element for theme,
 - **Shape:** 2px and 8px radii, ink borders, and a hard 3px offset popup shadow.
 - **Its own tokens:** the misregistration cyan and magenta and their offsets, for headings in a later phase.
 - **Dark mode is a draft.** The page is slate, `oklch(29% 0.016 250)`: dark mode, not black mode, and cool rather than brown (decided in review). Text is paper. The accent is lifted to `oklch(72% 0.17 31)`, the least that keeps red text at 4.5:1 on the page and its tints, with ink text on solid red.
-- **Hazard-style danger.** The accent red stays for brand, links and focus. Danger uses safety yellow `oklch(88% 0.17 95)` and ink. The designs, for the components in Phase 0.4:
+- **Hazard-style danger.** The accent red stays for brand, links and focus. Danger uses safety yellow `oklch(88% 0.17 95)` and ink. The designs, for the components in Phases 0.6 and 0.9:
   - Fields: the underline stays normal. The message is a mini alert as tall as its "!" square: ink text on light yellow `oklch(94% 0.09 95)`, or a dimmer yellow `oklch(78% 0.13 95)` in dark mode, so the area always differs from the full yellow of the square and stripes. A 16px yellow square with the danger mark border leads it.
   - Alerts: the danger area with ink text and a `danger.stripe` band on the left, with little vertical padding.
   - Destructive buttons: yellow with ink text and an ink edge, or ink with yellow text and a thin yellow edge so it holds on a dark page.

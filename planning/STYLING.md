@@ -43,7 +43,7 @@ What we give up: typed app-wide restyling in a config file (Panda's `theme.exten
   - TypeScript: token-name types, and a `vars` object whose values are `var(…)` strings (`vars.color.fg.muted`), so apps get typed references in inline styles
   - a JSON manifest for docs, agents and the contrast checker
 
-  It resolves references, checks types, fails when a theme or mode leaves out a token, and enforces the modifier layers below. In 0.2 it runs only in our build; apps get it as a CLI later, with the theme builder.
+  It resolves references, checks types, fails when a theme defines a scale without all its steps or a light value without its dark one, and enforces the modifier layers below. Any other token a theme leaves out falls back to the default theme's value. In 0.2 it runs only in our build; apps get it as a CLI later, with the theme builder.
 - The `--cb-` prefix keeps variables and classes clear of app CSS.
 
 ## Modes and themes in DTCG
@@ -57,15 +57,17 @@ modifiers:
   color-mode: light → (base)   | dark → modes/dark.json
   contrast:   normal → (base)  | more → modes/contrast-more.json
   density:    comfortable → (base) | compact → modes/compact.json
+  motion:     full → (base)  | reduced → modes/reduced-motion.json
 ```
 
 **Each modifier changes one layer only**, so CSS combines them and no file is needed per combination. The generator rejects a set that crosses its layer.
 
 | Modifier | Changes | CSS |
 |---|---|---|
-| color-mode | the primitive color scales only | one `light-dark()` per scale step: `--cb-gray-11: light-dark(…, …)` |
+| color-mode | the primitive color scales only | one `light-dark()` per scale step: `--cb-color-gray-11: light-dark(…, …)` |
 | contrast | which step semantic tokens point at (`fg.muted → {gray.12}`, stronger borders) | `@media (prefers-contrast: more)` and `[data-cb-contrast="more"]` |
 | density | size, spacing and font-size tokens (control heights and font sizes too) | `[data-cb-density="compact"]` |
+| motion | motion tokens only (durations and easings) | `@media (prefers-reduced-motion: reduce)` and `[data-cb-motion="reduced"]` |
 | theme | its own scales (light and dark), fonts, and semantic mappings where it differs | `[data-cb-theme="etherfield"]` |
 
 If a theme ever needs something this can't express (for example its own contrast mapping), we add a set for that one combination then.
@@ -107,10 +109,12 @@ Every stylesheet we ship declares the whole order first:
 **Starting themes:**
 - **default:** the base values in `tokens.css`, with the system font stack. Defined by the clickboard-ui maintainers; every app gets it with no setup.
 - **etherfield:** the project owner's theme. clickboard-ui replaces etherfield-ui, so this theme must match etherfield-ui's "Field Manual" styling (`etherfield-ui/packages/ui/src/panda/`) exactly in light mode. The check is a visual comparison with etherfield-ui's playground.
-  - **Colors:** 12-step scales built from Field Manual's base colors: gray from paper to ink, accent from its red. Red stays the accent; errors get a different red, distinct from the accent (chosen in 0.2).
+  - **Colors:** 12-step scales built from Field Manual's base colors: gray from paper to ink, accent from its red. Red stays the accent, for brand, links and focus. Danger is safety yellow with ink, drawn as hazard marks through the `danger.style` switch (chosen in 0.2).
   - **Dark mode:** Field Manual has none. We draft one for the project owner to adjust.
   - **Fonts:** Michroma (logo), Chakra Petch (headings), Atkinson Hyperlegible (body), Bitter (captions), Space Mono (code). The theme only names them, with fallbacks. Apps load the fonts themselves; the docs list the `@fontsource` packages. clickboard-ui bundles no fonts.
-  - **Look beyond values:** the hard offset popup shadow and the cyan/magenta misregistration on headings go in the theme's own CSS. Focus style is a token choice (below).
+  - **Look beyond values:** the hard offset popup shadow is a token (`shadow.popup`), and the cyan/magenta misregistration on headings goes in the theme's own CSS. Focus style is a token choice (below).
+
+**Style choices are tokens.** When a theme picks a style rather than a value, like how danger is drawn, it's a token switch that derives the CSS variables components use, so components never branch on the theme. See [Switches](../contributing/tokens.md#switches).
 
 **Focus style is a token choice.** Every theme picks how focus shows, a ring or an underline, through tokens, not separate CSS. The default theme uses a ring; etherfield uses Field Manual's underline with its glow. The exact tokens are designed in 0.2 (for example ring and underline widths, where the unused one is zero).
 
@@ -120,8 +124,8 @@ Every stylesheet we ship declares the whole order first:
 
 | Need | How |
 |---|---|
-| One brand | Override token variables in their own CSS: `:root { --cb-color-brand: … }` |
-| Themes that switch at runtime | Their own `[data-cb-theme="…"]` blocks, written by hand or generated from DTCG JSON by our token generator (exported as a CLI). The generator fails on a missing token, so a theme can't silently fall back to the default. |
+| One brand | Override token variables in their own CSS: `:root { --cb-color-accent-9: … }` |
+| Themes that switch at runtime | Their own `[data-cb-theme="…"]` blocks, written by hand or generated from DTCG JSON by our token generator (exported as a CLI). The generator checks that each scale a theme defines is complete in light and dark; other tokens it leaves out fall back to the default theme. |
 | Restyling a component | Component tokens first (`--cb-button-radius`), then plain CSS on our classes and data attributes. App CSS wins over our layers. |
 | One instance | `class` and `style` on the component, or a class for one part (per-part class props; see the API contract, Phase 0.4) |
 

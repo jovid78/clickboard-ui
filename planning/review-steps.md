@@ -49,7 +49,7 @@ This one has to be exact, because clickboard-ui replaces etherfield-ui.
 2. Go to **Field Manual parity**. Each row shows Field Manual's own value next to our token. Every pair should look identical.
 3. Read `packages/tokens/reports/field-manual.md`. It lists the ΔE for each pair; all 20 should be ✓.
 4. Compare with etherfield-ui's playground open side by side. Check the page color, text, red, borders, focus underline, popup shadow, fonts, heading sizes and corner radii.
-5. Errors deliberately use a different red. It's in the "Deliberate differences" list.
+5. Danger deliberately uses safety-yellow hazard marks instead of red. It's in the "Deliberate differences" list.
 
 **You're deciding:** does anything differ from Field Manual that shouldn't?
 
@@ -58,7 +58,7 @@ This one has to be exact, because clickboard-ui replaces etherfield-ui.
 Field Manual has no dark mode, so this is a first draft for you to adjust.
 
 1. Specimen: **Theme etherfield, Color mode dark.** Also look at the **compare** view, which shows both themes side by side.
-2. Look at the gray scale (ink to paper), the accent (a red lifted so it reads on ink), the status colors, and the solid fills with ink text.
+2. Look at the gray scale (ink to paper), the accent (a red lifted so it reads on the slate page), the status colors, and the solid fills with ink text.
 
 **You're deciding:** the overall feel, the page darkness (gray 1–2), how bright the red is (accent 9), and whether solid buttons should have ink or paper text.
 

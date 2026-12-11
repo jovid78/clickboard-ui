@@ -1,6 +1,6 @@
 # Contributing
 
-Where things stand: Phase 0.2 (tokens) is built and in review (see [planning/PLAN.md](../planning/PLAN.md#phases)). Sections marked _Phase 0.x_ get written when that phase settles them.
+Where things stand: Phase 0.2 (tokens) is built and partly reviewed, with the rest of its theme review in Phase 0.9 (see [planning/PLAN.md](../planning/PLAN.md#phases)). Sections marked _Phase 0.x_ get written when that phase settles them.
 
 | Guide                              | What it covers                                                      |
 | ---------------------------------- | ------------------------------------------------------------------- |
