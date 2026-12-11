@@ -1,8 +1,8 @@
 # clickboard-ui
 
-A styled, accessible component library for [Effect UI](https://github.com/Effect-TS/ui), built on `@effect/ui-kit` and styled with plain CSS.
+A styled, accessible component library for [Effect UI](https://effect.website) (`effect/ui`), built on its headless kit (`effect/ui/kit`) and styled with plain CSS. It needs `effect` 4.2 (`~4.2.1`): Effect UI is experimental and may change in minor releases, so each minor version is adopted deliberately.
 
-Not released yet: publishing waits until `@effect/ui-kit` is on npm.
+Not released yet.
 
 ## Loading the CSS
 
@@ -16,7 +16,16 @@ import "clickboard-ui/base.css"
 import "clickboard-ui/themes/etherfield.css" // only the themes you offer
 ```
 
-**Server rendering with Effect UI** (`@effect/ui/html/HtmlServerVite`): the same imports. List `clickboard-ui` in your app's `dependencies`, so the plugin bundles it into the server build; Node can't import `.css` files itself. Prerendered pages link the CSS and arrive styled before any JavaScript runs.
+**Server rendering with Effect UI** (`effect/ui/html/HtmlServerVite`): the same imports, plus one line in `vite.config.ts`, because Node can't import `.css` files itself. Bundle clickboard-ui into the server build, with `effect` so both share one copy:
+
+```ts
+export default defineConfig({
+  plugins: [plugin({ entry: "/src/entry.server.ts" })],
+  ssr: { noExternal: ["effect", "clickboard-ui"] }
+})
+```
+
+Prerendered pages link the CSS and arrive styled before any JavaScript runs.
 
 **Loading the CSS yourself** (a CSS bundler such as Lightning CSS, or `<link>` tags): import the modules from `clickboard-ui/no-css/…`, which don't import stylesheets, and load either everything or one file per component:
 

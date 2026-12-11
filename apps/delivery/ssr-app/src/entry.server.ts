@@ -1,6 +1,6 @@
-/// <reference types="@effect/ui/html/HtmlServerViteDocument" />
-import { layerHttp } from "@effect/ui/html/HtmlServerHttp"
-import { document } from "virtual:@effect/ui/document"
+/// <reference types="effect/ui/html/HtmlServerViteDocument" />
+import { layerHttp } from "effect/ui/html/HtmlServerHttp"
+import { document } from "virtual:effect/ui/document"
 import { App } from "./App.ts"
 import { AppRoute } from "./routes.ts"
 

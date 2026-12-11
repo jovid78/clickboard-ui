@@ -1,7 +1,7 @@
-import { UiSchema } from "@effect/ui"
-import { BrowserHost, Html } from "@effect/ui/html"
 import { StandInAlpha } from "clickboard-ui/no-css/stand-in/alpha"
 import { Effect, Layer, Schema } from "effect"
+import { UiSchema } from "effect/ui"
+import { BrowserHost, Html } from "effect/ui/html"
 
 const Message = UiSchema.TaggedEnum({ Ignored: {} })
 

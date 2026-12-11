@@ -8,7 +8,7 @@
 
 ## Dependencies
 
-`effect`, `@effect/ui` and `@effect/ui-kit` are peer dependencies. `clickboard-ui` has no runtime dependencies of its own.
+`effect` is the only peer dependency; Effect UI and ui-kit are part of it (`effect/ui`, `effect/ui/kit`). `clickboard-ui` has no runtime dependencies of its own.
 
 ## Layers
 

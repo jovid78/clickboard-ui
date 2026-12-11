@@ -4,10 +4,6 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
-overrides:
-  '@effect/ui': https://pkg.pr.new/Effect-TS/ui/@effect/ui@9a74c82
-  '@effect/ui-kit': https://pkg.pr.new/Effect-TS/ui/@effect/ui-kit@9a74c82
-
 importers:
 
   .:
@@ -25,8 +21,8 @@ importers:
         specifier: ^0.65.0
         version: 0.65.0
       effect:
-        specifier: ^4.1.6
-        version: 4.1.7
+        specifier: ~4.2.1
+        version: 4.2.1
       lightningcss:
         specifier: ^1.33.0
         version: 1.33.0
@@ -42,18 +38,12 @@ importers:
 
   apps/delivery:
     dependencies:
-      '@effect/ui':
-        specifier: https://pkg.pr.new/Effect-TS/ui/@effect/ui@9a74c82
-        version: https://pkg.pr.new/Effect-TS/ui/@effect/ui@9a74c82(effect@4.1.7)
-      '@effect/ui-kit':
-        specifier: https://pkg.pr.new/Effect-TS/ui/@effect/ui-kit@9a74c82
-        version: https://pkg.pr.new/Effect-TS/ui/@effect/ui-kit@9a74c82(@effect/ui@https://pkg.pr.new/Effect-TS/ui/@effect/ui@9a74c82(effect@4.1.7))(effect@4.1.7)
       clickboard-ui:
         specifier: workspace:*
         version: link:../../packages/clickboard-ui
       effect:
-        specifier: ^4.1.6
-        version: 4.1.7
+        specifier: ~4.2.1
+        version: 4.2.1
     devDependencies:
       '@types/node':
         specifier: ^26.6.11
@@ -106,17 +96,10 @@ importers:
         version: 8.4.0(@types/node@26.6.11)(yaml@2.9.1)
 
   packages/clickboard-ui:
-    dependencies:
-      '@effect/ui':
-        specifier: https://pkg.pr.new/Effect-TS/ui/@effect/ui@9a74c82
-        version: https://pkg.pr.new/Effect-TS/ui/@effect/ui@9a74c82(effect@4.1.7)
-      '@effect/ui-kit':
-        specifier: https://pkg.pr.new/Effect-TS/ui/@effect/ui-kit@9a74c82
-        version: https://pkg.pr.new/Effect-TS/ui/@effect/ui-kit@9a74c82(@effect/ui@https://pkg.pr.new/Effect-TS/ui/@effect/ui@9a74c82(effect@4.1.7))(effect@4.1.7)
     devDependencies:
       effect:
-        specifier: ^4.1.6
-        version: 4.1.7
+        specifier: ~4.2.1
+        version: 4.2.1
 
   packages/test-utils: {}
 
@@ -305,19 +288,6 @@ packages:
     resolution: {integrity: sha512-o7QJa5Idq6VocfyXLsXTuJUZF9OBipDEzCcjqRZQWzb1AdxZigwt6jTZeliyclkfsCuCtYc8678DUVe53uGpGw==}
     cpu: [x64]
     os: [win32]
-
-  '@effect/ui-kit@https://pkg.pr.new/Effect-TS/ui/@effect/ui-kit@9a74c82':
-    resolution: {integrity: sha512-Kl8+x6zhnYh47dsz+74TpyFOIloYq073ssR+9yjTv8ZBW38c8VoyrxluT8YSejRK8Rb08HkDNsIum4HqFfqxSQ==, tarball: https://pkg.pr.new/Effect-TS/ui/@effect/ui-kit@9a74c82}
-    version: 0.0.0
-    peerDependencies:
-      '@effect/ui': ^0.0.0
-      effect: ^4.1.6
-
-  '@effect/ui@https://pkg.pr.new/Effect-TS/ui/@effect/ui@9a74c82':
-    resolution: {integrity: sha512-NWpUOSgnBrGWucyyeeN10r/F8CuUrTZjkt6h518n++mvXsNNBkvVKx79VgTYmpD5DbsN2J5M42Yug7NpJtD5YA==, tarball: https://pkg.pr.new/Effect-TS/ui/@effect/ui@9a74c82}
-    version: 0.0.0
-    peerDependencies:
-      effect: ^4.1.4
 
   '@fontsource/atkinson-hyperlegible@5.3.0':
     resolution: {integrity: sha512-Sp8Ve8+rQmENY2Lv02VH7sLpntzTTvnncnJMTbRE7DX6TLxGraN4ykZfzaUWIoCFmaomwkvNiqmlPkrKBuDoSA==}
@@ -768,8 +738,8 @@ packages:
     resolution: {integrity: sha512-K7z0wMfGYAQejZ7T4iOMlEaqLtCKnueJsZ4HVjBP9VCik/zS2opp2qxO4lU1zJDhPsyfm3vSoZwulvSDGV0RVw==}
     hasBin: true
 
-  effect@4.1.7:
-    resolution: {integrity: sha512-8QUe2XO3auHF5r7+bfIDWxyXlLA0sso4Sia1QYP+vrYA7qb3sq1u2eJmhyXGmKc8yZ+TY2SNxPozeMdyKmWing==}
+  effect@4.2.1:
+    resolution: {integrity: sha512-8iAVVp7ERkoZ/UnvdLryTMv84qJZTdcBHDJgKuPWsfZNrIvcE+otuWtFeEXvobvCmJqoJ++V18Va7ZjNbF2+xw==}
 
   electron-to-chromium@1.5.495:
     resolution: {integrity: sha512-dZcmtNbDI5oeT9uP9Z+D7h/H5C1mvBewDTLgZgo9WgyPmqOXSt2cmoCK99evPygUOn9lyXZ4w0Eb8APrkBjqBA==}
@@ -1282,15 +1252,6 @@ snapshots:
   '@dprint/win32-x64@0.65.0':
     optional: true
 
-  '@effect/ui-kit@https://pkg.pr.new/Effect-TS/ui/@effect/ui-kit@9a74c82(@effect/ui@https://pkg.pr.new/Effect-TS/ui/@effect/ui@9a74c82(effect@4.1.7))(effect@4.1.7)':
-    dependencies:
-      '@effect/ui': https://pkg.pr.new/Effect-TS/ui/@effect/ui@9a74c82(effect@4.1.7)
-      effect: 4.1.7
-
-  '@effect/ui@https://pkg.pr.new/Effect-TS/ui/@effect/ui@9a74c82(effect@4.1.7)':
-    dependencies:
-      effect: 4.1.7
-
   '@fontsource/atkinson-hyperlegible@5.3.0': {}
 
   '@fontsource/bitter@5.3.0': {}
@@ -1564,7 +1525,7 @@ snapshots:
       '@dprint/win32-arm64': 0.65.0
       '@dprint/win32-x64': 0.65.0
 
-  effect@4.1.7: {}
+  effect@4.2.1: {}
 
   electron-to-chromium@1.5.495: {}
 

@@ -45,7 +45,7 @@ The package now ships its CSS four ways: imported by each component module (the 
 
 - **Browsers:** Baseline Widely available, except color features, which may be used once Baseline Newly available. See BROWSERS.md.
 - **Test apps:** Vite only as the bundler, since Effect UI, Foldkit and Fluid Functionalism all use it. Server rendering uses Effect UI's own plugin. webpack and esbuild aren't tested.
-- **Server rendering:** works through Effect UI's plugin, provided the app lists `clickboard-ui` in its dependencies.
+- **Server rendering:** works through Effect UI's plugin, with `ssr: { noExternal: ["effect", "clickboard-ui"] }` in the app's Vite config (needed since `effect` 4.2, which no longer bundles component libraries on its own).
 - **Nothing is published separately;** the package tree-shakes.
 - **Apps use a bundler.** Plain HTML linking files in `dist/` isn't supported, so `dist/`'s layout isn't public API; only the package's exports are.
 

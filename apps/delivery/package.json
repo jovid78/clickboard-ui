@@ -9,10 +9,8 @@
     "check": "node scripts/run.ts"
   },
   "dependencies": {
-    "@effect/ui": "^0.0.0",
-    "@effect/ui-kit": "^0.0.0",
     "clickboard-ui": "workspace:*",
-    "effect": "^4.1.6"
+    "effect": "~4.2.1"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",

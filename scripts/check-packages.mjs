@@ -3,7 +3,7 @@ import { existsSync, globSync, readFileSync } from "node:fs"
 import { join } from "node:path"
 
 const PUBLIC = "clickboard-ui"
-const PEERS = ["@effect/ui", "@effect/ui-kit", "effect"]
+const PEERS = ["effect"]
 const errors = []
 const fail = (where, message) => errors.push(`${where}: ${message}`)
 
@@ -52,22 +52,15 @@ for (const file of globSync("{packages,apps}/*/package.json")) {
   }
 }
 
-const workspace = readFileSync("pnpm-workspace.yaml", "utf8")
-const pins = [
-  ...workspace.matchAll(
-    /"(@effect\/ui(?:-kit)?)": "https:\/\/pkg\.pr\.new\/Effect-TS\/ui\/@effect\/ui(?:-kit)?@([0-9a-f]+)"/g
-  )
-]
-const commits = new Set(pins.map((match) => match[2]))
-if (pins.length !== 2) {
+// effect/ui is experimental and may change in minor releases, so apps get
+// patch updates only (contributing/releasing.md).
+const effectRange = JSON.parse(
+  readFileSync("packages/clickboard-ui/package.json", "utf8")
+).peerDependencies?.effect
+if (!/^~\d+\.\d+\.\d+$/.test(effectRange ?? "")) {
   fail(
-    "pnpm-workspace.yaml",
-    "pin both @effect/ui and @effect/ui-kit in overrides"
-  )
-} else if (commits.size !== 1) {
-  fail(
-    "pnpm-workspace.yaml",
-    "@effect/ui and @effect/ui-kit must be pinned to the same commit"
+    "packages/clickboard-ui/package.json",
+    `the effect peer range must be a tilde range (~4.2.1), not ${effectRange}`
   )
 }
 

@@ -1,9 +1,9 @@
 import "clickboard-ui/tokens.css"
 import "clickboard-ui/base.css"
 import "clickboard-ui/themes/etherfield.css"
-import { BrowserHost } from "@effect/ui/html"
 import { type TokenName, vars } from "clickboard-ui"
 import { Effect, Layer } from "effect"
+import { BrowserHost } from "effect/ui/html"
 import { App } from "./App.ts"
 
 // The generated types in an app: typed var() references for inline styles.

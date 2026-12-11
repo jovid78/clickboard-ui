@@ -9,9 +9,3 @@ fetchTimeout: 180000
 allowBuilds:
   dprint: false
   esbuild: false
-
-# @effect/ui and @effect/ui-kit aren't on npm yet. Both are pinned to one
-# Effect UI commit's pkg.pr.new snapshot; `pnpm bump-ui-kit` moves them together.
-overrides:
-  "@effect/ui": "https://pkg.pr.new/Effect-TS/ui/@effect/ui@9a74c82"
-  "@effect/ui-kit": "https://pkg.pr.new/Effect-TS/ui/@effect/ui-kit@9a74c82"

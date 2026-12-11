@@ -1,6 +1,6 @@
 # clickboard-ui
 
-clickboard-ui is a styled component library for Effect UI (`@effect/ui`). It wraps `@effect/ui-kit`'s headless components, draws its own markup, and styles it with plain CSS and CSS variables. It's one versioned npm package, `clickboard-ui`.
+clickboard-ui is a styled component library for Effect UI (`effect/ui`, part of the `effect` package). It wraps ui-kit's headless components (`effect/ui/kit`), draws its own markup, and styles it with plain CSS and CSS variables. It's one versioned npm package, `clickboard-ui`.
 
 ## Priorities, in order
 
@@ -19,7 +19,7 @@ clickboard-ui is a styled component library for Effect UI (`@effect/ui`). It wra
 
 ## Rules
 
-- **Don't rebuild ui-kit.** Where ui-kit has a component or behavior, style and compose it. Send behavior fixes upstream.
+- **Don't rebuild ui-kit.** Where ui-kit has a component or behavior, style and compose it. Send behavior fixes upstream, to [Effect-TS/effect](https://github.com/Effect-TS/effect).
 - **Controlled only**, like ui-kit: the parent owns values and popup `open` state; components emit events.
 - **Plain CSS only.** No CSS-in-JS, no Panda, no second styling path. Component CSS uses tokens (`var(--cb-…)`) only; `pnpm lint` checks it. See [planning/STYLING.md](planning/STYLING.md).
 - **Tokens** are DTCG JSON in `packages/tokens/tokens/`. Never edit `packages/clickboard-ui/src/generated/`; run `pnpm tokens`. See [contributing/tokens.md](contributing/tokens.md).
@@ -29,19 +29,18 @@ clickboard-ui is a styled component library for Effect UI (`@effect/ui`). It wra
 
 ## Commands
 
-| Command                     | What it does                                                                         |
-| --------------------------- | ------------------------------------------------------------------------------------ |
-| `pnpm install`              | Install. ui-kit comes from a pinned pkg.pr.new snapshot.                             |
-| `pnpm check`                | Type-check every package                                                             |
-| `pnpm build`                | Build every package (`tsc`, then Lightning CSS for stylesheets)                      |
-| `pnpm lint`                 | oxlint, dprint and the package checks                                                |
-| `pnpm lint-fix`             | Fix what oxlint and dprint can                                                       |
-| `pnpm test`                 | Vitest, once (`pnpm test-watch` to watch)                                            |
-| `pnpm tokens`               | Validate the DTCG tokens and write the generated CSS, types, manifest and reports    |
-| `pnpm specimen`             | The token specimen page at http://localhost:4178                                     |
-| `pnpm specimen:screenshots` | Browser checks and screenshots of every theme and mode                               |
-| `pnpm delivery`             | Pack the package, install it in the test apps, and check CSS delivery in 3 browsers  |
-| `pnpm bump-ui-kit [commit]` | Move `@effect/ui` and `@effect/ui-kit` to another Effect UI commit and run the suite |
+| Command                     | What it does                                                                        |
+| --------------------------- | ----------------------------------------------------------------------------------- |
+| `pnpm install`              | Install                                                                             |
+| `pnpm check`                | Type-check every package                                                            |
+| `pnpm build`                | Build every package (`tsc`, then Lightning CSS for stylesheets)                     |
+| `pnpm lint`                 | oxlint, dprint and the package checks                                               |
+| `pnpm lint-fix`             | Fix what oxlint and dprint can                                                      |
+| `pnpm test`                 | Vitest, once (`pnpm test-watch` to watch)                                           |
+| `pnpm tokens`               | Validate the DTCG tokens and write the generated CSS, types, manifest and reports   |
+| `pnpm specimen`             | The token specimen page at http://localhost:4178                                    |
+| `pnpm specimen:screenshots` | Browser checks and screenshots of every theme and mode                              |
+| `pnpm delivery`             | Pack the package, install it in the test apps, and check CSS delivery in 3 browsers |
 
 ## Layout
 

@@ -9,5 +9,5 @@ Where things stand: Phase 0.3 (CSS delivery) is built, and Phase 0.2 (tokens) is
 | [api-guide.md](api-guide.md)       | The one component shape (Phase 0.4)                                 |
 | [code.md](code.md)                 | TypeScript and CSS code rules                                       |
 | [pitfalls.md](pitfalls.md)         | Known traps                                                         |
-| [releasing.md](releasing.md)       | Versions, changesets and the ui-kit pin                             |
+| [releasing.md](releasing.md)       | Versions, changesets and the `effect` range                         |
 | [references.md](references.md)     | Outside repos we read: where they are and what each is for          |

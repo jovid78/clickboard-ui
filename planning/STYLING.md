@@ -101,7 +101,7 @@ Every stylesheet we ship declares the whole order first:
 
 - **Default:** each component module imports its own stylesheet (`import "./button.css"`). The app's bundler includes CSS only for imported modules and splits it per route with the JS. `package.json` sets `"sideEffects": ["**/*.css"]`, so unused modules are dropped and the CSS imports of used ones are kept.
 - **Without CSS imports from JS:** apps import `clickboard-ui/styles.css` (tokens, base and every component; themes stay separate) or per-component files (`clickboard-ui/css/<path>.css`) plus `tokens.css` and `base.css`. They import the modules from `clickboard-ui/no-css/<path>`, copies without the CSS imports. `scripts/build-delivery.mjs` builds both.
-- **Server rendering:** Node can't import `.css` on its own. Effect UI's Vite plugin (`@effect/ui/html/HtmlServerVite`) bundles every dependency that depends on `@effect/ui` into the server build, so this works as long as the app lists `clickboard-ui` in its dependencies.
+- **Server rendering:** Node can't import `.css` on its own. With Effect UI's Vite plugin (`effect/ui/html/HtmlServerVite`), apps add `ssr: { noExternal: ["effect", "clickboard-ui"] }` so the server build bundles clickboard-ui, and `effect` with it so they share one copy. Without it, the build fails on the first `.css` import.
 - **Size budget:** gzipped limits per file in `apps/delivery/budget.json`: tokens 4 KB, each theme 4 KB, base 1 KB, each component 1.5 KB, `styles.css` with every component 50 KB. The delivery checks fail when a file goes over.
 
 The app setup for each case is in the [package README](../packages/clickboard-ui/README.md#loading-the-css).

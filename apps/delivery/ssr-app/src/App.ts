@@ -1,9 +1,9 @@
 import "clickboard-ui/tokens.css"
 import "clickboard-ui/base.css"
-import { UiSchema } from "@effect/ui"
-import { Html } from "@effect/ui/html"
 import { StandInAlpha } from "clickboard-ui"
 import { Schema } from "effect"
+import { UiSchema } from "effect/ui"
+import { Html } from "effect/ui/html"
 import { AppRoute } from "./routes.ts"
 
 const Message = UiSchema.TaggedEnum({ Ignored: {} })
