@@ -41,6 +41,7 @@ Nothing else goes at the top level: no flat props (`Button(h, { variant, onPress
 - **Part names are the kit's** where the kit has the part (`trigger`, `popup`, `title`, `close`), so docs and DOM line up.
 - **Classes:** the root gets `cb-<component>`, and each part `cb-<component>-<part>`, in kebab case: `cb-button`, `cb-dialog-popup`, `cb-dialog-title`, `cb-select-item`. These classes are public API (semver). A component's stylesheet styles only its own classes (`pnpm lint` checks it).
 - **State** comes only from the kit's data attributes (`data-open`, `data-disabled`, `data-checked`, `data-highlighted`, …) and ARIA. Never a second attribute for a state the kit already writes.
+- **Icons:** a component draws its icons with `Icon`, imported by meaning from `clickboard-ui/icon-set` (never from the defaults module directly), so an app's icon set replaces them ([ICONS.md](../planning/ICONS.md)). A new meaning goes in `IconSet` and the defaults.
 - **Focus:** an element that takes focus gets `cb-focusable`, and a wrapper around an input gets `cb-focusable-within` (from `base.css`). They draw the theme's focus style. They're public, so an app's own controls can use them too.
 
 ## 5. Variants, tones and sizes

@@ -80,5 +80,12 @@
       },
       "$description": "The width of one hazard stripe, measured across the stripe. Any dimension, or an alias such as {space.1} (which then also changes with density)."
     }
+  },
+  "icon": {
+    "$type": "number",
+    "stroke-width": {
+      "$value": 1.5,
+      "$description": "The stroke width of outline icons, in the icon's 24-unit grid (Iconoir's own)"
+    }
   }
 }

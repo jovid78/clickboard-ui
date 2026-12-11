@@ -2,7 +2,7 @@
 
 A styled component library for [Effect UI](https://effect.website) (`effect/ui`) built on its headless kit, ui-kit (`effect/ui/kit`), styled with plain CSS and CSS variables.
 
-Status: Phase 0.2 (tokens) is built and partly reviewed: see [phase-0.2.md](phase-0.2.md) and [review-steps.md](review-steps.md). The rest of its theme review moves to 0.9, once there's a minimal kitchen sink. Phase 0.3 (CSS delivery) is built: see [phase-0.3.md](phase-0.3.md). Phase 0.4 (the API contract) is agreed: see [api-guide.md](../contributing/api-guide.md). Phase 0.1 (repo and tooling) is done. Next: 0.5.
+Status: Phase 0.2 (tokens) is built and partly reviewed: see [phase-0.2.md](phase-0.2.md) and [review-steps.md](review-steps.md). The rest of its theme review moves to 0.9, once there's a minimal kitchen sink. Phase 0.3 (CSS delivery) is built: see [phase-0.3.md](phase-0.3.md). Phase 0.4 (the API contract) is agreed: see [api-guide.md](../contributing/api-guide.md). Phase 0.5 (Icon and ThemeScope) is built: see [phase-0.5.md](phase-0.5.md). Phase 0.1 (repo and tooling) is done. Next: 0.6.
 
 ## Goals, in priority order
 
@@ -144,9 +144,9 @@ The goal is to show that every system works end to end before adding more compon
 - Class names, part names, variant data attributes, component tokens and per-instance overrides: the public styling API each component exposes.
 - This is the "one shape everywhere" rule. Every later component copies it.
 
-**0.5 Minimal supporting pieces the pilots need**
-- **Icon:** a first version of the icon model in [ICONS.md](ICONS.md), with the icons the pilots use (`close`, `chevronDown`, `check`).
-- **ThemeScope:** a view function that sets `data-cb-theme`, the color mode, density, contrast and motion on an element, so a subtree can have its own theme, including during server rendering ([phase-0.4.md](phase-0.4.md)). The full ThemeProvider (saving the choice, switching) comes in Phase 4 and builds on it.
+**0.5 Minimal supporting pieces the pilots need** (built: [phase-0.5.md](phase-0.5.md))
+- **Icon:** a first version of the icon model in [ICONS.md](ICONS.md), with the icons the pilots use (`close`, `chevronDown`, `check`). Apps choose their icons at build time, by aliasing `clickboard-ui/icon-set`.
+- **ThemeScope:** a view function that sets `data-cb-theme`, the color mode and density on a `div`, so a subtree can have its own theme, including during server rendering ([api-guide.md](../contributing/api-guide.md)). Contrast and motion apply to the whole page, so they stay on `<html>`. The full ThemeProvider (saving the choice, switching) comes in Phase 4 and builds on it.
 
 **0.6 Three pilot components: Button, Dialog, Select**
 Each covers one hard case: a simple element, a popup with focus trapping, and a collection with a listbox. They replace the Phase 0.3 stand-ins (`src/stand-in/`) in the delivery checks. Each ships with:

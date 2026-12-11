@@ -151,6 +151,7 @@
     --cb-danger-style: solid;
     --cb-danger-mark-border: none;
     --cb-danger-stripe-width: 5px;
+    --cb-icon-stroke-width: 1.5;
   }
   :root, [data-cb-theme], [data-cb-color-mode], [data-cb-density] {
     --cb-color-bg-canvas: var(--cb-color-gray-1);

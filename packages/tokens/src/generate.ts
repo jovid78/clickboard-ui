@@ -139,6 +139,14 @@ const varsTs = (system: System) => {
     "/** Every token as a `var(--cb-…)` reference, for inline styles. */",
     `export const vars = ${JSON.stringify(tree, null, 2)} as const`,
     "",
+    "/** The themes clickboard-ui ships, as `data-cb-theme` values. */",
+    `export const themes = ${
+      JSON.stringify(["default", ...system.themes.map((t) => t.name)])
+    } as const`,
+    "",
+    "/** A theme clickboard-ui ships. */",
+    "export type ThemeName = (typeof themes)[number]",
+    "",
     "/** Every token name, as in the DTCG source. */",
     `export type TokenName =\n${
       [...names].sort().map((n) => `  | ${JSON.stringify(n)}`).join("\n")

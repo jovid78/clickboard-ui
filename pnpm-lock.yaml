@@ -97,6 +97,9 @@ importers:
 
   packages/clickboard-ui:
     devDependencies:
+      '@clickboard-ui/test-utils':
+        specifier: workspace:*
+        version: link:../test-utils
       effect:
         specifier: ~4.2.1
         version: 4.2.1

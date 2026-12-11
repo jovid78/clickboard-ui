@@ -1,0 +1,29 @@
+@layer cb.reset, cb.tokens, cb.themes, cb.modes, cb.theme-modes, cb.base, cb.components, cb.theme-styles;
+
+@layer cb.components {
+  .cb-icon {
+    flex-shrink: 0;
+    inline-size: var(--cb-size-icon-md);
+    block-size: var(--cb-size-icon-md);
+    fill: none;
+    stroke: currentcolor;
+    stroke-width: var(--cb-icon-stroke-width);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .cb-icon[data-size="sm"] {
+    inline-size: var(--cb-size-icon-sm);
+    block-size: var(--cb-size-icon-sm);
+  }
+
+  .cb-icon[data-size="lg"] {
+    inline-size: var(--cb-size-icon-lg);
+    block-size: var(--cb-size-icon-lg);
+  }
+
+  .cb-icon[data-kind="fill"] {
+    fill: currentcolor;
+    stroke: none;
+  }
+}

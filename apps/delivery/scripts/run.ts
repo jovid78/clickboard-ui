@@ -140,7 +140,21 @@ expect(
   betaCss?.name ?? "no CSS for the lazy route"
 )
 
+// vite-app aliases clickboard-ui/icon-set to its own module (vite.config.ts),
+// which replaces the "close" icon. Iconoir's xmark path is the default.
+const DEFAULT_CLOSE = "M6.75827 17.2426"
+const APP_CLOSE = "M4 4L20 20M20 4L4 20"
+expect(
+  "vite: the app's icon set replaces a default icon at build time, and the default is left out",
+  viteJs.some((f) => f.text.includes(APP_CLOSE)) &&
+    !viteJs.some((f) => f.text.includes(DEFAULT_CLOSE))
+)
+
 const ssrHtml = readFileSync(join(root, "ssr-app/dist/index.html"), "utf8")
+expect(
+  "ssr: without an alias, components draw the default icons",
+  ssrHtml.includes("<svg class=\"cb-icon\"") && ssrHtml.includes(DEFAULT_CLOSE)
+)
 const ssrCss = files(join(root, "ssr-app/dist"), ".css")
 const linked = [...ssrHtml.matchAll(/<link[^>]+href="([^"]+\.css)"/g)].map((
   m
@@ -284,6 +298,28 @@ for (const [engine, launch] of engines) {
     `${engine} vite: the component is styled`,
     (await alphaStyled(page)) === "styled",
     await alphaStyled(page)
+  )
+  const icon = await page.evaluate(() => {
+    const svg = document.querySelector(".cb-stand-in-alpha .cb-icon")
+    if (!(svg instanceof SVGSVGElement)) return "missing, or not an SVG element"
+    if (!(svg.firstElementChild instanceof SVGPathElement)) {
+      return "its path isn't an SVG element"
+    }
+    const probe = document.createElement("span")
+    probe.style.width = "var(--cb-size-icon-md)"
+    document.body.append(probe)
+    const md = getComputedStyle(probe).width
+    probe.remove()
+    const style = getComputedStyle(svg)
+    return style.width === md && parseFloat(style.strokeWidth) === 1.5 &&
+        style.fill === "none"
+      ? "drawn"
+      : `width ${style.width} (md ${md}), stroke-width ${style.strokeWidth}, fill ${style.fill}`
+  })
+  expect(
+    `${engine} vite: the icon is SVG, sized and stroked by tokens`,
+    icon === "drawn",
+    icon
   )
   await page.evaluate(() => window.loadBeta())
   const betaLoaded = await waitFor(page, ".cb-stand-in-beta")

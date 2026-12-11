@@ -28,6 +28,7 @@
     "./styles.css": "./dist/styles.css",
     "./css/*.css": "./src/*.css",
     "./no-css/*": "./dist/no-css/*.js",
+    "./icon-set": "./src/icons/defaults.ts",
     "./*": "./src/*.ts",
     "./internal/*": null,
     "./index": null
@@ -56,6 +57,7 @@
       "./styles.css": "./dist/styles.css",
       "./css/*.css": "./dist/*.css",
       "./no-css/*": "./dist/no-css/*.js",
+      "./icon-set": "./dist/icons/defaults.js",
       "./*": "./dist/*.js",
       "./internal/*": null,
       "./index": null
@@ -69,6 +71,7 @@
     "effect": "~4.2.1"
   },
   "devDependencies": {
+    "@clickboard-ui/test-utils": "workspace:*",
     "effect": "~4.2.1"
   }
 }

@@ -40,6 +40,53 @@ Prerendered pages link the CSS and arrive styled before any JavaScript runs.
 @import "clickboard-ui/css/<component>.css";
 ```
 
-**Themes and modes:** set `data-cb-theme`, `data-cb-color-mode` (`light` or `dark`) or `data-cb-density` on `<html>` or any element. See [contributing/tokens.md](../../contributing/tokens.md) for every attribute.
+**Themes and modes:** set `data-cb-theme`, `data-cb-color-mode` (`light` or `dark`) or `data-cb-density` on `<html>`. For part of the page, use `ThemeScope`:
+
+```ts
+import { ThemeScope } from "clickboard-ui/theme-scope"
+
+ThemeScope(h, { props: { theme: "etherfield", colorMode: "dark" } }).children(
+  Hero(h)
+)
+```
+
+Contrast (`data-cb-contrast`) and motion (`data-cb-motion`) apply to the whole page, so they go on `<html>` only. See [contributing/tokens.md](../../contributing/tokens.md) for every attribute.
 
 **Supported browsers:** [BROWSERS.md](BROWSERS.md).
+
+## Icons
+
+Components draw icons by meaning (`close`, `chevronDown`, `check`, …), from the module `clickboard-ui/icon-set`. The defaults are [Iconoir](https://iconoir.com) icons. To use other icons, point that module at your own in your bundler's config. Your module starts from the defaults and replaces what you want:
+
+```ts
+// src/icons.ts
+import type { IconData, IconSet } from "clickboard-ui/icon"
+import * as icons from "./icons.ts"
+
+export * from "clickboard-ui/icons/defaults"
+export const close: IconData = {
+  nodes: [["path", { d: "M4 4L20 20M20 4L4 20" }]]
+}
+
+icons satisfies IconSet // checks that every meaning is there
+```
+
+```ts
+// vite.config.ts (Vitest and server rendering use it too)
+export default defineConfig({
+  resolve: {
+    alias: [{ find: /^clickboard-ui\/icon-set$/, replacement: "/src/icons.ts" }]
+  }
+})
+```
+
+Other bundlers have the same setting (`resolve.alias` in webpack and Rspack, `alias` in esbuild). The icons you replace aren't bundled. Without the alias, components draw the defaults.
+
+`Icon` draws an icon in your own UI too. It's decorative unless you give it a `label`:
+
+```ts
+import { Icon } from "clickboard-ui/icon"
+import { check } from "clickboard-ui/icon-set"
+
+Icon(h, { props: { icon: check, size: "sm" } })
+```

@@ -53,7 +53,7 @@ Standard DTCG: groups, `$type` (inherited from the group), `$value`, `$descripti
 
 - **Semantic.** `color.bg.*`, `color.fg.*`, `color.border.*`, `color.focus.*`, `color.shadow`. Each one **must be a reference** to a scale step (optionally with `alpha` or `mix`). Never a value.
 - **Component.** None yet. They're added when a component needs one, starting in Phase 0.6.
-- **Other tokens** (space, size, radius, border width, focus, font, motion, shadow, opacity, z, `danger.*`) hold values or references. A theme's own tokens go under its name (`etherfield.*`).
+- **Other tokens** (space, size, radius, border width, focus, font, motion, shadow, opacity, z, `danger.*`, `icon.*`) hold values or references. A theme's own tokens go under its name (`etherfield.*`).
 
 ## Layers and modifiers
 

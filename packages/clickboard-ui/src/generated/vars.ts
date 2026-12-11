@@ -223,6 +223,9 @@ export const vars = {
       "semibold": "var(--cb-font-weight-semibold)"
     }
   },
+  "icon": {
+    "stroke-width": "var(--cb-icon-stroke-width)"
+  },
   "motion": {
     "duration": {
       "fast": "var(--cb-motion-duration-fast)",
@@ -286,6 +289,12 @@ export const vars = {
     "toast": "var(--cb-z-toast)"
   }
 } as const
+
+/** The themes clickboard-ui ships, as `data-cb-theme` values. */
+export const themes = ["default","etherfield"] as const
+
+/** A theme clickboard-ui ships. */
+export type ThemeName = (typeof themes)[number]
 
 /** Every token name, as in the DTCG source. */
 export type TokenName =
@@ -454,6 +463,7 @@ export type TokenName =
   | "font.weight.medium"
   | "font.weight.regular"
   | "font.weight.semibold"
+  | "icon.stroke-width"
   | "motion.duration.fast"
   | "motion.duration.instant"
   | "motion.duration.normal"
