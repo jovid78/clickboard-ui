@@ -7,7 +7,7 @@
   },
   "scripts": {
     "build": "tsc -b tsconfig.packages.json && pnpm --recursive --filter \"./packages/*\" run build",
-    "check": "tsc -b tsconfig.json && tsc -p apps/specimen/tsconfig.json",
+    "check": "tsc -b tsconfig.json && tsc -p apps/specimen/tsconfig.json && tsc -p apps/kitchen-sink/tsconfig.json",
     "lint": "oxlint -f unix && dprint check && node scripts/check-packages.mjs && node scripts/check-css.mjs && node packages/tokens/src/cli.ts --check",
     "lint-fix": "oxlint --fix && dprint fmt",
     "test": "vitest run",
@@ -17,7 +17,8 @@
     "tokens": "node packages/tokens/src/cli.ts",
     "specimen": "pnpm --filter @clickboard-ui/specimen dev",
     "specimen:screenshots": "pnpm --filter @clickboard-ui/specimen screenshots",
-    "delivery": "pnpm --filter @clickboard-ui/delivery check"
+    "delivery": "pnpm --filter @clickboard-ui/delivery check",
+    "kitchen-sink": "pnpm --filter @clickboard-ui/kitchen-sink dev"
   },
   "devDependencies": {
     "@changesets/cli": "^3.1.0",

@@ -142,11 +142,14 @@ export const DERIVED: Readonly<
       } ${stripe} calc(2 * ${stripe}))`,
       "danger.mark-border": `${varOf("border.width.thin")} dotted ${
         varOf("color.fg.on-danger")
-      }`
+      }`,
+      // A stripe bar at a danger control's leading edge: one stripe pair wide.
+      "danger.mark-width": `calc(2 * ${stripe})`
     },
     solid: {
       "danger.stripe": varOf("color.bg.danger"),
-      "danger.mark-border": "none"
+      "danger.mark-border": "none",
+      "danger.mark-width": "0px"
     }
   }
 }

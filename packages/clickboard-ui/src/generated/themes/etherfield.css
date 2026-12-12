@@ -108,6 +108,7 @@
     --cb-danger-style: hazard;
     --cb-danger-stripe: repeating-linear-gradient(-45deg, var(--cb-color-fg-on-danger) 0 var(--cb-danger-stripe-width), var(--cb-color-bg-danger) var(--cb-danger-stripe-width) calc(2 * var(--cb-danger-stripe-width)));
     --cb-danger-mark-border: var(--cb-border-width-thin) dotted var(--cb-color-fg-on-danger);
+    --cb-danger-mark-width: calc(2 * var(--cb-danger-stripe-width));
     --cb-etherfield-color-ghost-cyan: oklch(72% 0.11 210);
     --cb-etherfield-color-ghost-magenta: oklch(72% 0.11 340);
     --cb-etherfield-font-logo: "Michroma", system-ui, sans-serif;
@@ -133,6 +134,7 @@
     --cb-shadow-focus-glow: 0px 2px 10px 0px var(--cb-color-focus-shadow);
     --cb-danger-stripe: repeating-linear-gradient(-45deg, var(--cb-color-fg-on-danger) 0 var(--cb-danger-stripe-width), var(--cb-color-bg-danger) var(--cb-danger-stripe-width) calc(2 * var(--cb-danger-stripe-width)));
     --cb-danger-mark-border: var(--cb-border-width-thin) dotted var(--cb-color-fg-on-danger);
+    --cb-danger-mark-width: calc(2 * var(--cb-danger-stripe-width));
   }
 }
 

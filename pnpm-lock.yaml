@@ -61,6 +61,37 @@ importers:
         specifier: ^8.3.8
         version: 8.4.0(@types/node@26.6.11)(yaml@2.9.1)
 
+  apps/kitchen-sink:
+    dependencies:
+      '@fontsource/atkinson-hyperlegible':
+        specifier: 5.3.0
+        version: 5.3.0
+      '@fontsource/bitter':
+        specifier: 5.3.0
+        version: 5.3.0
+      '@fontsource/chakra-petch':
+        specifier: 5.3.0
+        version: 5.3.0
+      '@fontsource/michroma':
+        specifier: 5.3.0
+        version: 5.3.0
+      '@fontsource/space-mono':
+        specifier: 5.3.0
+        version: 5.3.0
+      clickboard-ui:
+        specifier: workspace:*
+        version: link:../../packages/clickboard-ui
+      effect:
+        specifier: ~4.2.1
+        version: 4.2.1
+    devDependencies:
+      '@types/node':
+        specifier: ^26.6.11
+        version: 26.6.11
+      vite:
+        specifier: ^8.3.8
+        version: 8.4.0(@types/node@26.6.11)(yaml@2.9.1)
+
   apps/specimen:
     dependencies:
       '@clickboard-ui/tokens':

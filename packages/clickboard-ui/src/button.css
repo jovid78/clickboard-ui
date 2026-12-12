@@ -1,0 +1,141 @@
+/*
+ * Button. Each tone sets the colors it offers (--_fill, --_soft, --_text,
+ * --_edge, …), and each variant picks which ones it uses, so variant × tone
+ * needs 4 + 3 rules, not 12. The --_ variables are private.
+ */
+@layer cb.reset, cb.tokens, cb.themes, cb.modes, cb.theme-modes, cb.base, cb.components, cb.theme-styles;
+
+@layer cb.components {
+  .cb-button {
+    /* tone: neutral */
+    --_fill: var(--cb-color-bg-inverse);
+    --_fill-hover: var(--cb-color-bg-inverse-hover);
+    --_on-fill: var(--cb-color-fg-inverse);
+    --_soft: var(--cb-color-bg-tint);
+    --_soft-hover: var(--cb-color-bg-tint-hover);
+    --_on-soft: var(--cb-color-fg-default);
+    --_text: var(--cb-color-fg-default);
+    --_edge: var(--cb-color-border-control);
+    --_mark: var(--cb-space-0);
+
+    /* what the variant uses: solid by default */
+    --_bg: var(--_fill);
+    --_bg-hover: var(--_fill-hover);
+    --_fg: var(--_on-fill);
+    --_border: transparent;
+
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--cb-space-control-gap);
+    min-block-size: var(--cb-size-control-md);
+    padding-block: var(--cb-space-0);
+    padding-inline: calc(var(--cb-space-control-x) + var(--_mark)) var(--cb-space-control-x);
+    border: var(--cb-border-width-thin) solid var(--_border);
+    border-radius: var(--cb-radius-md);
+    background: var(--_bg);
+    color: var(--_fg);
+    font-family: var(--cb-font-family-body);
+    font-size: var(--cb-font-size-md);
+    font-weight: var(--cb-font-weight-medium);
+    line-height: var(--cb-font-line-height-tight);
+    white-space: nowrap;
+    user-select: none;
+    transition-property: background-color, border-color, color;
+    transition-duration: var(--cb-motion-duration-fast);
+    transition-timing-function: var(--cb-motion-easing-out);
+
+    &:not([data-disabled]):is(:hover, :active) {
+      background: var(--_bg-hover);
+    }
+
+    &[data-disabled] {
+      opacity: var(--cb-opacity-disabled);
+    }
+
+    /* The danger mark: a stripe bar at the leading edge, 0 wide unless the theme draws hazard marks. */
+    &::before {
+      content: "";
+      position: absolute;
+      inset-block: var(--cb-space-0);
+      inset-inline-start: var(--cb-space-0);
+      inline-size: var(--_mark);
+      border-start-start-radius: inherit;
+      border-end-start-radius: inherit;
+      background: var(--cb-danger-stripe);
+      pointer-events: none;
+    }
+  }
+
+  /* Tones */
+  .cb-button[data-tone="accent"] {
+    --_fill: var(--cb-color-bg-accent);
+    --_fill-hover: var(--cb-color-bg-accent-hover);
+    --_on-fill: var(--cb-color-fg-on-accent);
+    --_soft: var(--cb-color-bg-accent-subtle);
+    --_soft-hover: var(--cb-color-bg-accent-subtle-hover);
+    --_on-soft: var(--cb-color-fg-accent);
+    --_text: var(--cb-color-fg-accent);
+    --_edge: var(--cb-color-border-accent);
+  }
+
+  .cb-button[data-tone="danger"] {
+    --_fill: var(--cb-color-bg-danger);
+    --_fill-hover: var(--cb-color-bg-danger-hover);
+    --_on-fill: var(--cb-color-fg-on-danger);
+    --_soft: var(--cb-color-bg-danger-subtle);
+    --_soft-hover: var(--cb-color-bg-danger-subtle-hover);
+    --_on-soft: var(--cb-color-fg-on-danger-subtle);
+    --_text: var(--cb-color-fg-danger);
+    --_edge: var(--cb-color-border-danger);
+    --_mark: var(--cb-danger-mark-width);
+  }
+
+  /* Variants */
+  .cb-button[data-variant="soft"] {
+    --_bg: var(--_soft);
+    --_bg-hover: var(--_soft-hover);
+    --_fg: var(--_on-soft);
+  }
+
+  .cb-button[data-variant="outline"],
+  .cb-button[data-variant="ghost"] {
+    --_bg: transparent;
+    --_bg-hover: var(--cb-color-bg-tint);
+    --_fg: var(--_text);
+  }
+
+  .cb-button[data-variant="outline"] {
+    --_border: var(--_edge);
+  }
+
+  /* A ghost button has no edge to put the danger mark on. */
+  .cb-button[data-variant="ghost"] {
+    --_mark: var(--cb-space-0);
+  }
+
+  /* Sizes */
+  .cb-button[data-size="sm"] {
+    min-block-size: var(--cb-size-control-sm);
+    padding-inline: calc(var(--cb-space-2) + var(--_mark)) var(--cb-space-2);
+    font-size: var(--cb-font-size-sm);
+  }
+
+  .cb-button[data-size="lg"] {
+    min-block-size: var(--cb-size-control-lg);
+    padding-inline: calc(var(--cb-space-4) + var(--_mark)) var(--cb-space-4);
+    font-size: var(--cb-font-size-lg);
+  }
+
+  @media (forced-colors: active) {
+    .cb-button {
+      border-color: ButtonText;
+    }
+
+    .cb-button[data-disabled] {
+      border-color: GrayText;
+      color: GrayText;
+    }
+  }
+}

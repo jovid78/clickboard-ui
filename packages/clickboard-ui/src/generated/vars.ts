@@ -33,6 +33,7 @@ export const vars = {
       "danger": "var(--cb-color-bg-danger)",
       "danger-hover": "var(--cb-color-bg-danger-hover)",
       "danger-subtle": "var(--cb-color-bg-danger-subtle)",
+      "danger-subtle-hover": "var(--cb-color-bg-danger-subtle-hover)",
       "field": "var(--cb-color-bg-field)",
       "info": "var(--cb-color-bg-info)",
       "info-subtle": "var(--cb-color-bg-info-subtle)",
@@ -154,6 +155,7 @@ export const vars = {
   },
   "danger": {
     "mark-border": "var(--cb-danger-mark-border)",
+    "mark-width": "var(--cb-danger-mark-width)",
     "stripe": "var(--cb-danger-stripe)",
     "stripe-width": "var(--cb-danger-stripe-width)",
     "style": "var(--cb-danger-style)"
@@ -321,6 +323,7 @@ export type TokenName =
   | "color.bg.danger"
   | "color.bg.danger-hover"
   | "color.bg.danger-subtle"
+  | "color.bg.danger-subtle-hover"
   | "color.bg.field"
   | "color.bg.info"
   | "color.bg.info-subtle"
@@ -423,6 +426,7 @@ export type TokenName =
   | "color.warning.9"
   | "color.warning.contrast"
   | "danger.mark-border"
+  | "danger.mark-width"
   | "danger.stripe"
   | "danger.stripe-width"
   | "danger.style"

@@ -41,6 +41,7 @@ clickboard-ui is a styled component library for Effect UI (`effect/ui`, part of 
 | `pnpm specimen`             | The token specimen page at http://localhost:4178                                    |
 | `pnpm specimen:screenshots` | Browser checks and screenshots of every theme and mode                              |
 | `pnpm delivery`             | Pack the package, install it in the test apps, and check CSS delivery in 3 browsers |
+| `pnpm kitchen-sink`         | Every component in every variant, theme and mode, at http://localhost:4180          |
 
 ## Layout
 
@@ -49,6 +50,7 @@ packages/clickboard-ui   the published package
 packages/tokens          DTCG tokens and their generator (private, build time only)
 apps/specimen            the token specimen (Phase 0.2 review)
 apps/delivery            CSS delivery test apps and checks (Phase 0.3)
+apps/kitchen-sink        every component in every variant, theme and mode (from Phase 0.6)
 packages/test-utils      fixtures, checkers, contrast tools (private)
 apps/                    the specimen now; docs site and playground from Phase 0.6
 scripts/                 build and lint scripts

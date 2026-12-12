@@ -1,0 +1,42 @@
+/* The kitchen sink's own layout, on tokens, so it follows each panel's theme. */
+body {
+  margin: 0;
+  background: var(--cb-color-bg-canvas);
+  color: var(--cb-color-fg-default);
+  font-family: var(--cb-font-family-body);
+  font-size: var(--cb-font-size-md);
+}
+
+.ks-panels {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(32rem, 1fr));
+}
+
+.ks-panel {
+  display: grid;
+  gap: var(--cb-space-4);
+  align-content: start;
+  padding: var(--cb-space-6);
+  background: var(--cb-color-bg-canvas);
+  color: var(--cb-color-fg-default);
+  font-family: var(--cb-font-family-body);
+}
+
+.ks-panel h2 {
+  margin: 0;
+  font-family: var(--cb-font-family-heading);
+  font-size: var(--cb-font-size-lg);
+}
+
+.ks-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--cb-space-2);
+  align-items: center;
+}
+
+.ks-label {
+  inline-size: 5rem;
+  color: var(--cb-color-fg-muted);
+  font-size: var(--cb-font-size-sm);
+}

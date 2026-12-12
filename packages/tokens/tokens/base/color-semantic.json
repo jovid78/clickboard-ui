@@ -81,6 +81,10 @@
         "$value": "{color.danger.3}",
         "$description": "A light danger background: error alerts"
       },
+      "danger-subtle-hover": {
+        "$value": "{color.danger.4}",
+        "$description": "bg.danger-subtle, hovered"
+      },
       "success": {
         "$value": "{color.success.9}"
       },

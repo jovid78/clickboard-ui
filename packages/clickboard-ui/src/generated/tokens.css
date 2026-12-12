@@ -150,6 +150,7 @@
     --cb-z-toast: 60;
     --cb-danger-style: solid;
     --cb-danger-mark-border: none;
+    --cb-danger-mark-width: 0px;
     --cb-danger-stripe-width: 5px;
     --cb-icon-stroke-width: 1.5;
   }
@@ -169,6 +170,7 @@
     --cb-color-bg-danger: var(--cb-color-danger-9);
     --cb-color-bg-danger-hover: var(--cb-color-danger-10);
     --cb-color-bg-danger-subtle: var(--cb-color-danger-3);
+    --cb-color-bg-danger-subtle-hover: var(--cb-color-danger-4);
     --cb-color-bg-success: var(--cb-color-success-9);
     --cb-color-bg-success-subtle: var(--cb-color-success-3);
     --cb-color-bg-warning: var(--cb-color-warning-9);
@@ -299,6 +301,7 @@
     --cb-focus-underline-width: 0px;
     --cb-danger-style: solid;
     --cb-danger-mark-border: none;
+    --cb-danger-mark-width: 0px;
   }
 }
 
