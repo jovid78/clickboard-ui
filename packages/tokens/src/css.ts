@@ -144,12 +144,18 @@ export const DERIVED: Readonly<
         varOf("color.fg.on-danger")
       }`,
       // A stripe bar at a danger control's leading edge: one stripe pair wide.
-      "danger.mark-width": `calc(2 * ${stripe})`
+      "danger.mark-width": `calc(2 * ${stripe})`,
+      // A tight band behind the label of a danger control with no edge (a
+      // ghost button), in the soft danger color, with its text color.
+      "danger.highlight": varOf("color.bg.danger-subtle"),
+      "danger.highlight-fg": varOf("color.fg.on-danger-subtle")
     },
     solid: {
       "danger.stripe": varOf("color.bg.danger"),
       "danger.mark-border": "none",
-      "danger.mark-width": "0px"
+      "danger.mark-width": "0px",
+      "danger.highlight": "transparent",
+      "danger.highlight-fg": varOf("color.fg.danger")
     }
   }
 }

@@ -154,6 +154,8 @@ export const vars = {
     }
   },
   "danger": {
+    "highlight": "var(--cb-danger-highlight)",
+    "highlight-fg": "var(--cb-danger-highlight-fg)",
     "mark-border": "var(--cb-danger-mark-border)",
     "mark-width": "var(--cb-danger-mark-width)",
     "stripe": "var(--cb-danger-stripe)",
@@ -425,6 +427,8 @@ export type TokenName =
   | "color.warning.8"
   | "color.warning.9"
   | "color.warning.contrast"
+  | "danger.highlight"
+  | "danger.highlight-fg"
   | "danger.mark-border"
   | "danger.mark-width"
   | "danger.stripe"

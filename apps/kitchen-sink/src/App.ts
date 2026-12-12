@@ -39,6 +39,26 @@ const Buttons = <M>(h: Html.H<M>, pressed: (label: string) => M) => [
       )
     )
   ),
+  // Ghost danger next to ghost neutral and outline danger: with no edge for
+  // the hazard bar, etherfield marks it with a tight highlight instead.
+  h.div.class("ks-row", "ks-review").children(
+    h.span.class("ks-label").children("review"),
+    Button(h, {
+      props: { variant: "ghost" },
+      onPress: pressed("ghost neutral")
+    })
+      .children("Ghost neutral"),
+    Button(h, {
+      props: { variant: "ghost", tone: "danger" },
+      onPress: pressed("ghost danger")
+    })
+      .children("Ghost danger"),
+    Button(h, {
+      props: { variant: "outline", tone: "danger" },
+      onPress: pressed("outline danger")
+    })
+      .children("Outline danger")
+  ),
   h.div.class("ks-row").children(
     h.span.class("ks-label").children("sizes"),
     ...sizes.map((size) =>

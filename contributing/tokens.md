@@ -121,9 +121,9 @@ A custom property that holds `var(--x)` is resolved where it's declared, and chi
 
 Some theme choices aren't values but styles. A **switch** is a token of type `keyword` (our extension; DTCG has no such type) whose value picks a style. Only the switches listed in `SWITCHES` in `packages/tokens/src/model.ts` may use it, and only with their listed values. The generator outputs the switch itself and the variables each value derives (`DERIVED` in `packages/tokens/src/css.ts`). Components use the derived variables and never branch on the switch. A derived variable may use other tokens, like `danger.stripe-width` in the hazard stripes, so its details stay themable.
 
-| Switch         | Values                      | Derives                                         |
-| -------------- | --------------------------- | ----------------------------------------------- |
-| `danger.style` | `solid` (default), `hazard` | `--cb-danger-stripe`, `--cb-danger-mark-border` |
+| Switch         | Values                      | Derives                                                                                                                        |
+| -------------- | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `danger.style` | `solid` (default), `hazard` | `--cb-danger-stripe`, `--cb-danger-mark-border`, `--cb-danger-mark-width`, `--cb-danger-highlight`, `--cb-danger-highlight-fg` |
 
 ## Adding or changing a token
 

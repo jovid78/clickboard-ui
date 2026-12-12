@@ -40,3 +40,10 @@ body {
   color: var(--cb-color-fg-muted);
   font-size: var(--cb-font-size-sm);
 }
+
+
+/* The ghost-danger comparison for the 0.9 theme review. */
+.ks-review {
+  padding: var(--cb-space-2);
+  border: var(--cb-border-width-thin) dashed var(--cb-color-border-default);
+}

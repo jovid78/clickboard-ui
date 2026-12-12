@@ -23,6 +23,7 @@
     --_bg-hover: var(--_fill-hover);
     --_fg: var(--_on-fill);
     --_border: transparent;
+    --_font-size: var(--cb-font-size-md);
 
     position: relative;
     display: inline-flex;
@@ -37,7 +38,7 @@
     background: var(--_bg);
     color: var(--_fg);
     font-family: var(--cb-font-family-body);
-    font-size: var(--cb-font-size-md);
+    font-size: var(--_font-size);
     font-weight: var(--cb-font-weight-medium);
     line-height: var(--cb-font-line-height-tight);
     white-space: nowrap;
@@ -110,22 +111,36 @@
     --_border: var(--_edge);
   }
 
-  /* A ghost button has no edge to put the danger mark on. */
+  /*
+   * A ghost button has no edge to put the danger mark on. Instead, a theme
+   * can draw a tight band behind the label: as wide as the content and one
+   * font size (1em) high, transparent unless the theme's danger style sets it.
+   */
   .cb-button[data-variant="ghost"] {
     --_mark: var(--cb-space-0);
+  }
+
+  .cb-button[data-variant="ghost"][data-tone="danger"] {
+    --_fg: var(--cb-danger-highlight-fg);
+
+    background-image: linear-gradient(var(--cb-danger-highlight), var(--cb-danger-highlight));
+    background-origin: content-box;
+    background-position: center;
+    background-size: 100% var(--_font-size);
+    background-repeat: no-repeat;
   }
 
   /* Sizes */
   .cb-button[data-size="sm"] {
     min-block-size: var(--cb-size-control-sm);
     padding-inline: calc(var(--cb-space-2) + var(--_mark)) var(--cb-space-2);
-    font-size: var(--cb-font-size-sm);
+    --_font-size: var(--cb-font-size-sm);
   }
 
   .cb-button[data-size="lg"] {
     min-block-size: var(--cb-size-control-lg);
     padding-inline: calc(var(--cb-space-4) + var(--_mark)) var(--cb-space-4);
-    font-size: var(--cb-font-size-lg);
+    --_font-size: var(--cb-font-size-lg);
   }
 
   @media (forced-colors: active) {

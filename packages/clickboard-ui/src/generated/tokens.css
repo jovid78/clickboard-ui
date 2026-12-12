@@ -151,6 +151,7 @@
     --cb-danger-style: solid;
     --cb-danger-mark-border: none;
     --cb-danger-mark-width: 0px;
+    --cb-danger-highlight: transparent;
     --cb-danger-stripe-width: 5px;
     --cb-icon-stroke-width: 1.5;
   }
@@ -206,6 +207,7 @@
     --cb-shadow-popup: 0px 8px 24px -6px var(--cb-color-shadow);
     --cb-shadow-focus-glow: 0px 0px 0px 0px var(--cb-color-focus-shadow);
     --cb-danger-stripe: var(--cb-color-bg-danger);
+    --cb-danger-highlight-fg: var(--cb-color-fg-danger);
   }
   [data-cb-color-mode="light"] {
     color-scheme: light;
@@ -302,6 +304,7 @@
     --cb-danger-style: solid;
     --cb-danger-mark-border: none;
     --cb-danger-mark-width: 0px;
+    --cb-danger-highlight: transparent;
   }
 }
 

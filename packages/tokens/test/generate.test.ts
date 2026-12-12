@@ -64,6 +64,10 @@ describe("generated files", () => {
       "--cb-danger-stripe: var(--cb-color-bg-danger);"
     )
     expect(file("tokens.css")).toContain("--cb-danger-mark-border: none;")
+    expect(file("tokens.css")).toContain("--cb-danger-highlight: transparent;")
+    expect(file("tokens.css")).toContain(
+      "--cb-danger-highlight-fg: var(--cb-color-fg-danger);"
+    )
     expect(file("themes/etherfield.css")).toContain(
       "--cb-danger-style: hazard;"
     )
@@ -72,6 +76,9 @@ describe("generated files", () => {
     )
     expect(file("themes/etherfield.css")).toContain(
       "--cb-danger-mark-border: var(--cb-border-width-thin) dotted var(--cb-color-fg-on-danger);"
+    )
+    expect(file("themes/etherfield.css")).toContain(
+      "--cb-danger-highlight: var(--cb-color-bg-danger-subtle);"
     )
     expect(file("vars.ts")).toContain("| \"danger.stripe\"")
   })
