@@ -70,3 +70,8 @@ body {
 .ks-dialog-text {
   margin: 0;
 }
+
+/* Rows of selects: labels on top, so line the controls up at the bottom. */
+.ks-fields {
+  align-items: end;
+}

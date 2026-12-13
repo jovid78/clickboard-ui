@@ -137,11 +137,16 @@ Select(h, {
   onEmit: {
     RequestedOpen: () => Msg.RequestedThemeMenu({ open: true }),
     RequestedClose: () => Msg.RequestedThemeMenu({ open: false }),
-    Picked: ({ value }) => Msg.PickedTheme({ theme: value }),
+    Picked: ({ value }) => Msg.PickedTheme({ theme: String(value) }),
     Settled: () => undefined
   }
 })
 ```
+
+- **Select props:** `label` (required: it names the trigger), `open`, `items` (`{ value, label, disabled? }`, in the order drawn), and optionally `value`, `placeholder`, `size`, `hideLabel` and `classes`. The kit's own, passed through under its names: `multiple`, `disabled`, `readOnly`, `required`, `name`, `form`, `autoComplete`, `id`, `modal`, `dismissLabel`, `alignItemWithTrigger`, and the positioning fields (`side`, `align`, offsets, collisions). The events are the kit's, passed on unchanged: `RequestedOpen` and `RequestedClose` (with the `reason`), `Picked` (the whole new value) and `Settled`. A pick is followed by `RequestedClose` with reason `item-press`, except in a `multiple` select.
+- **`hideLabel`** hides the label on screen only. Screen readers and voice control still name the trigger by it. Use it where the context makes the meaning clear, such as a toolbar.
+- Select parts: `root`, `label`, `trigger`, `value`, `icon`, `positioner`, `popup`, `item`, `item-text`, `item-indicator`, `scroll-up-arrow`, `scroll-down-arrow`, with classes `cb-select-*`. The popup is always drawn, as a closed popover while the select is closed. By default it opens over the trigger, the selected item over the trigger's text; it falls back to below the trigger when there isn't room.
+- Not yet: groups and separators (to come, without breaking changes), and help and error text, which belong to the Field component.
 
 ## 9. What machines check
 
