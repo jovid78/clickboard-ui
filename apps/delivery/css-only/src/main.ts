@@ -1,4 +1,4 @@
-import { StandInAlpha } from "clickboard-ui/no-css/stand-in/alpha"
+import { Button } from "clickboard-ui/no-css/button"
 import { Effect, Layer, Schema } from "effect"
 import { UiSchema } from "effect/ui"
 import { BrowserHost, Html } from "effect/ui/html"
@@ -14,7 +14,10 @@ const App = Html.component({
 }).make({
   init: () => ({ ready: true }),
   update: { Ignored: ($) => $.evolve({ ready: true }) },
-  view: (h) => h.main.children(StandInAlpha(h, "Alpha"))
+  view: (h) =>
+    h.main.children(
+      Button(h, { props: { tone: "accent" } }).children("Save")
+    )
 })
 
 Layer.launch(BrowserHost.mount(App, {}, document.getElementById("app")!))

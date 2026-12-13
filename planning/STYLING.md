@@ -140,13 +140,13 @@ The app setup for each case is in the [package README](../packages/clickboard-ui
 
 ## Proved in Phase 0.3
 
-`pnpm delivery` (in CI) packs the package as published and installs it in three apps in `apps/delivery/`, then checks the build output and, in Chromium, Firefox and WebKit, the rendered pages. Two stand-in components (`src/stand-in/`) take the place of real ones until Phase 0.6. See [phase-0.3.md](phase-0.3.md).
+`pnpm delivery` (in CI) packs the package as published and installs it in three apps in `apps/delivery/`, then checks the build output and, in Chromium, Firefox and WebKit, the rendered pages. Since Phase 0.6 they use the real components: Button on the main page, Select on a lazy route. See [phase-0.3.md](phase-0.3.md).
 
-- CSS imports work in Vite, with Effect UI's server rendering, and with Lightning CSS bundling the CSS. Apps are assumed to use a bundler; plain HTML isn't supported. Importing one component from the package root leaves the other's JavaScript and CSS out, and a lazy route's CSS gets its own file. Vite is what Effect UI, Foldkit and Fluid Functionalism use; webpack and esbuild aren't tested.
+- CSS imports work in Vite, with Effect UI's server rendering, and with Lightning CSS bundling the CSS. Apps are assumed to use a bundler; plain HTML isn't supported. Components are imported from their own paths (`clickboard-ui/button`), never from the package root, which holds only the token helpers. Importing Button leaves Dialog's and Select's JavaScript and CSS out, and a lazy route's CSS gets its own file. Vite is what Effect UI, Foldkit and Fluid Functionalism use; webpack and esbuild aren't tested.
 - Layer order holds when a lazy route's stylesheet loads later.
 - `light-dark()`, `color-mix()` and theme switching work in all three engines. Which color features may be used is in [BROWSERS.md](../packages/clickboard-ui/BROWSERS.md).
 - The generated `vars` and `TokenName` type-check in an app.
-- `styles.css` is 2.9 KB gzipped today, with only the stand-ins; the budget is above.
+- `styles.css` is 4.9 KB gzipped with Button, Dialog and Select; the budget is above.
 
 ## Built in Phase 0.2
 

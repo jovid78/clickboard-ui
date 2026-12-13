@@ -5,7 +5,7 @@
 // And the class and attribute rules of contributing/api-guide.md:
 // - a component's stylesheet styles only its own classes, cb-<component> and
 //   cb-<component>-<part>. The component is the file's first path segment
-//   under src/ (button.css → button, stand-in/alpha.css → stand-in).
+//   under src/ (button.css → button, icons/x.css → icons).
 //   base.css is shared, not a component, so it's exempt.
 // - data-variant, data-tone and data-size select only the shared values in
 //   src/props.ts.

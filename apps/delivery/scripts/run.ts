@@ -1,4 +1,4 @@
-// Phase 0.3 delivery checks. Packs clickboard-ui the way it's published,
+// Delivery checks (Phase 0.3, on the real components since 0.6). Packs clickboard-ui the way it's published,
 // installs it here, builds each app, and checks how the CSS arrives: in the
 // build output, and in Chromium, Firefox and WebKit.
 //
@@ -121,23 +121,49 @@ const files = (dir: string, ext: string) =>
 const viteDist = join(root, "vite-app/dist")
 const viteJs = files(viteDist, ".js")
 const viteCss = files(viteDist, ".css")
-const main = viteJs.find((f) => f.text.includes("cb-stand-in-alpha"))
-const mainCss = viteCss.find((f) => f.text.includes(".cb-stand-in-alpha"))
-const betaCss = viteCss.find((f) => f.text.includes(".cb-stand-in-beta"))
+// The main page imports Button only; the lazy route imports Select.
+const main = viteJs.find((f) => f.text.includes("cb-button"))
+const mainCss = viteCss.find((f) => f.text.includes(".cb-button"))
+const betaCss = viteCss.find((f) => f.text.includes(".cb-select-trigger"))
 expect(
-  "vite: importing one component from the package root leaves the other out of the main bundle",
-  !!main && !main.text.includes("cb-stand-in-beta"),
+  "vite: importing Button leaves Select and Dialog out of the main bundle",
+  !!main && !main.text.includes("cb-select") &&
+    !main.text.includes("cb-dialog"),
   main?.name ?? "no main chunk"
 )
 expect(
-  "vite: the main CSS has only the component it imports",
-  !!mainCss && !mainCss.text.includes(".cb-stand-in-beta"),
+  "vite: the main CSS has only the components it imports",
+  !!mainCss && !mainCss.text.includes(".cb-select") &&
+    !mainCss.text.includes(".cb-dialog"),
   mainCss?.name ?? "no main CSS"
 )
 expect(
   "vite: the lazy route's CSS is split into its own file",
   !!betaCss && betaCss !== mainCss,
   betaCss?.name ?? "no CSS for the lazy route"
+)
+
+// Layer order: whichever file loads first decides it, so every file must
+// open by declaring the layers in the same order (a minifier may drop the
+// tail it declares next).
+const LAYERS = [
+  "cb.reset",
+  "cb.tokens",
+  "cb.themes",
+  "cb.modes",
+  "cb.theme-modes",
+  "cb.base",
+  "cb.components",
+  "cb.theme-styles"
+]
+const misordered = viteCss.filter((f) => {
+  const first = /^@layer ([^;{]+)[;{]/.exec(f.text)?.[1]?.split(",")
+  return !first || first.some((layer, i) => layer.trim() !== LAYERS[i])
+})
+expect(
+  "vite: every stylesheet opens with the layer order",
+  misordered.length === 0,
+  misordered.map((f) => f.name).join(", ")
 )
 
 // vite-app aliases clickboard-ui/icon-set to its own module (vite.config.ts),
@@ -161,9 +187,9 @@ const linked = [...ssrHtml.matchAll(/<link[^>]+href="([^"]+\.css)"/g)].map((
 ) => m[1])
 expect(
   "ssr: the prerendered page has the component's markup and links its CSS",
-  ssrHtml.includes("cb-stand-in-alpha") &&
+  ssrHtml.includes("cb-button") &&
     ssrCss.some((f) =>
-      f.text.includes(".cb-stand-in-alpha") &&
+      f.text.includes(".cb-button") &&
       linked.some((href) => href!.endsWith(f.name))
     ),
   linked.join(", ") || "no stylesheet link"
@@ -177,8 +203,9 @@ expect(
 )
 expect(
   "css-only: per-component CSS has only the component it imports",
-  perComponentCss.includes(".cb-stand-in-alpha") &&
-    !perComponentCss.includes(".cb-stand-in-beta")
+  perComponentCss.includes(".cb-button") &&
+    !perComponentCss.includes(".cb-select") &&
+    !perComponentCss.includes(".cb-dialog")
 )
 
 // 5. Check the size budget -----------------------------------------------------------
@@ -237,21 +264,27 @@ const [viteServer, viteUrl] = await serve(viteDist)
 const [ssrServer, ssrUrl] = await serve(join(root, "ssr-app/dist"))
 const [cssServer, cssUrl] = await serve(cssOnly)
 
-/** The alpha stand-in is styled: its text has the accent color and its border is drawn. */
-const alphaStyled = (page: Page) =>
-  page.evaluate(() => {
-    const el = document.querySelector(".cb-stand-in-alpha")
+/**
+ * An element is styled: its background is the given color token and its
+ * border is drawn. Button (accent): bg.accent; the Select trigger: bg.field.
+ */
+const styledAs = (page: Page, selector: string, token: string) =>
+  page.evaluate(([selector, token]) => {
+    const el = document.querySelector(selector!)
     if (!el) return "missing"
     const probe = document.createElement("span")
-    probe.style.color = "var(--cb-color-fg-accent)"
+    probe.style.backgroundColor = `var(${token})`
     el.append(probe)
-    const accent = getComputedStyle(probe).color
+    const expected = getComputedStyle(probe).backgroundColor
     probe.remove()
     const style = getComputedStyle(el)
-    return style.color === accent && style.borderTopStyle === "solid"
+    return style.backgroundColor === expected &&
+        style.borderTopStyle === "solid"
       ? "styled"
-      : `color ${style.color} (accent ${accent}), border ${style.borderTopStyle}`
-  })
+      : `background ${style.backgroundColor} (${token} ${expected}), border ${style.borderTopStyle}`
+  }, [selector, token])
+const buttonStyled = (page: Page) =>
+  styledAs(page, ".cb-button", "--cb-color-bg-accent")
 
 const canvasOf = (page: Page, attrs: Record<string, string>) =>
   page.evaluate((attrs) => {
@@ -293,14 +326,14 @@ for (const [engine, launch] of engines) {
 
   // vite-app
   await page.goto(viteUrl)
-  await waitFor(page, ".cb-stand-in-alpha")
+  await waitFor(page, ".cb-button")
   expect(
-    `${engine} vite: the component is styled`,
-    (await alphaStyled(page)) === "styled",
-    await alphaStyled(page)
+    `${engine} vite: Button is styled`,
+    (await buttonStyled(page)) === "styled",
+    await buttonStyled(page)
   )
   const icon = await page.evaluate(() => {
-    const svg = document.querySelector(".cb-stand-in-alpha .cb-icon")
+    const svg = document.querySelector(".cb-button .cb-icon")
     if (!(svg instanceof SVGSVGElement)) return "missing, or not an SVG element"
     if (!(svg.firstElementChild instanceof SVGPathElement)) {
       return "its path isn't an SVG element"
@@ -322,8 +355,18 @@ for (const [engine, launch] of engines) {
     icon
   )
   await page.evaluate(() => window.loadBeta())
-  const betaLoaded = await waitFor(page, ".cb-stand-in-beta")
-  const after = await alphaStyled(page)
+  const betaLoaded = await waitFor(page, ".cb-select-trigger")
+  const select = await styledAs(
+    page,
+    ".cb-select-trigger",
+    "--cb-color-bg-field"
+  )
+  expect(
+    `${engine} vite: the lazy route's Select is styled`,
+    betaLoaded && select === "styled",
+    betaLoaded ? select : "the lazy route didn't render"
+  )
+  const after = await buttonStyled(page)
   expect(
     `${engine} vite: after the lazy route loads, layer order still holds`,
     betaLoaded && after === "styled",
@@ -356,16 +399,16 @@ for (const [engine, launch] of engines) {
   await noJs.goto(`${ssrUrl}/`)
   expect(
     `${engine} ssr: the prerendered page is styled without JavaScript`,
-    (await alphaStyled(noJs)) === "styled",
-    await alphaStyled(noJs)
+    (await buttonStyled(noJs)) === "styled",
+    await buttonStyled(noJs)
   )
   await noJs.close()
 
   // css-only, both stylesheets
   for (const html of ["index.html", "per-component.html"]) {
     await page.goto(`${cssUrl}/${html}`)
-    await waitFor(page, ".cb-stand-in-alpha")
-    const result = await alphaStyled(page)
+    await waitFor(page, ".cb-button")
+    const result = await buttonStyled(page)
     expect(
       `${engine} css-only (${html}): the component is styled`,
       result === "styled",

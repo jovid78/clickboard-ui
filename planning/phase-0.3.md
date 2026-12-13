@@ -22,9 +22,9 @@ The package now ships its CSS four ways: imported by each component module (the 
 
 | Check | How |
 |---|---|
-| Tree-shaking | The Vite app imports one stand-in from the package root. The other's JavaScript and CSS must be missing from the main bundle. |
-| Per-route CSS | A lazy route imports the other stand-in. Its CSS must be in its own file. |
-| Layer order | The lazy route's stylesheet has a `cb.reset` rule that would beat the first stand-in's `cb.components` rule if loading later could reorder layers. The first stand-in must keep its color. |
+| Tree-shaking | The Vite app imports one stand-in from the package root. The other's JavaScript and CSS must be missing from the main bundle. (Since 0.6: it imports Button from `clickboard-ui/button`; Dialog and Select must be missing. The root no longer exports components.) |
+| Per-route CSS | A lazy route imports the other stand-in. Its CSS must be in its own file. (Since 0.6: Select.) |
+| Layer order | The lazy route's stylesheet has a `cb.reset` rule that would beat the first stand-in's `cb.components` rule if loading later could reorder layers. The first stand-in must keep its color. (Since 0.6: Button must stay styled after the lazy route loads, and every built stylesheet must open by declaring the layers in order.) |
 | Server rendering | Effect UI's plugin prerenders the page. It must contain the markup, link the CSS, and be styled with JavaScript turned off. |
 | CSS without JS imports | `styles.css` and per-component files, bundled by Lightning CSS through the package's exports. The `no-css/` modules must add no CSS to the JS bundle. |
 | Tokens in browsers | `light-dark()`, themes and `color-mix()` tokens resolve in Chromium, Firefox and WebKit. |

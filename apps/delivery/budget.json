@@ -8,7 +8,6 @@
     "dist/button.css": 1536,
     "dist/dialog.css": 1024,
     "dist/select.css": 1536,
-    "dist/stand-in/*.css": 1536,
     "dist/styles.css": 51200
   }
 }

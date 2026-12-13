@@ -1,9 +1,9 @@
+// The package root: the token helpers only. Components are imported from
+// their own paths (clickboard-ui/button, clickboard-ui/dialog, …), never from
+// here, so the root isn't a barrel of every component.
 export {
   type ThemeName,
   themes,
   type TokenName,
   vars
 } from "./generated/vars.ts"
-// Phase 0.3 stand-ins (see stand-in/alpha.ts). Removed in Phase 0.6.
-export { StandInAlpha } from "./stand-in/alpha.ts"
-export { StandInBeta } from "./stand-in/beta.ts"
