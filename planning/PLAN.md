@@ -150,7 +150,7 @@ The goal is to show that every system works end to end before adding more compon
 
 **0.6 Three pilot components: Button, Dialog, Select**
 Each covers one hard case: a simple element, a popup with focus trapping, and a collection with a listbox. They replace the Phase 0.3 stand-ins (`src/stand-in/`) in the delivery checks. Each ships with:
-- a written accessibility spec (React Spectrum's format)
+- a written accessibility spec (React Spectrum's format), in `specs/accessibility/`
 - every test the [test matrix](#test-matrix) requires from Phase 0, including the manual VoiceOver pass
 - a docs page and its agent-readable Markdown
 - a kitchen-sink page

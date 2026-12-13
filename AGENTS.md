@@ -55,6 +55,7 @@ apps/kitchen-sink        every component in every variant and theme, and sample 
 packages/test-utils      fixtures, checkers, contrast tools (private)
 apps/                    the specimen now; docs site and playground from Phase 0.6
 scripts/                 build and lint scripts
+specs/accessibility      each component's accessibility spec (React Spectrum's format) and VoiceOver results
 planning/                the plan
 contributing/            how the repo works
 ```

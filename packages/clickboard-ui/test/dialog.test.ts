@@ -130,6 +130,9 @@ describe("Dialog", () => {
     expect(title).toBeDefined()
     expect(html).toContain(`aria-labelledby="${title}"`)
     expect(description).not.toBeNull()
+    expect(html).toContain(
+      `aria-describedby="${description?.[1] ?? description?.[2]}"`
+    )
     expect(html).toContain("aria-modal=\"true\"")
     expect(html).toContain("Pick a new name.")
   })
