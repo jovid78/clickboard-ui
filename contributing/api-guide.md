@@ -26,7 +26,7 @@ A clickboard-ui component is the same kind as the kit component it wraps. One th
 | `key`       | Components only                                                                    | A stable name, never a list index (Effect UI's rule).                                                                                      |
 | children    | View functions that are one element                                                | Chained on the result: `Button(h, …).children("Save")`.                                                                                    |
 
-Nothing else goes at the top level: no flat props (`Button(h, { variant, onPress })`). View functions have no `onEmit`, `slots` or `key`; components have no `on<Event>`. Each component's tests check this with `ExtraViewFields` or `ExtraComponentFields` from `@clickboard-ui/test-utils/contract`.
+Nothing else goes at the top level: no flat props (`Button(h, { variant, onPress })`). View functions have no `onEmit`, `slots` or `key`; components have no `on<Event>`. Components also take Effect UI's own `onFailure` and `fallback`, which every component call has. Each component's tests check this with `ExtraViewFields` or `ExtraComponentFields` from `@clickboard-ui/test-utils/contract`.
 
 ## 3. Controlled only, and event names
 
@@ -94,12 +94,12 @@ Button(h, {
 **Dialog**, a component with slots, and **DialogTrigger**, a view function. As in the kit, they're two pieces: the dialog opens from `open` in the model and draws no trigger of its own. clickboard-ui draws the backdrop, popup, title and close button; the caller fills the holes:
 
 ```ts
-DialogTrigger(h, { props: { popupId: "rename" }, onPress: Msg.RequestedRename({ open: true }) })
+DialogTrigger(h, { props: { open: model.renaming, popupId: "rename" }, onPress: Msg.RequestedRename({ open: true }) })
   .children("Rename")
 
 Dialog(h, {
   key: "rename",
-  props: { id: "rename", open: model.renaming, title: "Rename note" },
+  props: { id: "rename", open: model.renaming, title: "Rename note", description: "Names show in the sidebar." },
   onEmit: {
     RequestedOpen: () => Msg.RequestedRename({ open: true }),
     RequestedClose: () => Msg.RequestedRename({ open: false }),
@@ -112,10 +112,12 @@ Dialog(h, {
 })
 ```
 
+- **Dialog props:** `open`, `title`, and optionally `id`, `description`, `closeLabel` (default `Close`), `hideClose` (no close button; Escape still asks to close, so put the way out in `footer`), `modal`, `disablePointerDismissal`, `openMethod` and `classes`. The events are the kit's, passed on unchanged: `RequestedOpen`, `RequestedClose` (with its `reason`) and `Settled`. Slots: `body` and `footer`.
+- **DialogTrigger props:** `open` (for `aria-expanded`, which the kit requires) and `popupId`, plus Button's `variant`, `tone`, `size`, `disabled` and `classes`. `onPress` is a message or a function of the press; store `press.method` and pass it as the dialog's `openMethod`, so a touch open doesn't raise the on-screen keyboard.
 - **Any control, anywhere:** a `DialogTrigger` whose `popupId` is the dialog's `id` gets `aria-expanded`, and focus returns to it on close (the kit's wiring).
 - **Opened by code, with no trigger:** set `open: true`. On close, focus returns to whatever had focus before it opened (the kit does this).
 - **Several dialogs:** the kit stacks them. A dialog opened inside another is nested, two side by side stack by open order, and only the top one hears Escape and outside presses.
-- Dialog parts: `root`, `backdrop`, `viewport`, `popup`, `header`, `title`, `description`, `body`, `footer`, `close`, with classes `cb-dialog-*`. DialogTrigger is `cb-dialog-trigger`, styled like a Button, with the same `variant`, `tone` and `size`.
+- Dialog parts: `root`, `backdrop`, `viewport`, `popup`, `header`, `title`, `description`, `body`, `footer`, `close`, with classes `cb-dialog-*`. DialogTrigger is a Button with the kit's trigger wiring, so it renders `cb-button cb-dialog-trigger` and takes Button's `variant`, `tone` and `size`.
 - Which dialogs are open, queueing and "confirm, then continue" flows are app state. The DialogManager in Phase 4 helps with them.
 
 **Select**, a component with data-driven items:

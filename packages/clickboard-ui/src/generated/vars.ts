@@ -29,6 +29,7 @@ export const vars = {
       "accent-hover": "var(--cb-color-bg-accent-hover)",
       "accent-subtle": "var(--cb-color-bg-accent-subtle)",
       "accent-subtle-hover": "var(--cb-color-bg-accent-subtle-hover)",
+      "backdrop": "var(--cb-color-bg-backdrop)",
       "canvas": "var(--cb-color-bg-canvas)",
       "danger": "var(--cb-color-bg-danger)",
       "danger-hover": "var(--cb-color-bg-danger-hover)",
@@ -235,7 +236,9 @@ export const vars = {
       "fast": "var(--cb-motion-duration-fast)",
       "instant": "var(--cb-motion-duration-instant)",
       "normal": "var(--cb-motion-duration-normal)",
-      "slow": "var(--cb-motion-duration-slow)"
+      "popup": "var(--cb-motion-duration-popup)",
+      "slow": "var(--cb-motion-duration-slow)",
+      "stagger": "var(--cb-motion-duration-stagger)"
     },
     "easing": {
       "in-out": "var(--cb-motion-easing-in-out)",
@@ -263,6 +266,7 @@ export const vars = {
       "md": "var(--cb-size-control-md)",
       "sm": "var(--cb-size-control-sm)"
     },
+    "dialog": "var(--cb-size-dialog)",
     "icon": {
       "lg": "var(--cb-size-icon-lg)",
       "md": "var(--cb-size-icon-md)",
@@ -321,6 +325,7 @@ export type TokenName =
   | "color.bg.accent-hover"
   | "color.bg.accent-subtle"
   | "color.bg.accent-subtle-hover"
+  | "color.bg.backdrop"
   | "color.bg.canvas"
   | "color.bg.danger"
   | "color.bg.danger-hover"
@@ -475,7 +480,9 @@ export type TokenName =
   | "motion.duration.fast"
   | "motion.duration.instant"
   | "motion.duration.normal"
+  | "motion.duration.popup"
   | "motion.duration.slow"
+  | "motion.duration.stagger"
   | "motion.easing.in-out"
   | "motion.easing.out"
   | "opacity.disabled"
@@ -490,6 +497,7 @@ export type TokenName =
   | "size.control.lg"
   | "size.control.md"
   | "size.control.sm"
+  | "size.dialog"
   | "size.icon.lg"
   | "size.icon.md"
   | "size.icon.sm"

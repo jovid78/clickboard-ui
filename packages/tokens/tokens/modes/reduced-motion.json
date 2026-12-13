@@ -20,6 +20,18 @@
           "value": 0,
           "unit": "ms"
         }
+      },
+      "popup": {
+        "$value": {
+          "value": 0,
+          "unit": "ms"
+        }
+      },
+      "stagger": {
+        "$value": {
+          "value": 0,
+          "unit": "ms"
+        }
       }
     }
   }

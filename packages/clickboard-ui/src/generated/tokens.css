@@ -103,6 +103,7 @@
     --cb-size-icon-xl: 1.5rem;
     --cb-size-choice: 1rem;
     --cb-size-prose: 48rem;
+    --cb-size-dialog: 32rem;
     --cb-radius-none: 0px;
     --cb-radius-sm: 4px;
     --cb-radius-md: 6px;
@@ -142,6 +143,8 @@
     --cb-motion-duration-fast: 80ms;
     --cb-motion-duration-normal: 180ms;
     --cb-motion-duration-slow: 300ms;
+    --cb-motion-duration-popup: 250ms;
+    --cb-motion-duration-stagger: 150ms;
     --cb-motion-easing-out: cubic-bezier(0.23, 1, 0.32, 1);
     --cb-motion-easing-in-out: cubic-bezier(0.65, 0, 0.35, 1);
     --cb-opacity-disabled: 0.5;
@@ -159,6 +162,7 @@
     --cb-color-bg-canvas: var(--cb-color-gray-1);
     --cb-color-bg-subtle: var(--cb-color-gray-2);
     --cb-color-bg-surface: var(--cb-color-gray-1);
+    --cb-color-bg-backdrop: color-mix(in oklab, var(--cb-color-gray-1) 75%, transparent);
     --cb-color-bg-field: var(--cb-color-gray-1);
     --cb-color-bg-tint: color-mix(in oklab, var(--cb-color-gray-12) 6%, transparent);
     --cb-color-bg-tint-hover: color-mix(in oklab, var(--cb-color-gray-12) 10%, transparent);
@@ -360,16 +364,22 @@
       --cb-motion-duration-fast: 0ms;
       --cb-motion-duration-normal: 0ms;
       --cb-motion-duration-slow: 0ms;
+      --cb-motion-duration-popup: 0ms;
+      --cb-motion-duration-stagger: 0ms;
     }
   }
   :root[data-cb-motion="reduced"] {
     --cb-motion-duration-fast: 0ms;
     --cb-motion-duration-normal: 0ms;
     --cb-motion-duration-slow: 0ms;
+    --cb-motion-duration-popup: 0ms;
+    --cb-motion-duration-stagger: 0ms;
   }
   :root[data-cb-motion="full"] {
     --cb-motion-duration-fast: 80ms;
     --cb-motion-duration-normal: 180ms;
     --cb-motion-duration-slow: 300ms;
+    --cb-motion-duration-popup: 250ms;
+    --cb-motion-duration-stagger: 150ms;
   }
 }

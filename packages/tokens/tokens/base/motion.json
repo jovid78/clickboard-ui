@@ -26,6 +26,20 @@
           "value": 300,
           "unit": "ms"
         }
+      },
+      "popup": {
+        "$value": {
+          "value": 250,
+          "unit": "ms"
+        },
+        "$description": "A popup and its backdrop arriving or leaving"
+      },
+      "stagger": {
+        "$value": {
+          "value": 150,
+          "unit": "ms"
+        },
+        "$description": "The beat between two parts that move in turn, such as a backdrop and its dialog"
       }
     },
     "easing": {

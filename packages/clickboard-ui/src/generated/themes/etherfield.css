@@ -103,7 +103,6 @@
     --cb-radius-lg: 8px;
     --cb-focus-ring-width: 0px;
     --cb-focus-underline-width: 2px;
-    --cb-shadow-popup: 3px 3px 0px 0px var(--cb-color-shadow);
     --cb-shadow-focus-glow: 0px 2px 10px 0px var(--cb-color-focus-shadow);
     --cb-danger-style: hazard;
     --cb-danger-stripe: repeating-linear-gradient(-45deg, var(--cb-color-fg-on-danger) 0 var(--cb-danger-stripe-width), var(--cb-color-bg-danger) var(--cb-danger-stripe-width) calc(2 * var(--cb-danger-stripe-width)));
@@ -132,7 +131,6 @@
     --cb-color-border-control: var(--cb-color-gray-12);
     --cb-color-border-danger: var(--cb-color-gray-12);
     --cb-color-shadow: color-mix(in oklab, var(--cb-color-gray-12) 18%, transparent);
-    --cb-shadow-popup: 3px 3px 0px 0px var(--cb-color-shadow);
     --cb-shadow-focus-glow: 0px 2px 10px 0px var(--cb-color-focus-shadow);
     --cb-danger-stripe: repeating-linear-gradient(-45deg, var(--cb-color-fg-on-danger) 0 var(--cb-danger-stripe-width), var(--cb-color-bg-danger) var(--cb-danger-stripe-width) calc(2 * var(--cb-danger-stripe-width)));
     --cb-danger-mark-border: var(--cb-border-width-thin) dotted var(--cb-color-fg-on-danger);

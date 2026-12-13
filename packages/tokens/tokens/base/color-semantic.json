@@ -15,6 +15,15 @@
         "$value": "{color.gray.1}",
         "$description": "Raised surfaces: cards, popups, dialogs"
       },
+      "backdrop": {
+        "$value": "{color.gray.1}",
+        "$description": "Covers the page behind a modal dialog, fading it toward the canvas color in either mode",
+        "$extensions": {
+          "ui.clickboard": {
+            "alpha": 0.75
+          }
+        }
+      },
       "field": {
         "$value": "{color.gray.1}",
         "$description": "Inside form controls"

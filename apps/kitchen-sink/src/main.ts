@@ -1,6 +1,6 @@
-// The kitchen sink: every component in every variant, in each theme and
-// color mode side by side (ThemeScope). Phase 0.6 pilots; 0.9 grows it into
-// the theme review page.
+// The kitchen sink: every component in every variant, each theme side by side
+// (ThemeScope), in one color mode at a time with a toggle. Phase 0.6 pilots;
+// 0.9 grows it into the theme review page.
 import "@fontsource/atkinson-hyperlegible/400.css"
 import "@fontsource/atkinson-hyperlegible/700.css"
 import "@fontsource/bitter/400.css"

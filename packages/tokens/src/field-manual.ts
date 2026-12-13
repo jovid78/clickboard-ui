@@ -149,6 +149,11 @@ export const DIFFERENCES: ReadonlyArray<
     fieldManual: "fg.error, border.error (red)",
     why:
       "Errors are safety yellow hazard marks with ink text (color.danger.*, danger.style), not red, so they never compete with the accent."
+  },
+  {
+    fieldManual: "shadows.popup (hard 3px offset)",
+    why:
+      "Popups and dialogs keep the default theme's soft shadow (shadow.popup); only the shadow's color follows Field Manual."
   }
 ]
 

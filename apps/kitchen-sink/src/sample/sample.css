@@ -1,0 +1,68 @@
+/* The sample page's own layout, on tokens. */
+body {
+  margin: 0;
+  background: var(--cb-color-bg-canvas);
+  color: var(--cb-color-fg-default);
+  font-family: var(--cb-font-family-body);
+  font-size: var(--cb-font-size-md);
+}
+
+.sample {
+  display: grid;
+  background: var(--cb-color-bg-canvas);
+  color: var(--cb-color-fg-default);
+  grid-template-columns: minmax(12rem, 16rem) 1fr;
+  min-block-size: 100vh;
+}
+
+.sample-list {
+  display: grid;
+  gap: var(--cb-space-1);
+  align-content: start;
+  padding: var(--cb-space-4);
+  border-inline-end: var(--cb-border-width-thin) solid var(--cb-color-border-subtle);
+  background: var(--cb-color-bg-subtle);
+}
+
+.sample-brand {
+  margin: 0 0 var(--cb-space-4);
+  font-family: var(--cb-font-family-heading);
+  font-size: var(--cb-font-size-xl);
+}
+
+.sample-mode {
+  margin-block-start: var(--cb-space-6);
+}
+
+.sample-item {
+  justify-content: start;
+}
+
+.sample-main {
+  padding: var(--cb-space-8);
+  max-inline-size: var(--cb-size-prose);
+}
+
+.sample-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--cb-space-2);
+  align-items: center;
+}
+
+.sample-title {
+  flex: 1;
+  margin: 0;
+  font-family: var(--cb-font-family-heading);
+  font-size: var(--cb-font-size-2xl);
+}
+
+.sample-text,
+.sample-empty {
+  margin: var(--cb-space-4) 0 0;
+  line-height: var(--cb-font-line-height-normal);
+}
+
+.sample-empty {
+  color: var(--cb-color-fg-muted);
+}

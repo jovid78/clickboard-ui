@@ -1,0 +1,141 @@
+/*
+ * Dialog. The kit puts the portal in the top layer and leaves it with no box
+ * of its own; the backdrop and viewport are fixed layers over the viewport,
+ * and the popup is centered in the viewport.
+ *
+ * Motion: the kit's data-starting-style (first frame after opening) and
+ * data-ending-style (while closing) are the hidden state. Each part moves
+ * for --cb-motion-duration-popup, and the second one starts a beat
+ * (--cb-motion-duration-stagger) after the first:
+ *
+ * - Opening, the backdrop fades in first, then the popup rises in. Easing out.
+ * - Closing, the popup leaves first, then the backdrop. Easing in and out.
+ *
+ * The kit unmounts the dialog when the popup's own transitions end, so
+ * while closing the popup also runs a visibility transition that lasts until
+ * the backdrop is done. Reduced motion sets both durations to 0.
+ */
+@layer cb.reset, cb.tokens, cb.themes, cb.modes, cb.theme-modes, cb.base, cb.components, cb.theme-styles;
+
+@layer cb.components {
+  .cb-dialog-backdrop {
+    position: fixed;
+    inset: var(--cb-space-0);
+    z-index: var(--cb-z-popup-backdrop);
+    background: var(--cb-color-bg-backdrop);
+    transition: opacity var(--cb-motion-duration-popup) var(--cb-motion-easing-out);
+
+    &:is([data-starting-style], [data-ending-style]) {
+      opacity: 0;
+    }
+
+    /* Closing: after the popup. */
+    &[data-ending-style] {
+      transition-timing-function: var(--cb-motion-easing-in-out);
+      transition-delay: var(--cb-motion-duration-stagger);
+    }
+  }
+
+  .cb-dialog-viewport {
+    position: fixed;
+    inset: var(--cb-space-0);
+    z-index: var(--cb-z-popup);
+    display: grid;
+    place-items: center;
+    padding: var(--cb-space-4);
+    overflow: auto;
+  }
+
+  .cb-dialog-popup {
+    display: grid;
+    gap: var(--cb-space-4);
+    box-sizing: border-box;
+    inline-size: min(100%, var(--cb-size-dialog));
+    max-block-size: 100%;
+    padding: var(--cb-space-6);
+    overflow: auto;
+    overscroll-behavior: contain;
+    border: var(--cb-border-width-thin) solid var(--cb-color-border-subtle);
+    border-radius: var(--cb-radius-lg);
+    background: var(--cb-color-bg-surface);
+    box-shadow: var(--cb-shadow-popup);
+    color: var(--cb-color-fg-default);
+    font-family: var(--cb-font-family-body);
+    font-size: var(--cb-font-size-md);
+    line-height: var(--cb-font-line-height-normal);
+    transition-property: opacity, translate;
+    transition-duration: var(--cb-motion-duration-popup);
+    transition-timing-function: var(--cb-motion-easing-out);
+    /* Opening: after the backdrop. */
+    transition-delay: var(--cb-motion-duration-stagger);
+
+    &:is([data-starting-style], [data-ending-style]) {
+      opacity: 0;
+      translate: 0 var(--cb-space-2);
+    }
+
+    /* Closing: first, and held (visibility) until the backdrop is done. */
+    &[data-ending-style] {
+      visibility: hidden;
+      transition-property: opacity, translate, visibility;
+      transition-duration:
+        var(--cb-motion-duration-popup),
+        var(--cb-motion-duration-popup),
+        calc(var(--cb-motion-duration-popup) + var(--cb-motion-duration-stagger));
+      transition-timing-function: var(--cb-motion-easing-in-out);
+      transition-delay: var(--cb-motion-duration-instant);
+    }
+
+    &:focus-visible {
+      outline: var(--cb-focus-ring-width) solid var(--cb-color-focus-color);
+      outline-offset: var(--cb-focus-ring-offset);
+    }
+  }
+
+  .cb-dialog-header {
+    display: flex;
+    align-items: start;
+    justify-content: space-between;
+    gap: var(--cb-space-2);
+  }
+
+  .cb-dialog-title {
+    margin: var(--cb-space-0);
+    font-family: var(--cb-font-family-heading);
+    font-size: var(--cb-font-size-lg);
+    font-weight: var(--cb-font-weight-heading);
+    line-height: var(--cb-font-line-height-snug);
+  }
+
+  /* The close button is a ghost Button; pull it into the popup's corner padding. */
+  .cb-dialog-close {
+    margin-block-start: calc(-1 * var(--cb-space-1));
+    margin-inline-end: calc(-1 * var(--cb-space-2));
+  }
+
+  .cb-dialog-description {
+    margin: var(--cb-space-0);
+    color: var(--cb-color-fg-muted);
+  }
+
+  .cb-dialog-body:empty {
+    display: none;
+  }
+
+  .cb-dialog-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--cb-space-2);
+
+    &:empty {
+      display: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .cb-dialog-popup {
+      border-color: CanvasText;
+    }
+  }
+}

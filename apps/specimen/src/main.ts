@@ -958,7 +958,7 @@ const render = () => {
         section(
           "shape",
           "Radius, border, shadow",
-          "Etherfield uses Field Manual's 2px and 8px corners, ink borders and a hard offset shadow.",
+          "Etherfield uses Field Manual's 2px and 8px corners, ink borders and a soft popup shadow.",
           shape()
         ),
         section(

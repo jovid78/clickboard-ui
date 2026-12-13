@@ -25,23 +25,24 @@ clickboard-ui is a styled component library for Effect UI (`effect/ui`, part of 
 - **Tokens** are DTCG JSON in `packages/tokens/tokens/`. Never edit `packages/clickboard-ui/src/generated/`; run `pnpm tokens`. See [contributing/tokens.md](contributing/tokens.md).
 - **Discuss first** before changing a public API's name or shape (including class names, data attributes and CSS variables), adding a component or a dependency, or changing a principle.
 - **Effect 4**: `Context.Service`, not `Context.Tag`.
+- **Demo pages** (the kitchen sink, samples, later the docs site) show one color mode at a time, light or dark, with a light/dark toggle on the page. Don't put the two modes side by side. Themes may still sit side by side.
 - **Commits** are conventional, with a lowercase subject.
 
 ## Commands
 
-| Command                     | What it does                                                                        |
-| --------------------------- | ----------------------------------------------------------------------------------- |
-| `pnpm install`              | Install                                                                             |
-| `pnpm check`                | Type-check every package                                                            |
-| `pnpm build`                | Build every package (`tsc`, then Lightning CSS for stylesheets)                     |
-| `pnpm lint`                 | oxlint, dprint and the package checks                                               |
-| `pnpm lint-fix`             | Fix what oxlint and dprint can                                                      |
-| `pnpm test`                 | Vitest, once (`pnpm test-watch` to watch)                                           |
-| `pnpm tokens`               | Validate the DTCG tokens and write the generated CSS, types, manifest and reports   |
-| `pnpm specimen`             | The token specimen page at http://localhost:4178                                    |
-| `pnpm specimen:screenshots` | Browser checks and screenshots of every theme and mode                              |
-| `pnpm delivery`             | Pack the package, install it in the test apps, and check CSS delivery in 3 browsers |
-| `pnpm kitchen-sink`         | Every component in every variant, theme and mode, at http://localhost:4180          |
+| Command                     | What it does                                                                                           |
+| --------------------------- | ------------------------------------------------------------------------------------------------------ |
+| `pnpm install`              | Install                                                                                                |
+| `pnpm check`                | Type-check every package                                                                               |
+| `pnpm build`                | Build every package (`tsc`, then Lightning CSS for stylesheets)                                        |
+| `pnpm lint`                 | oxlint, dprint and the package checks                                                                  |
+| `pnpm lint-fix`             | Fix what oxlint and dprint can                                                                         |
+| `pnpm test`                 | Vitest, once (`pnpm test-watch` to watch)                                                              |
+| `pnpm tokens`               | Validate the DTCG tokens and write the generated CSS, types, manifest and reports                      |
+| `pnpm specimen`             | The token specimen page at http://localhost:4178                                                       |
+| `pnpm specimen:screenshots` | Browser checks and screenshots of every theme and mode                                                 |
+| `pnpm delivery`             | Pack the package, install it in the test apps, and check CSS delivery in 3 browsers                    |
+| `pnpm kitchen-sink`         | Every component in every variant and theme, at http://localhost:4180, and a sample app at /sample.html |
 
 ## Layout
 
@@ -50,7 +51,7 @@ packages/clickboard-ui   the published package
 packages/tokens          DTCG tokens and their generator (private, build time only)
 apps/specimen            the token specimen (Phase 0.2 review)
 apps/delivery            CSS delivery test apps and checks (Phase 0.3)
-apps/kitchen-sink        every component in every variant, theme and mode (from Phase 0.6)
+apps/kitchen-sink        every component in every variant and theme, and sample app pages (from Phase 0.6)
 packages/test-utils      fixtures, checkers, contrast tools (private)
 apps/                    the specimen now; docs site and playground from Phase 0.6
 scripts/                 build and lint scripts

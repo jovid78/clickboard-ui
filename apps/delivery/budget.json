@@ -5,6 +5,8 @@
     "dist/generated/themes/*.css": 4096,
     "dist/base.css": 1024,
     "dist/icon.css": 512,
+    "dist/button.css": 1536,
+    "dist/dialog.css": 1024,
     "dist/stand-in/*.css": 1536,
     "dist/styles.css": 51200
   }

@@ -142,6 +142,13 @@
         "unit": "rem"
       },
       "$description": "The widest a block of text should run"
+    },
+    "dialog": {
+      "$value": {
+        "value": 32,
+        "unit": "rem"
+      },
+      "$description": "A dialog's width, when the screen has room"
     }
   },
   "radius": {

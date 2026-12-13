@@ -114,7 +114,7 @@ The app setup for each case is in the [package README](../packages/clickboard-ui
   - **Colors:** 12-step scales built from Field Manual's base colors: gray from paper to ink, accent from its red. Red stays the accent, for brand, links and focus. Danger is safety yellow with ink, drawn as hazard marks through the `danger.style` switch (chosen in 0.2).
   - **Dark mode:** Field Manual has none. We draft one for the project owner to adjust.
   - **Fonts:** Michroma (logo), Chakra Petch (headings), Atkinson Hyperlegible (body), Bitter (captions), Space Mono (code). The theme only names them, with fallbacks. Apps load the fonts themselves; the docs list the `@fontsource` packages. clickboard-ui bundles no fonts.
-  - **Look beyond values:** the hard offset popup shadow is a token (`shadow.popup`), and the cyan/magenta misregistration on headings goes in the theme's own CSS. Focus style is a token choice (below).
+  - **Look beyond values:** the cyan/magenta misregistration on headings goes in the theme's own CSS. Focus style is a token choice (below).
 
 **Style choices are tokens.** When a theme picks a style rather than a value, like how danger is drawn, it's a token switch that derives the CSS variables components use, so components never branch on the theme. See [Switches](../contributing/tokens.md#switches).
 

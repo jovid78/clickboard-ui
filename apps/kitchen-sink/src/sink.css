@@ -7,6 +7,25 @@ body {
   font-size: var(--cb-font-size-md);
 }
 
+.ks-page {
+  min-block-size: 100vh;
+  background: var(--cb-color-bg-canvas);
+  color: var(--cb-color-fg-default);
+}
+
+.ks-bar {
+  display: flex;
+  gap: var(--cb-space-4);
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--cb-space-2) var(--cb-space-6);
+  border-block-end: var(--cb-border-width-thin) solid var(--cb-color-border-subtle);
+
+  & p {
+    margin: 0;
+  }
+}
+
 .ks-panels {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(32rem, 1fr));
@@ -46,4 +65,8 @@ body {
 .ks-review {
   padding: var(--cb-space-2);
   border: var(--cb-border-width-thin) dashed var(--cb-color-border-default);
+}
+
+.ks-dialog-text {
+  margin: 0;
 }

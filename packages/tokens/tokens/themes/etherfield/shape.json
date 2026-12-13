@@ -1,5 +1,5 @@
 {
-  "$description": "Field Manual radii, focus and shadows, and the hazard style for danger.",
+  "$description": "Field Manual radii, focus glow, and the hazard style for danger.",
   "radius": {
     "$type": "dimension",
     "sm": {
@@ -43,28 +43,6 @@
   },
   "shadow": {
     "$type": "shadow",
-    "popup": {
-      "$value": {
-        "color": "{color.shadow}",
-        "offsetX": {
-          "value": 3,
-          "unit": "px"
-        },
-        "offsetY": {
-          "value": 3,
-          "unit": "px"
-        },
-        "blur": {
-          "value": 0,
-          "unit": "px"
-        },
-        "spread": {
-          "value": 0,
-          "unit": "px"
-        }
-      },
-      "$description": "A hard offset, like a sheet of paper on the page"
-    },
     "focus-glow": {
       "$value": {
         "color": "{color.focus.shadow}",

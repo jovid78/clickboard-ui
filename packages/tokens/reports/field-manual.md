@@ -32,3 +32,4 @@ Each Field Manual color (etherfield-ui/packages/ui/src/panda/) against the ether
 ## Deliberate differences
 
 - `fg.error, border.error (red)`: Errors are safety yellow hazard marks with ink text (color.danger.*, danger.style), not red, so they never compete with the accent.
+- `shadows.popup (hard 3px offset)`: Popups and dialogs keep the default theme's soft shadow (shadow.popup); only the shadow's color follows Field Manual.
