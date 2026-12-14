@@ -95,22 +95,28 @@
         "$description": "bg.danger-subtle, hovered"
       },
       "success": {
-        "$value": "{color.success.9}"
+        "$value": "{color.success.9}",
+        "$description": "Solid success fill"
       },
       "success-subtle": {
-        "$value": "{color.success.3}"
+        "$value": "{color.success.3}",
+        "$description": "A light success background: success alerts"
       },
       "warning": {
-        "$value": "{color.warning.9}"
+        "$value": "{color.warning.9}",
+        "$description": "Solid warning fill"
       },
       "warning-subtle": {
-        "$value": "{color.warning.3}"
+        "$value": "{color.warning.3}",
+        "$description": "A light warning background: warning alerts"
       },
       "info": {
-        "$value": "{color.info.9}"
+        "$value": "{color.info.9}",
+        "$description": "Solid info fill"
       },
       "info-subtle": {
-        "$value": "{color.info.3}"
+        "$value": "{color.info.3}",
+        "$description": "A light info background: info alerts"
       }
     },
     "fg": {
@@ -147,22 +153,28 @@
         "$description": "Text on bg.danger-subtle: error alerts and field messages"
       },
       "success": {
-        "$value": "{color.success.11}"
+        "$value": "{color.success.11}",
+        "$description": "Success text"
       },
       "on-success": {
-        "$value": "{color.success.contrast}"
+        "$value": "{color.success.contrast}",
+        "$description": "Text on bg.success"
       },
       "warning": {
-        "$value": "{color.warning.11}"
+        "$value": "{color.warning.11}",
+        "$description": "Warning text"
       },
       "on-warning": {
-        "$value": "{color.warning.contrast}"
+        "$value": "{color.warning.contrast}",
+        "$description": "Text on bg.warning"
       },
       "info": {
-        "$value": "{color.info.11}"
+        "$value": "{color.info.11}",
+        "$description": "Info text"
       },
       "on-info": {
-        "$value": "{color.info.contrast}"
+        "$value": "{color.info.contrast}",
+        "$description": "Text on bg.info"
       }
     },
     "border": {
@@ -179,7 +191,8 @@
         "$description": "The edge of a form control. At least 3:1 against its background (WCAG 1.4.11)"
       },
       "accent": {
-        "$value": "{color.accent.8}"
+        "$value": "{color.accent.8}",
+        "$description": "Accent borders: outline accent buttons"
       },
       "danger": {
         "$value": "{color.danger.9}",

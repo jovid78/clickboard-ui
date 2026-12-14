@@ -61,6 +61,25 @@ importers:
         specifier: ^8.3.8
         version: 8.4.0(@types/node@26.6.11)(yaml@2.9.1)
 
+  apps/docs:
+    dependencies:
+      clickboard-ui:
+        specifier: workspace:*
+        version: link:../../packages/clickboard-ui
+      effect:
+        specifier: ~4.2.1
+        version: 4.2.1
+    devDependencies:
+      '@types/node':
+        specifier: ^26.6.11
+        version: 26.6.11
+      lightningcss:
+        specifier: ^1.33.0
+        version: 1.33.0
+      vite:
+        specifier: ^8.3.8
+        version: 8.4.0(@types/node@26.6.11)(yaml@2.9.1)
+
   apps/kitchen-sink:
     dependencies:
       '@fontsource/atkinson-hyperlegible':

@@ -4,6 +4,6 @@ export default defineConfig({
   test: {
     passWithNoTests: true,
     exclude: [...configDefaults.exclude, "**/dist/**", "**/build/**"],
-    projects: ["packages/*"]
+    projects: ["packages/*", "apps/docs"]
   }
 })

@@ -140,6 +140,7 @@ export const DialogTriggerProps = Schema.Struct({
   tone: Schema.optionalKey(Tone),
   /** As Button's. Default `md`. */
   size: Schema.optionalKey(Size),
+  /** Sends no press, and is dimmed. */
   disabled: Schema.optionalKey(Schema.Boolean),
   classes: Schema.optionalKey(Classes([]))
 })
@@ -157,6 +158,7 @@ export const DialogTrigger = <Msg>(
   h: { readonly button: DialogTriggerElement<Msg> },
   options: {
     readonly props: DialogTriggerProps
+    /** The message a press sends, or a function of the press that makes it. */
     readonly onPress?:
       | NoInfer<Msg>
       | ((press: DialogTriggerPress) => NoInfer<Msg>)

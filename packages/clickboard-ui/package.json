@@ -42,7 +42,8 @@
     "dist/**/*.d.ts",
     "dist/**/*.d.ts.map",
     "dist/**/*.css",
-    "dist/**/*.json"
+    "dist/**/*.json",
+    "docs/**/*.md"
   ],
   "publishConfig": {
     "access": "public",
@@ -65,7 +66,8 @@
   },
   "scripts": {
     "build": "tsc -b tsconfig.json && node ../../scripts/build-css.mjs && node ../../scripts/build-delivery.mjs",
-    "check": "tsc -b tsconfig.json"
+    "check": "tsc -b tsconfig.json",
+    "prepack": "node ../../apps/docs/scripts/generate.ts"
   },
   "peerDependencies": {
     "effect": "~4.2.1"

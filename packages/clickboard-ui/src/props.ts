@@ -28,12 +28,20 @@ export const defaults = {
   readonly size: Size
 }
 
-/** Extra classes for a component's parts, added to ours. Every component has a `root` part. */
+/**
+ * Extra classes for a component's parts, added to ours. Every component has a
+ * `root` part. For one instance; to restyle every instance, see
+ * docs/guides/styling.md in this package.
+ */
 export type Classes<Part extends string> = {
   readonly [K in "root" | Part]?: string
 }
 
-/** The schema for `props.classes`, given the component's part names (other than `root`). */
+/**
+ * The schema for `props.classes`, given the component's part names (other than
+ * `root`). For one instance; to restyle every instance, see
+ * docs/guides/styling.md in this package.
+ */
 export const Classes = <const Part extends string>(
   parts: ReadonlyArray<Part>
 ) =>

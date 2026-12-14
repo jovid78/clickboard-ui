@@ -68,6 +68,23 @@ expect(
   JSON.stringify(published.exports["."])
 )
 
+// The agent docs ship in the package, with a page for each component.
+const docPages = [
+  "LLMS.md",
+  "guides/styling.md",
+  "components/button.md",
+  "components/dialog.md",
+  "components/select.md"
+]
+const missingDocs = docPages.filter((page) =>
+  !existsSync(join(installed, "docs", page))
+)
+expect(
+  "the packed package ships the agent docs (docs/LLMS.md, the styling guide and a page per component)",
+  missingDocs.length === 0,
+  `missing: ${missingDocs.join(", ")}`
+)
+
 // 2. Type-check the apps against the packed types ------------------------------
 
 run("tsc", ["-p", "tsconfig.json"], root)

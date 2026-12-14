@@ -47,13 +47,17 @@ export const SelectProps = Schema.Struct({
   size: Schema.optionalKey(Size),
   /** More than one item can be selected; picking one leaves the popup open. */
   multiple: Schema.optionalKey(Schema.Boolean),
+  /** Doesn't open or take focus, and is dimmed. */
   disabled: Schema.optionalKey(Schema.Boolean),
   /** Opens and can be browsed, but not changed. */
   readOnly: Schema.optionalKey(Schema.Boolean),
+  /** A form can't be submitted while nothing is selected. */
   required: Schema.optionalKey(Schema.Boolean),
   /** The form field's name: the value is submitted with the form. */
   name: Schema.optionalKey(Schema.String),
+  /** The `id` of the form the value belongs to, when the select is drawn outside it. */
   form: Schema.optionalKey(Schema.String),
+  /** The browser's autofill hint, such as `country`. */
   autoComplete: Schema.optionalKey(Schema.String),
   /** The trigger's `id`. Generated when left out. */
   id: Schema.optionalKey(Schema.String),

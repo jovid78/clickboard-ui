@@ -155,6 +155,8 @@ Each covers one hard case: a simple element, a popup with focus trapping, and a 
 - a docs page and its agent-readable Markdown
 - a kitchen-sink page
 
+The docs part also builds the docs site and two navigation components it needs, `SideNav` and `OnThisPage`. They're built to the library's full standard and graduate into the package once two apps have used them ([phase-0.6-docs.md](phase-0.6-docs.md)).
+
 **0.7 The test harness**
 Every kind of test required from Phase 0, plus the coverage lint.
 
@@ -207,7 +209,7 @@ New primitives written in ui-kit's style, proposed upstream first.
 ### Phase 4: Higher-level components
 These compose and style what ui-kit and Effect UI already have.
 - **Form helper:** wires Effect Schema validation (`Validation`) into the styled fields and ui-kit `Form`.
-- **AppShell, Sidebar, DialogManager:** which dialogs are open, queueing, and confirm and prompt helpers, on top of the kit's own focus return and dialog stacking.
+- **AppShell, Sidebar, DialogManager:** which dialogs are open, queueing, and confirm and prompt helpers, on top of the kit's own focus return and dialog stacking. The docs site's `SideNav` and `OnThisPage` come earlier, in 0.6.
 - **ThemeProvider:** switching themes and saving the choice, built on the Phase 0.5 ThemeScope, with no flash under server rendering.
 
 ### Phase 5: Development tooling for agents

@@ -40,7 +40,7 @@ Prerendered pages link the CSS and arrive styled before any JavaScript runs.
 @import "clickboard-ui/css/<component>.css";
 ```
 
-**Themes and modes:** set `data-cb-theme`, `data-cb-color-mode` (`light` or `dark`) or `data-cb-density` on `<html>`. For part of the page, use `ThemeScope`:
+**Themes and modes:** set `data-cb-theme`, `data-cb-color-mode` (`light` or `dark`) or `data-cb-density` on `<html>`. Rarely, part of a page needs its own theme, such as a preview pane. For that, use `ThemeScope`:
 
 ```ts
 import { ThemeScope } from "clickboard-ui/theme-scope"
@@ -50,7 +50,9 @@ ThemeScope(h, { props: { theme: "etherfield", colorMode: "dark" } }).children(
 )
 ```
 
-Contrast (`data-cb-contrast`) and motion (`data-cb-motion`) apply to the whole page, so they go on `<html>` only. See [contributing/tokens.md](../../contributing/tokens.md) for every attribute.
+Contrast (`data-cb-contrast`) and motion (`data-cb-motion`) apply to the whole page, so they go on `<html>` only.
+
+**Customizing:** change tokens first, then themes, then classes. [The styling guide](docs/guides/styling.md) explains each, and lists every token and attribute. It ships in the package too, at `node_modules/clickboard-ui/docs/guides/styling.md`.
 
 **Supported browsers:** [BROWSERS.md](BROWSERS.md).
 

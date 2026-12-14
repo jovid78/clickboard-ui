@@ -27,6 +27,8 @@ export type ThemeScopeProps = typeof ThemeScopeProps.Type
  * ```
  *
  * It sets only what it's given, and paints no background: add a class for that.
+ * Most apps set the theme once, on `<html>`, and don't need this: see
+ * docs/guides/styling.md in this package.
  */
 export const ThemeScope = <Msg>(
   h: Html.H<Msg>,

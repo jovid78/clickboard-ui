@@ -1,0 +1,954 @@
+{
+  "Button": {
+    "name": "Button",
+    "module": "button",
+    "kind": "view function",
+    "slots": [],
+    "props": [
+      {
+        "name": "variant",
+        "type": "\"solid\" | \"soft\" | \"outline\" | \"ghost\"",
+        "required": false,
+        "default": "solid",
+        "description": "How much it stands out. Default `solid`."
+      },
+      {
+        "name": "tone",
+        "type": "\"neutral\" | \"accent\" | \"danger\"",
+        "required": false,
+        "default": "neutral",
+        "description": "What it's about. Default `neutral`. `danger` follows the theme's `danger.style`."
+      },
+      {
+        "name": "size",
+        "type": "\"sm\" | \"md\" | \"lg\"",
+        "required": false,
+        "default": "md",
+        "description": "Default `md`."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": "Sends no press, and is dimmed."
+      },
+      {
+        "name": "focusableWhenDisabled",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": "Keeps a disabled button in the tab order (`aria-disabled`), for a busy state."
+      },
+      {
+        "name": "type",
+        "type": "\"button\" | \"submit\" | \"reset\"",
+        "required": false,
+        "default": "button",
+        "description": "The native button type. Default `button`, so it submits a form only when it says so."
+      },
+      {
+        "name": "classes",
+        "type": "{ [part]?: string }",
+        "required": false,
+        "default": null,
+        "description": "Extra classes for each part, added to ours: `root`."
+      }
+    ],
+    "events": [
+      {
+        "name": "onPress",
+        "payload": "Msg",
+        "description": "The message a press sends: a click, Space or Enter."
+      }
+    ],
+    "reasons": [],
+    "parts": [
+      {
+        "part": "root",
+        "className": "cb-button"
+      }
+    ],
+    "attributes": [
+      {
+        "attribute": "data-disabled",
+        "part": "root",
+        "values": [],
+        "description": "Present while disabled."
+      },
+      {
+        "attribute": "data-tone",
+        "part": "root",
+        "values": [
+          "neutral",
+          "accent",
+          "danger"
+        ],
+        "description": "The `tone` prop."
+      },
+      {
+        "attribute": "data-variant",
+        "part": "root",
+        "values": [
+          "solid",
+          "soft",
+          "outline",
+          "ghost"
+        ],
+        "description": "The `variant` prop."
+      },
+      {
+        "attribute": "data-size",
+        "part": "root",
+        "values": [
+          "sm",
+          "md",
+          "lg"
+        ],
+        "description": "The `size` prop."
+      }
+    ],
+    "tokens": {
+      "component": [],
+      "semantic": [
+        "--cb-border-width-thin",
+        "--cb-color-bg-accent",
+        "--cb-color-bg-accent-hover",
+        "--cb-color-bg-accent-subtle",
+        "--cb-color-bg-accent-subtle-hover",
+        "--cb-color-bg-danger",
+        "--cb-color-bg-danger-hover",
+        "--cb-color-bg-danger-subtle",
+        "--cb-color-bg-danger-subtle-hover",
+        "--cb-color-bg-inverse",
+        "--cb-color-bg-inverse-hover",
+        "--cb-color-bg-tint",
+        "--cb-color-bg-tint-hover",
+        "--cb-color-border-accent",
+        "--cb-color-border-control",
+        "--cb-color-border-danger",
+        "--cb-color-fg-accent",
+        "--cb-color-fg-danger",
+        "--cb-color-fg-default",
+        "--cb-color-fg-inverse",
+        "--cb-color-fg-on-accent",
+        "--cb-color-fg-on-danger",
+        "--cb-color-fg-on-danger-subtle",
+        "--cb-danger-highlight",
+        "--cb-danger-highlight-fg",
+        "--cb-danger-mark-width",
+        "--cb-danger-stripe",
+        "--cb-font-family-body",
+        "--cb-font-line-height-tight",
+        "--cb-font-size-lg",
+        "--cb-font-size-md",
+        "--cb-font-size-sm",
+        "--cb-font-weight-medium",
+        "--cb-motion-duration-fast",
+        "--cb-motion-easing-out",
+        "--cb-opacity-disabled",
+        "--cb-radius-md",
+        "--cb-size-control-lg",
+        "--cb-size-control-md",
+        "--cb-size-control-sm",
+        "--cb-space-0",
+        "--cb-space-2",
+        "--cb-space-4",
+        "--cb-space-control-gap",
+        "--cb-space-control-x"
+      ]
+    }
+  },
+  "Dialog": {
+    "name": "Dialog",
+    "module": "dialog",
+    "kind": "component",
+    "slots": [
+      "body",
+      "footer"
+    ],
+    "props": [
+      {
+        "name": "open",
+        "type": "boolean",
+        "required": true,
+        "default": null,
+        "description": "Whether the dialog shows. The parent owns it and stores what the events ask for."
+      },
+      {
+        "name": "id",
+        "type": "string",
+        "required": false,
+        "default": null,
+        "description": "The popup's `id`. Give a `DialogTrigger` drawn elsewhere the same value as its `popupId`."
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": true,
+        "default": null,
+        "description": "The heading that labels the dialog."
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "required": false,
+        "default": null,
+        "description": "A sentence under the title that describes the dialog."
+      },
+      {
+        "name": "closeLabel",
+        "type": "string",
+        "required": false,
+        "default": "Close",
+        "description": "The close button's accessible name. Default `Close`."
+      },
+      {
+        "name": "hideClose",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": "Leave out the close button, for a choice the user must make. Escape still asks to close; put the way out in `footer`."
+      },
+      {
+        "name": "modal",
+        "type": "boolean | \"trap-focus\"",
+        "required": false,
+        "default": "true",
+        "description": "`true` (default): the page behind is inert. `\"trap-focus\"` or `false` as in the kit."
+      },
+      {
+        "name": "disablePointerDismissal",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": "A press outside doesn't ask to close."
+      },
+      {
+        "name": "openMethod",
+        "type": "\"mouse\" | \"touch\" | \"pen\" | \"keyboard\" | null",
+        "required": false,
+        "default": null,
+        "description": "How the user opened it, from a `DialogTrigger` press, so a touch open doesn't raise the keyboard."
+      },
+      {
+        "name": "classes",
+        "type": "{ [part]?: string }",
+        "required": false,
+        "default": null,
+        "description": "Extra classes for each part, added to ours: `root`, `backdrop`, `viewport`, `popup`, `header`, `title`, `description`, `body`, `footer`, `close`."
+      }
+    ],
+    "events": [
+      {
+        "name": "RequestedOpen",
+        "payload": "{ triggerId: string | null }",
+        "description": "The user asked to open it. Set `open: true` to open it."
+      },
+      {
+        "name": "RequestedClose",
+        "payload": "{ reason }",
+        "description": "The user asked to close it. Set `open: false` to close it."
+      },
+      {
+        "name": "Settled",
+        "payload": "{ open: boolean }",
+        "description": "Its open or close transition ended. `open` says which."
+      }
+    ],
+    "reasons": [
+      {
+        "value": "trigger-press",
+        "description": "A press on its open trigger."
+      },
+      {
+        "value": "outside-press",
+        "description": "A press outside the popup."
+      },
+      {
+        "value": "escape-key",
+        "description": "Escape."
+      },
+      {
+        "value": "close-press",
+        "description": "A press on the close button."
+      },
+      {
+        "value": "focus-out",
+        "description": "Focus left a dialog with `modal: false`."
+      },
+      {
+        "value": "close-watcher",
+        "description": "A close request from the browser, such as Android's back gesture."
+      }
+    ],
+    "parts": [
+      {
+        "part": "root",
+        "className": "cb-dialog"
+      },
+      {
+        "part": "backdrop",
+        "className": "cb-dialog-backdrop"
+      },
+      {
+        "part": "viewport",
+        "className": "cb-dialog-viewport"
+      },
+      {
+        "part": "popup",
+        "className": "cb-dialog-popup"
+      },
+      {
+        "part": "header",
+        "className": "cb-dialog-header"
+      },
+      {
+        "part": "title",
+        "className": "cb-dialog-title"
+      },
+      {
+        "part": "description",
+        "className": "cb-dialog-description"
+      },
+      {
+        "part": "body",
+        "className": "cb-dialog-body"
+      },
+      {
+        "part": "footer",
+        "className": "cb-dialog-footer"
+      },
+      {
+        "part": "close",
+        "className": "cb-dialog-close"
+      }
+    ],
+    "attributes": [
+      {
+        "attribute": "data-starting-style",
+        "part": "backdrop",
+        "values": [],
+        "description": "Present for the first frame after opening, to animate from."
+      },
+      {
+        "attribute": "data-ending-style",
+        "part": "backdrop",
+        "values": [],
+        "description": "Present while closing, to animate to."
+      },
+      {
+        "attribute": "data-starting-style",
+        "part": "popup",
+        "values": [],
+        "description": "Present for the first frame after opening, to animate from."
+      },
+      {
+        "attribute": "data-ending-style",
+        "part": "popup",
+        "values": [],
+        "description": "Present while closing, to animate to."
+      }
+    ],
+    "tokens": {
+      "component": [],
+      "semantic": [
+        "--cb-border-width-thin",
+        "--cb-color-bg-backdrop",
+        "--cb-color-bg-surface",
+        "--cb-color-border-subtle",
+        "--cb-color-fg-default",
+        "--cb-color-fg-muted",
+        "--cb-color-focus-color",
+        "--cb-focus-ring-offset",
+        "--cb-focus-ring-width",
+        "--cb-font-family-body",
+        "--cb-font-family-heading",
+        "--cb-font-line-height-normal",
+        "--cb-font-line-height-snug",
+        "--cb-font-size-lg",
+        "--cb-font-size-md",
+        "--cb-font-weight-heading",
+        "--cb-motion-duration-instant",
+        "--cb-motion-duration-popup",
+        "--cb-motion-duration-stagger",
+        "--cb-motion-easing-in-out",
+        "--cb-motion-easing-out",
+        "--cb-radius-lg",
+        "--cb-shadow-popup",
+        "--cb-size-dialog",
+        "--cb-space-0",
+        "--cb-space-1",
+        "--cb-space-2",
+        "--cb-space-4",
+        "--cb-space-6",
+        "--cb-z-popup",
+        "--cb-z-popup-backdrop"
+      ]
+    }
+  },
+  "DialogTrigger": {
+    "name": "DialogTrigger",
+    "module": "dialog",
+    "kind": "view function",
+    "slots": [],
+    "props": [
+      {
+        "name": "open",
+        "type": "boolean",
+        "required": true,
+        "default": null,
+        "description": "Whether the dialog is open, for `aria-expanded`."
+      },
+      {
+        "name": "popupId",
+        "type": "string",
+        "required": true,
+        "default": null,
+        "description": "The dialog's `id`."
+      },
+      {
+        "name": "variant",
+        "type": "\"solid\" | \"soft\" | \"outline\" | \"ghost\"",
+        "required": false,
+        "default": "solid",
+        "description": "As Button's. Default `solid`."
+      },
+      {
+        "name": "tone",
+        "type": "\"neutral\" | \"accent\" | \"danger\"",
+        "required": false,
+        "default": "neutral",
+        "description": "As Button's. Default `neutral`."
+      },
+      {
+        "name": "size",
+        "type": "\"sm\" | \"md\" | \"lg\"",
+        "required": false,
+        "default": "md",
+        "description": "As Button's. Default `md`."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": "Sends no press, and is dimmed."
+      },
+      {
+        "name": "classes",
+        "type": "{ [part]?: string }",
+        "required": false,
+        "default": null,
+        "description": "Extra classes for each part, added to ours: `root`."
+      }
+    ],
+    "events": [
+      {
+        "name": "onPress",
+        "payload": "Msg | ((press: DialogTriggerPress) => Msg)",
+        "description": "The message a press sends, or a function of the press that makes it."
+      }
+    ],
+    "reasons": [],
+    "parts": [
+      {
+        "part": "root",
+        "className": "cb-dialog-trigger"
+      }
+    ],
+    "attributes": [],
+    "tokens": {
+      "component": [],
+      "semantic": [
+        "--cb-border-width-thin",
+        "--cb-color-bg-backdrop",
+        "--cb-color-bg-surface",
+        "--cb-color-border-subtle",
+        "--cb-color-fg-default",
+        "--cb-color-fg-muted",
+        "--cb-color-focus-color",
+        "--cb-focus-ring-offset",
+        "--cb-focus-ring-width",
+        "--cb-font-family-body",
+        "--cb-font-family-heading",
+        "--cb-font-line-height-normal",
+        "--cb-font-line-height-snug",
+        "--cb-font-size-lg",
+        "--cb-font-size-md",
+        "--cb-font-weight-heading",
+        "--cb-motion-duration-instant",
+        "--cb-motion-duration-popup",
+        "--cb-motion-duration-stagger",
+        "--cb-motion-easing-in-out",
+        "--cb-motion-easing-out",
+        "--cb-radius-lg",
+        "--cb-shadow-popup",
+        "--cb-size-dialog",
+        "--cb-space-0",
+        "--cb-space-1",
+        "--cb-space-2",
+        "--cb-space-4",
+        "--cb-space-6",
+        "--cb-z-popup",
+        "--cb-z-popup-backdrop"
+      ]
+    }
+  },
+  "Select": {
+    "name": "Select",
+    "module": "select",
+    "kind": "component",
+    "slots": [],
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "required": true,
+        "default": null,
+        "description": "The label that names the trigger. Always required, so a select is never nameless."
+      },
+      {
+        "name": "hideLabel",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": "Hide the label on screen. Screen readers and voice control still use it."
+      },
+      {
+        "name": "open",
+        "type": "boolean",
+        "required": true,
+        "default": null,
+        "description": "Whether the popup shows. The parent owns it and stores what the events ask for."
+      },
+      {
+        "name": "items",
+        "type": "{ value: string; label: string; disabled?: boolean }[]",
+        "required": true,
+        "default": null,
+        "description": "Every option, `{ value, label, disabled? }`, in the order they're drawn."
+      },
+      {
+        "name": "value",
+        "type": "string | string[] | null",
+        "required": false,
+        "default": null,
+        "description": "The selected value, or values with `multiple`. `null` or left out: none."
+      },
+      {
+        "name": "placeholder",
+        "type": "string",
+        "required": false,
+        "default": null,
+        "description": "The trigger's text while nothing is selected."
+      },
+      {
+        "name": "size",
+        "type": "\"sm\" | \"md\" | \"lg\"",
+        "required": false,
+        "default": "md",
+        "description": "As Button's. Default `md`."
+      },
+      {
+        "name": "multiple",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": "More than one item can be selected; picking one leaves the popup open."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": "Doesn't open or take focus, and is dimmed."
+      },
+      {
+        "name": "readOnly",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": "Opens and can be browsed, but not changed."
+      },
+      {
+        "name": "required",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": "A form can't be submitted while nothing is selected."
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "required": false,
+        "default": null,
+        "description": "The form field's name: the value is submitted with the form."
+      },
+      {
+        "name": "form",
+        "type": "string",
+        "required": false,
+        "default": null,
+        "description": "The `id` of the form the value belongs to, when the select is drawn outside it."
+      },
+      {
+        "name": "autoComplete",
+        "type": "string",
+        "required": false,
+        "default": null,
+        "description": "The browser's autofill hint, such as `country`."
+      },
+      {
+        "name": "id",
+        "type": "string",
+        "required": false,
+        "default": null,
+        "description": "The trigger's `id`. Generated when left out."
+      },
+      {
+        "name": "modal",
+        "type": "boolean",
+        "required": false,
+        "default": "true",
+        "description": "`true` (default): while open, the page doesn't scroll and screen readers see only the select."
+      },
+      {
+        "name": "dismissLabel",
+        "type": "string",
+        "required": false,
+        "default": "Dismiss",
+        "description": "The name of the hidden dismiss button a modal popup gives screen readers. Default `Dismiss`."
+      },
+      {
+        "name": "alignItemWithTrigger",
+        "type": "boolean",
+        "required": false,
+        "default": "true",
+        "description": "`true` (default): the popup covers the trigger, the selected item over its text."
+      },
+      {
+        "name": "side",
+        "type": "\"top\" | \"bottom\" | \"left\" | \"right\" | \"inline-start\" | \"inline-end\"",
+        "required": false,
+        "default": null,
+        "description": "The side of the trigger the popup shows on. The component picks the default."
+      },
+      {
+        "name": "align",
+        "type": "\"start\" | \"center\" | \"end\"",
+        "required": false,
+        "default": "center",
+        "description": "How the popup lines up with the trigger along that side. Default `center`."
+      },
+      {
+        "name": "sideOffset",
+        "type": "number",
+        "required": false,
+        "default": null,
+        "description": "The gap between the trigger and the popup, in pixels."
+      },
+      {
+        "name": "alignOffset",
+        "type": "number",
+        "required": false,
+        "default": null,
+        "description": "Pixels the popup moves along the side: toward the trigger's other end when aligned to the start or the end, right or down when centered."
+      },
+      {
+        "name": "collisionAvoidance",
+        "type": "{ side?: \"flip\" | \"shift\" | \"none\"; align?: \"flip\" | \"shift\" | \"none\"; fallbackAxisSide?: \"start\" | \"end\" | \"none\" }",
+        "required": false,
+        "default": null,
+        "description": "What happens when the popup doesn't fit. It replaces the component's default as a whole."
+      },
+      {
+        "name": "collisionBoundary",
+        "type": "\"clipping-ancestors\" | { id: string } | { x: number; y: number; width: number; height: number }",
+        "required": false,
+        "default": null,
+        "description": "The area the popup keeps inside. Default: the viewport."
+      },
+      {
+        "name": "collisionPadding",
+        "type": "number | { top?: number; right?: number; bottom?: number; left?: number }",
+        "required": false,
+        "default": "5",
+        "description": "Pixels kept from the boundary's edges. Default `5`."
+      },
+      {
+        "name": "sticky",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": "The popup stays in view when the trigger scrolls out of it."
+      },
+      {
+        "name": "arrowPadding",
+        "type": "number",
+        "required": false,
+        "default": "5",
+        "description": "Pixels kept between an arrow and the popup's corners. Default `5`."
+      },
+      {
+        "name": "positionMethod",
+        "type": "\"absolute\" | \"fixed\"",
+        "required": false,
+        "default": "absolute",
+        "description": "The CSS position the popup is placed with. Default `absolute`."
+      },
+      {
+        "name": "disableAnchorTracking",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": "Place the popup only when it opens, the window resizes or its own size changes, not when the page scrolls or the trigger moves."
+      },
+      {
+        "name": "anchor",
+        "type": "string | { x: number; y: number; width: number; height: number }",
+        "required": false,
+        "default": null,
+        "description": "The id of an element, or a rectangle in the viewport, to place the popup against instead of the trigger."
+      },
+      {
+        "name": "topLayer",
+        "type": "boolean",
+        "required": false,
+        "default": "true",
+        "description": "`false` draws the popup in place instead of in the top layer, so its ancestors' overflow and stacking apply. Default `true`."
+      },
+      {
+        "name": "classes",
+        "type": "{ [part]?: string }",
+        "required": false,
+        "default": null,
+        "description": "Extra classes for each part, added to ours: `root`, `label`, `trigger`, `value`, `icon`, `positioner`, `popup`, `item`, `item-text`, `item-indicator`, `scroll-up-arrow`, `scroll-down-arrow`."
+      }
+    ],
+    "events": [
+      {
+        "name": "RequestedOpen",
+        "payload": "{ reason }",
+        "description": "The user asked to open it. Set `open: true` to open it."
+      },
+      {
+        "name": "RequestedClose",
+        "payload": "{ reason }",
+        "description": "The user asked to close it. Set `open: false` to close it."
+      },
+      {
+        "name": "Picked",
+        "payload": "{ value: string | string[] | null; reason }",
+        "description": "The user picked an item. `value` is the whole new value: one value, or every selected value with `multiple`. A press on an item is followed by `RequestedClose`."
+      },
+      {
+        "name": "Settled",
+        "payload": "{ open: boolean }",
+        "description": "Its open or close transition ended. `open` says which."
+      }
+    ],
+    "reasons": [
+      {
+        "value": "trigger-press",
+        "description": "A press, or Enter or Space, on the trigger."
+      },
+      {
+        "value": "list-navigation",
+        "description": "ArrowDown or ArrowUp on the closed trigger."
+      },
+      {
+        "value": "item-press",
+        "description": "An item was picked."
+      },
+      {
+        "value": "outside-press",
+        "description": "A press outside the trigger and the popup, other than on a scrollbar."
+      },
+      {
+        "value": "escape-key",
+        "description": "Escape in the popup or on the open trigger."
+      },
+      {
+        "value": "focus-out",
+        "description": "Focus left the trigger and the popup, or Shift+Tab in the popup."
+      },
+      {
+        "value": "close-press",
+        "description": "The visually hidden dismiss button a `modal` popup gives screen readers."
+      },
+      {
+        "value": "cancel-open",
+        "description": "The press that opened it was released away from the trigger and the popup."
+      },
+      {
+        "value": "window-resize",
+        "description": "The window resized while the popup covered the trigger."
+      },
+      {
+        "value": "none",
+        "description": "Typeahead on the closed trigger, autofill, or focus coming back to the trigger while the popup covers it."
+      }
+    ],
+    "parts": [
+      {
+        "part": "root",
+        "className": "cb-select"
+      },
+      {
+        "part": "label",
+        "className": "cb-select-label"
+      },
+      {
+        "part": "trigger",
+        "className": "cb-select-trigger"
+      },
+      {
+        "part": "value",
+        "className": "cb-select-value"
+      },
+      {
+        "part": "icon",
+        "className": "cb-select-icon"
+      },
+      {
+        "part": "positioner",
+        "className": "cb-select-positioner"
+      },
+      {
+        "part": "popup",
+        "className": "cb-select-popup"
+      },
+      {
+        "part": "item",
+        "className": "cb-select-item"
+      },
+      {
+        "part": "item-text",
+        "className": "cb-select-item-text"
+      },
+      {
+        "part": "item-indicator",
+        "className": "cb-select-item-indicator"
+      },
+      {
+        "part": "scroll-up-arrow",
+        "className": "cb-select-scroll-up-arrow"
+      },
+      {
+        "part": "scroll-down-arrow",
+        "className": "cb-select-scroll-down-arrow"
+      }
+    ],
+    "attributes": [
+      {
+        "attribute": "data-size",
+        "part": "root",
+        "values": [
+          "sm",
+          "md",
+          "lg"
+        ],
+        "description": "The `size` prop."
+      },
+      {
+        "attribute": "data-label-hidden",
+        "part": "root",
+        "values": [],
+        "description": "Present with `hideLabel`."
+      },
+      {
+        "attribute": "data-disabled",
+        "part": "trigger",
+        "values": [],
+        "description": "Present while disabled."
+      },
+      {
+        "attribute": "data-readonly",
+        "part": "trigger",
+        "values": [],
+        "description": "Present with `readOnly`."
+      },
+      {
+        "attribute": "data-popup-open",
+        "part": "trigger",
+        "values": [],
+        "description": "Present while the popup is open."
+      },
+      {
+        "attribute": "data-placeholder",
+        "part": "value",
+        "values": [],
+        "description": "Present while nothing is selected and the placeholder shows."
+      },
+      {
+        "attribute": "data-starting-style",
+        "part": "popup",
+        "values": [],
+        "description": "Present for the first frame after opening, to animate from."
+      },
+      {
+        "attribute": "data-ending-style",
+        "part": "popup",
+        "values": [],
+        "description": "Present while closing, to animate to."
+      },
+      {
+        "attribute": "data-highlighted",
+        "part": "item",
+        "values": [],
+        "description": "Present on the item the keyboard or pointer is on."
+      },
+      {
+        "attribute": "data-selected",
+        "part": "item",
+        "values": [],
+        "description": "Present on selected items."
+      },
+      {
+        "attribute": "data-disabled",
+        "part": "item",
+        "values": [],
+        "description": "Present while disabled."
+      }
+    ],
+    "tokens": {
+      "component": [],
+      "semantic": [
+        "--cb-border-width-thin",
+        "--cb-color-bg-field",
+        "--cb-color-bg-surface",
+        "--cb-color-bg-tint",
+        "--cb-color-border-control",
+        "--cb-color-border-default",
+        "--cb-color-border-subtle",
+        "--cb-color-fg-accent",
+        "--cb-color-fg-default",
+        "--cb-color-fg-muted",
+        "--cb-font-family-body",
+        "--cb-font-line-height-tight",
+        "--cb-font-size-lg",
+        "--cb-font-size-md",
+        "--cb-font-size-sm",
+        "--cb-font-weight-medium",
+        "--cb-motion-duration-fast",
+        "--cb-motion-easing-out",
+        "--cb-opacity-disabled",
+        "--cb-radius-md",
+        "--cb-radius-sm",
+        "--cb-shadow-popup",
+        "--cb-size-control-lg",
+        "--cb-size-control-md",
+        "--cb-size-control-sm",
+        "--cb-space-0",
+        "--cb-space-0-5",
+        "--cb-space-1",
+        "--cb-space-2",
+        "--cb-space-4",
+        "--cb-space-control-gap",
+        "--cb-space-control-x",
+        "--cb-z-popup"
+      ]
+    }
+  }
+}

@@ -21,6 +21,7 @@
     "pnpm-lock.yaml",
     "planning",
     "**/generated",
+    "packages/clickboard-ui/docs",
     "packages/tokens/reports"
   ],
   "plugins": [
